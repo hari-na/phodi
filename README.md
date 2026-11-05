@@ -1,5 +1,7 @@
 # phodi
 
+**[Play it](https://phodi.vercel.app)**
+
 A narrative game that teaches you Kannada by making you live thirty days in Bangalore.
 
 You've moved to the city for your first engineering job. You need a flat, a cook, a gas cylinder, and some idea of whether this place is yours. Everyone around you speaks Kannada. Each chapter is a real situation (haggling with a broker, getting your pronunciation corrected in a bookstore, giving a six-line Ugadi speech to a room of twelve adults) and you play it by choosing what to say in Kannada.
@@ -91,6 +93,12 @@ Being straight about the gaps, because they're all visible the moment you clone 
 - **Ambient SFX are synthesized.** The 24 loops are filtered noise from `generate_placeholder_sfx.py`, not field recordings. Dropping real CC0 recordings in at the same filenames upgrades them with no code change.
 - **Kannada only.** The content directory is per-language and nothing in `src/` is hardcoded to `kn`, but no second language exists.
 - **No tests.** Playwright is installed and used only for screenshot capture.
+
+## The wider idea
+
+The landing page frames it as "Indian languages, broken down": the premise is that if you already speak one Indian language, you are not a beginner at the next one. Where Kannada grammar carries over from Tamil or Malayalam, the lessons say so and use it, instead of teaching you from zero as though the thing you already speak were irrelevant. Onboarding asks which languages you have, and that answer picks which bridge hints appear.
+
+The protagonist's origin is deliberately never stated. No home town, no surname, no caste, no politics. The only thing the game knows about you is which languages you brought with you.
 
 ---
 
