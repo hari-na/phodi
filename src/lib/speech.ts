@@ -328,10 +328,53 @@ export async function transcribe(blob: Blob): Promise<TranscribeResult> {
 /* -------------------------------------------------------------------------- */
 
 /**
- * Strip everything that cannot change which line was said: punctuation,
- * spacing, case, and the zero-width joiners Kannada text picks up from
- * different input methods.
+ * Kannada tens and unit words joined into one word, which is how some of
+ * the numbers in these chapters are actually spoken. These fold before
+ * the plainer tables below, because Kannada joins the two halves with
+ * sandhi: three-hundred-fifty is munnoor-AIvattu, so neither "munnooru"
+ * nor "aivattu" is a literal substring of it. Only the forms the content
+ * uses are listed - a generated table would have to guess at the sandhi,
+ * and a wrong guess is worse here than no guess.
  */
+const COMPOUNDS: [string, number][] = [
+  ["ಮುನ್ನೂರೈವತ್ತು", 350],
+  ["ಇಪ್ಪತ್ತೇಳು", 27],
+];
+
+/**
+ * Eleven through nineteen, each its own word rather than "ten five". One
+ * of them (hattombattu, 19) contains a unit word, so they fold first.
+ */
+const TEENS: [string, number][] = [
+  ["ಹತ್ತೊಂಬತ್ತು", 19],
+  ["ಹದಿನೆಂಟು", 18],
+  ["ಹದಿನೇಳು", 17],
+  ["ಹದಿನಾರು", 16],
+  ["ಹದಿನೈದು", 15],
+  ["ಹದಿನಾಲ್ಕು", 14],
+  ["ಹದಿಮೂರು", 13],
+  ["ಹನ್ನೆರಡು", 12],
+  ["ಹನ್ನೊಂದು", 11],
+];
+
+/**
+ * Twenty through ninety. Leaving these out was costing real score: the
+ * day 10 haggle turns entirely on the number, and a flawless
+ * "sari aunty, aivattu" matched its own text at 0.54 - under the 0.75
+ * band the player is praised in - purely because the recognizer wrote
+ * "50" where the content said the word.
+ */
+const TENS: [string, number][] = [
+  ["ಇಪ್ಪತ್ತು", 20],
+  ["ಮೂವತ್ತು", 30],
+  ["ನಲವತ್ತು", 40],
+  ["ಐವತ್ತು", 50],
+  ["ಅರವತ್ತು", 60],
+  ["ಎಪ್ಪತ್ತು", 70],
+  ["ಎಂಬತ್ತು", 80],
+  ["ತೊಂಬತ್ತು", 90],
+];
+
 /** Kannada unit words, for folding spoken numbers into digits. */
 const UNITS: [string, number][] = [
   ["ಒಂದು", 1],
@@ -360,37 +403,46 @@ const HUNDREDS: [string, number][] = [
 ];
 
 const THOUSAND = "ಸಾವಿರ";
+const HUNDRED = "ನೂರು";
 
 /**
  * Write spoken numbers the way the recognizer writes them.
  *
- * Sarvam returns "500 ರೂಪಾಯಿ" for a line our content spells
- * "ಐನೂರು ರೂಪಾಯಿ". That matters more than it looks: several
- * replies differ from each other only by the amount - five thousand a
- * month or six - so the number is exactly the token that has to survive
- * for the match to tell them apart. Folding both sides to digits makes
- * those lines comparable again.
+ * Sarvam returns "500 roopaayi" for a line our content spells
+ * "ainooru roopaayi". That matters more than it looks: several replies
+ * differ from each other only by the amount - five thousand a month or
+ * six - so the number is exactly the token that has to survive for the
+ * match to tell them apart. Folding both sides to digits makes those
+ * lines comparable again.
  *
- * Composites first, then the single-word hundreds, then bare units.
- * Anything more elaborate is left alone: it does not appear in the
- * chapters, and a wrong guess would be worse than no guess.
+ * Longest first, always: compounds, then teens, then tens, then the
+ * "N thousand" and "N hundred" pairs, then the single-word hundreds,
+ * then bare units. Fold a short word too early and it eats a piece of
+ * the longer one it belongs to.
  */
 export function foldNumerals(s: string): string {
   let out = s;
+  const literal = (table: [string, number][]) => {
+    for (const [word, n] of table) out = out.split(word).join(String(n));
+  };
+  literal(COMPOUNDS);
+  literal(TEENS);
+  literal(TENS);
   for (const [word, n] of UNITS) {
     out = out.replace(new RegExp(word + "\\s*" + THOUSAND, "g"), String(n * 1000));
-    out = out.replace(new RegExp(word + "\\s*ನೂರು", "g"), String(n * 100));
+    out = out.replace(new RegExp(word + "\\s*" + HUNDRED, "g"), String(n * 100));
   }
-  out = out.replace(new RegExp(THOUSAND, "g"), "1000");
-  for (const [word, n] of HUNDREDS) {
-    out = out.replace(new RegExp(word, "g"), String(n));
-  }
-  for (const [word, n] of UNITS) {
-    out = out.replace(new RegExp(word, "g"), String(n));
-  }
+  out = out.split(THOUSAND).join("1000");
+  literal(HUNDREDS);
+  literal(UNITS);
   return out;
 }
 
+/**
+ * Strip everything that cannot change which line was said: punctuation,
+ * spacing, case, and the zero-width joiners Kannada text picks up from
+ * different input methods.
+ */
 export function normalize(s: string): string {
   return foldNumerals(s)
     .toLowerCase()
