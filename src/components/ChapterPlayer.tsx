@@ -25,7 +25,6 @@ import { AmbientPlayer } from "./AmbientPlayer";
 import { CharacterPortrait } from "./CharacterPortrait";
 import { StyleToggle } from "./StyleToggle";
 import {
-  hintTierForDay,
   loadArtStyle,
   loadProfile,
   loadRun,
@@ -38,6 +37,8 @@ import {
   type PlayerProfile,
   type RunState,
 } from "@/lib/player";
+import { HINT_COST, useChapterRun } from "@/lib/chapters/useChapterRun";
+import { withName } from "@/lib/chapters/text";
 import { resolveEnding, renderEndingBody, type Ending } from "@/lib/endings";
 import { generateReflection } from "@/lib/reflection";
 
@@ -47,34 +48,33 @@ interface Props {
   langCode: string;
 }
 
-/** Fluency points lost per "Show meaning" tap. */
-const HINT_COST = 2;
-
 export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
   const router = useRouter();
-  const [beatIdx, setBeatIdx] = useState(0);
-  const [fluency, setFluency] = useState(0);
-  const [vibes, setVibes] = useState(0);
-  const [flags, setFlags] = useState<string[]>([]);
-  const [hintCost, setHintCost] = useState(0);
-  const [revealedBeats, setRevealedBeats] = useState<Set<number>>(new Set());
-  const [done, setDone] = useState(false);
   const [profile, setProfile] = useState<PlayerProfile | null>(null);
   const [runBeforeChapter, setRunBeforeChapter] = useState<RunState | null>(null);
-  const [finalRun, setFinalRun] = useState<RunState | null>(null);
   const [artStyle, setArtStyle] = useState<ArtStylePreference>("painterly");
-  /**
-   * Per-choice picks captured during play, used by the end-of-day debrief
-   * to show "what could go better." Keyed by beat index; only choice beats
-   * the player has answered appear here.
-   */
-  const [picks, setPicks] = useState<Record<number, ChoicePickRecord>>({});
-  /**
-   * Per-character affection deltas accrued in this chapter. We pull them
-   * from `choice.effects.affection` (optional new field) — defaults to {}
-   * when no choices in this chapter set affection.
-   */
-  const [affectionDelta, setAffectionDelta] = useState<Record<string, number>>({});
+
+  // Scoring, branching and completion all live in the shared hook, so this
+  // page and the in-world dialogue box in the city play a chapter the same
+  // way. See lib/chapters/useChapterRun.ts.
+  const {
+    beatIdx,
+    beat,
+    progress,
+    tier,
+    fluency,
+    vibes,
+    hintCost,
+    speechBonus,
+    flags,
+    pickList,
+    done,
+    finalRun,
+    isRevealed,
+    reveal,
+    advance,
+    applyChoice,
+  } = useChapterRun(chapter);
 
   useEffect(() => {
     setProfile(loadProfile());
@@ -134,165 +134,7 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
     return d;
   }, [chapter]);
 
-  const tier = hintTierForDay(chapter.day);
-  const beat = chapter.beats[beatIdx];
-  const progress = ((beatIdx + 1) / chapter.beats.length) * 100;
   const playerName = profile?.name ?? "You";
-
-  /**
-   * Finalise the chapter — record the run, snapshot final state. Takes the
-   * exact totals to record so the caller can pass values it just computed
-   * (the React state setters from this same event haven't flushed yet, so
-   * reading from closure would give stale numbers and lose the last
-   * choice's effects).
-   */
-  function completeChapter(stats: {
-    fluency: number;
-    vibes: number;
-    hintCost: number;
-    flags: string[];
-    picks: Record<number, ChoicePickRecord>;
-    affectionDelta: Record<string, number>;
-  }) {
-    const picksArr = Object.keys(stats.picks)
-      .map(Number)
-      .sort((a, b) => a - b)
-      .map((idx) => stats.picks[idx]);
-    const result = recordChapterRun({
-      chapterId: chapter.id,
-      day: chapter.day,
-      fluency: stats.fluency,
-      vibes: stats.vibes,
-      hintCost: stats.hintCost,
-      flags: stats.flags,
-      picks: picksArr,
-      affectionDelta: stats.affectionDelta,
-      completedAtISO: new Date().toISOString(),
-    });
-    setFinalRun(result);
-    setDone(true);
-  }
-
-  /**
-   * Advance past the current beat. Called by the "Continue" button on NPC
-   * beats. Resolves the destination in this order:
-   *
-   *   1. If the current NPC beat declares `next: "end"` → finish.
-   *   2. If it declares `next: "<beat-id>"` → jump there.
-   *   3. Otherwise → linear advance (or finish if we're on the last beat).
-   *
-   * Safe to read from React state here because no setters were just fired
-   * in the same event (that's only an issue inside applyChoice).
-   */
-  function advance() {
-    const cur = chapter.beats[beatIdx];
-    const beatNext = cur && cur.kind === "npc" ? cur.next : undefined;
-
-    if (beatNext === "end") {
-      completeChapter({ fluency, vibes, hintCost, flags, picks, affectionDelta });
-      return;
-    }
-
-    if (typeof beatNext === "string" && beatNext !== "next") {
-      const target = chapter.beatIds?.[beatNext];
-      if (target !== undefined && target < chapter.beats.length) {
-        setBeatIdx(target);
-        return;
-      }
-    }
-
-    if (beatIdx < chapter.beats.length - 1) {
-      setBeatIdx((i) => i + 1);
-    } else {
-      completeChapter({ fluency, vibes, hintCost, flags, picks, affectionDelta });
-    }
-  }
-
-  function applyChoice(c: PlayerChoice, choiceIdx: number) {
-    // Compute every new value LOCALLY before dispatching state setters.
-    // We may need to recordChapterRun in the same event (when c.next ===
-    // "end") and React state hasn't flushed yet.
-    const newFluency = fluency + (c.effects.fluency ?? 0);
-    const newVibes = vibes + (c.effects.vibes ?? 0);
-    const newFlags = c.setFlag ? [...flags, c.setFlag] : flags;
-
-    let newPicks = picks;
-    if (beat && beat.kind === "choice") {
-      const scoreOf = (ch: PlayerChoice) =>
-        (ch.effects.fluency ?? 0) + (ch.effects.vibes ?? 0);
-      let bestIdx = 0;
-      let bestScore = scoreOf(beat.choices[0]);
-      beat.choices.forEach((ch, i) => {
-        const s = scoreOf(ch);
-        if (s > bestScore) {
-          bestScore = s;
-          bestIdx = i;
-        }
-      });
-      newPicks = {
-        ...picks,
-        [beatIdx]: {
-          beatIdx,
-          pickedIdx: choiceIdx,
-          pickedScore: scoreOf(c),
-          bestIdx,
-          bestScore,
-        },
-      };
-    }
-
-    let newAffection = affectionDelta;
-    if (c.effects.affection) {
-      newAffection = { ...affectionDelta };
-      for (const [speakerId, delta] of Object.entries(c.effects.affection)) {
-        newAffection[speakerId] = (newAffection[speakerId] ?? 0) + delta;
-      }
-    }
-
-    // Dispatch state updates so the UI reflects them on the next render.
-    setFluency(newFluency);
-    setVibes(newVibes);
-    if (c.setFlag) setFlags(newFlags);
-    setPicks(newPicks);
-    if (c.effects.affection) setAffectionDelta(newAffection);
-
-    // Now decide where to go next. The `next` field on PlayerChoice steers
-    // the conversation — "end" finishes the chapter here, a string beat-id
-    // jumps to that beat (via chapter.beatIds), and missing/"next" falls
-    // through to linear progression.
-    if (c.next === "end") {
-      completeChapter({
-        fluency: newFluency,
-        vibes: newVibes,
-        hintCost,
-        flags: newFlags,
-        picks: newPicks,
-        affectionDelta: newAffection,
-      });
-      return;
-    }
-
-    if (typeof c.next === "string" && c.next !== "next") {
-      const target = chapter.beatIds?.[c.next];
-      if (target !== undefined && target < chapter.beats.length) {
-        setBeatIdx(target);
-        return;
-      }
-      // Unknown beat-id: fall through to linear advance rather than
-      // silently swallowing the choice. Worst case it plays one more beat
-      // than authored, never worse than a hang.
-    }
-
-    advance();
-  }
-
-  function revealBeatMeaning(idx: number) {
-    if (revealedBeats.has(idx)) return;
-    const next = new Set(revealedBeats);
-    next.add(idx);
-    setRevealedBeats(next);
-    setHintCost((h) => h + HINT_COST);
-  }
 
   return (
     <PhoneticProvider dict={dict}>
@@ -354,8 +196,8 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
               beat={beat}
               profile={profilesById[beat.speakerId]}
               tier={tier}
-              revealed={revealedBeats.has(beatIdx)}
-              onReveal={() => revealBeatMeaning(beatIdx)}
+              revealed={isRevealed(beatIdx)}
+              onReveal={() => reveal(beatIdx)}
               onAdvance={advance}
               playerName={playerName}
               artStyle={artStyle}
@@ -374,8 +216,9 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
               fluency={fluency}
               vibes={vibes}
               hintCost={hintCost}
+              speechBonus={speechBonus}
               flags={flags}
-              picks={Object.values(picks).sort((a, b) => a.beatIdx - b.beatIdx)}
+              picks={pickList}
               run={finalRun}
               langCode={langCode}
               playerName={playerName}
@@ -388,14 +231,6 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
       </main>
     </PhoneticProvider>
   );
-}
-
-/** Replace {name} or [your name] / [you] tokens with the player's chosen name. */
-function withName(text: string, name: string): string {
-  return text
-    .replaceAll("[your name]", name)
-    .replaceAll("[you]", name)
-    .replaceAll("{name}", name);
 }
 
 function NpcBeatView({
@@ -520,6 +355,7 @@ function Scorecard({
   fluency,
   vibes,
   hintCost,
+  speechBonus,
   flags,
   picks,
   run,
@@ -533,6 +369,7 @@ function Scorecard({
   fluency: number;
   vibes: number;
   hintCost: number;
+  speechBonus: number;
   flags: string[];
   picks: ChoicePickRecord[];
   run: RunState;
@@ -553,7 +390,7 @@ function Scorecard({
     );
   }
 
-  const score = fluency - hintCost + vibes;
+  const score = fluency + speechBonus - hintCost + vibes;
   const verdict =
     score >= 12
       ? "Clean. They'll remember the right things about you."
@@ -561,7 +398,7 @@ function Scorecard({
       ? "You stayed in it."
       : "Rough day. Tomorrow's a new one.";
 
-  const netF = fluency - hintCost;
+  const netF = fluency + speechBonus - hintCost;
   // Only picks where the player didn't take the best-scored option appear
   // in the debrief — everything else was already a clean read.
   const suboptimal = picks.filter((p) => p.pickedIdx !== p.bestIdx);

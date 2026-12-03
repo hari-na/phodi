@@ -1,0 +1,336 @@
+"use client";
+
+/**
+ * Speaking Kannada.
+ *
+ * The whole premise of phodi is that you are learning to *speak*, not to
+ * read the script - which is why the transliteration never disappears.
+ * This module is the other half of that promise: instead of tapping the
+ * reply you want, you say it, and the game works out which one you said.
+ *
+ * Matching is relative, not absolute. We are never asking "was this
+ * pronounced correctly" in the abstract; we are asking "which of these
+ * three lines did they just say", which is a far easier question and a
+ * far fairer one for a learner with an accent. A line only wins if it
+ * clears a floor and beats the runner-up by a clear margin, so a mumble
+ * resolves to "did not catch that" rather than to a wrong answer the
+ * player then gets scored on.
+ */
+
+export interface SpeechSupport {
+  /** The browser can record audio at all. */
+  recording: boolean;
+  /** The server has a key and will transcribe. */
+  transcription: boolean;
+}
+
+export async function probeSpeechSupport(): Promise<SpeechSupport> {
+  const recording =
+    typeof window !== "undefined" &&
+    typeof window.MediaRecorder !== "undefined" &&
+    Boolean(navigator.mediaDevices?.getUserMedia);
+
+  let transcription = false;
+  try {
+    const res = await fetch("/api/stt");
+    if (res.ok) {
+      const data = (await res.json()) as { available?: boolean };
+      transcription = Boolean(data.available);
+    }
+  } catch {
+    transcription = false;
+  }
+
+  return { recording, transcription };
+}
+
+/** Pick a container the browser will actually produce. */
+function pickMimeType(): string | undefined {
+  const candidates = [
+    "audio/webm;codecs=opus",
+    "audio/webm",
+    "audio/mp4",
+    "audio/ogg;codecs=opus",
+  ];
+  for (const t of candidates) {
+    if (typeof MediaRecorder !== "undefined" && MediaRecorder.isTypeSupported(t)) {
+      return t;
+    }
+  }
+  return undefined;
+}
+
+/**
+ * One press-and-hold recording.
+ *
+ * Holds the microphone only while recording and stops every track on the
+ * way out, so the browser's recording indicator goes away the moment the
+ * player lets go.
+ */
+export class Utterance {
+  private recorder: MediaRecorder | null = null;
+  private chunks: BlobPart[] = [];
+  private stream: MediaStream | null = null;
+
+  async start(): Promise<void> {
+    this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    const mimeType = pickMimeType();
+    this.recorder = new MediaRecorder(
+      this.stream,
+      mimeType ? { mimeType } : undefined
+    );
+    this.chunks = [];
+    this.recorder.ondataavailable = (e) => {
+      if (e.data.size > 0) this.chunks.push(e.data);
+    };
+    this.recorder.start();
+  }
+
+  async stop(): Promise<Blob> {
+    const rec = this.recorder;
+    if (!rec) return new Blob();
+    const done = new Promise<Blob>((resolve) => {
+      rec.onstop = () => resolve(new Blob(this.chunks, { type: rec.mimeType }));
+    });
+    if (rec.state !== "inactive") rec.stop();
+    const blob = await done;
+    this.release();
+    return blob;
+  }
+
+  /** Abort without waiting for a blob. Safe to call twice. */
+  release() {
+    this.stream?.getTracks().forEach((t) => t.stop());
+    this.stream = null;
+    this.recorder = null;
+  }
+}
+
+export interface TranscribeResult {
+  transcript: string;
+}
+
+export async function transcribe(blob: Blob): Promise<TranscribeResult> {
+  const ext = blob.type.includes("mp4") ? "mp4" : blob.type.includes("ogg") ? "ogg" : "webm";
+  const form = new FormData();
+  form.append("audio", blob, `utterance.${ext}`);
+  const res = await fetch("/api/stt", { method: "POST", body: form });
+  if (!res.ok) {
+    const detail = (await res.json().catch(() => ({}))) as { error?: string };
+    throw new Error(detail.error ?? "stt_failed");
+  }
+  return (await res.json()) as TranscribeResult;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Matching                                                                    */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Strip everything that cannot change which line was said: punctuation,
+ * spacing, case, and the zero-width joiners Kannada text picks up from
+ * different input methods.
+ */
+/** Kannada unit words, for folding spoken numbers into digits. */
+const UNITS: [string, number][] = [
+  ["ಒಂದು", 1],
+  ["ಎರಡು", 2],
+  ["ಮೂರು", 3],
+  ["ನಾಲ್ಕು", 4],
+  ["ಐದು", 5],
+  ["ಆರು", 6],
+  ["ಏಳು", 7],
+  ["ಎಂಟು", 8],
+  ["ಒಂಬತ್ತು", 9],
+  ["ಹತ್ತು", 10],
+];
+
+/** Hundreds that Kannada says as one word rather than "N hundred". */
+const HUNDREDS: [string, number][] = [
+  ["ಇನ್ನೂರು", 200],
+  ["ಮುನ್ನೂರು", 300],
+  ["ನಾನೂರು", 400],
+  ["ಐನೂರು", 500],
+  ["ಆರುನೂರು", 600],
+  ["ಏಳುನೂರು", 700],
+  ["ಎಂಟುನೂರು", 800],
+  ["ಒಂಬೈನೂರು", 900],
+  ["ನೂರು", 100],
+];
+
+const THOUSAND = "ಸಾವಿರ";
+
+/**
+ * Write spoken numbers the way the recogniser writes them.
+ *
+ * Sarvam returns "500 ರೂಪಾಯಿ" for a line our content spells
+ * "ಐನೂರು ರೂಪಾಯಿ". That matters more than it looks: several
+ * replies differ from each other only by the amount - five thousand a
+ * month or six - so the number is exactly the token that has to survive
+ * for the match to tell them apart. Folding both sides to digits makes
+ * those lines comparable again.
+ *
+ * Composites first, then the single-word hundreds, then bare units.
+ * Anything more elaborate is left alone: it does not appear in the
+ * chapters, and a wrong guess would be worse than no guess.
+ */
+export function foldNumerals(s: string): string {
+  let out = s;
+  for (const [word, n] of UNITS) {
+    out = out.replace(new RegExp(word + "\\s*" + THOUSAND, "g"), String(n * 1000));
+    out = out.replace(new RegExp(word + "\\s*ನೂರು", "g"), String(n * 100));
+  }
+  out = out.replace(new RegExp(THOUSAND, "g"), "1000");
+  for (const [word, n] of HUNDREDS) {
+    out = out.replace(new RegExp(word, "g"), String(n));
+  }
+  for (const [word, n] of UNITS) {
+    out = out.replace(new RegExp(word, "g"), String(n));
+  }
+  return out;
+}
+
+export function normalize(s: string): string {
+  return foldNumerals(s)
+    .toLowerCase()
+    .replace(/[\u200b-\u200d\ufeff]/g, "")
+    .replace(/[^\p{Letter}\p{Mark}\p{Number}]/gu, "");
+}
+
+function levenshtein(a: string, b: string): number {
+  if (a === b) return 0;
+  if (!a.length) return b.length;
+  if (!b.length) return a.length;
+  let prev = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const row = [i];
+    for (let j = 1; j <= b.length; j++) {
+      row[j] = Math.min(
+        prev[j] + 1,
+        row[j - 1] + 1,
+        prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)
+      );
+    }
+    prev = row;
+  }
+  return prev[b.length];
+}
+
+/** 1 for identical, 0 for nothing in common. */
+export function similarity(a: string, b: string): number {
+  const x = normalize(a);
+  const y = normalize(b);
+  if (!x && !y) return 1;
+  if (!x || !y) return 0;
+  const d = levenshtein(x, y);
+  return Math.max(0, 1 - d / Math.max(x.length, y.length));
+}
+
+/* -------------------------------------------------------------------------- */
+/* Coverage                                                                    */
+/* -------------------------------------------------------------------------- */
+
+const LATIN = /[a-z]/i;
+
+function tokens(s: string): string[] {
+  return s
+    .split(/\s+/)
+    .map((t) => normalize(t))
+    .filter(Boolean);
+}
+
+/**
+ * How much of the target line turned up in what was heard.
+ *
+ * Edit distance alone is the wrong instrument here, because our lines
+ * code-switch: "ನಮಸ್ಕಾರ. Indiranagar ಗೆ ಹೋಗಬೇಕು." is one line with an
+ * English place name in it, and the recogniser will write that name in
+ * Kannada script. Edit distance reads that as a large deletion and a
+ * large insertion and scores a perfectly good answer at 0.59. Coverage
+ * asks the better question: did each piece of the target show up
+ * somewhere in the utterance, no matter what else was around it?
+ *
+ * Tokens are weighted by length, so getting ಹೋಗಬೇಕು right counts for
+ * much more than getting the particle ಗೆ right.
+ */
+export function coverage(heard: string, target: string): number {
+  const heardFlat = normalize(heard);
+  const heardTokens = tokens(heard);
+  const heardHasLatin = LATIN.test(heardFlat);
+
+  let targetTokens = tokens(target);
+  // A recogniser that wrote everything in Kannada cannot be expected to
+  // produce the Latin spelling of a loan word, so stop asking for it.
+  if (!heardHasLatin) {
+    const withoutLatin = targetTokens.filter((t) => !LATIN.test(t));
+    if (withoutLatin.length > 0) targetTokens = withoutLatin;
+  }
+  if (targetTokens.length === 0 || !heardFlat) return 0;
+
+  let weighted = 0;
+  let weight = 0;
+  for (const t of targetTokens) {
+    const w = t.length;
+    // Found whole inside the utterance: tokenisation differences (a
+    // particle glued onto the previous word) should not cost anything.
+    const score = heardFlat.includes(t)
+      ? 1
+      : Math.max(0, ...heardTokens.map((h) => similarity(t, h)));
+    weighted += w * score;
+    weight += w;
+  }
+  return weight === 0 ? 0 : weighted / weight;
+}
+
+/**
+ * Score a heard utterance against one line.
+ *
+ * Half edit distance, half coverage. Edit distance keeps a short line
+ * from matching anything that merely contains it; coverage keeps a
+ * correct answer from being punished for how the recogniser spelled a
+ * loan word. Compared against both the Kannada and the transliteration,
+ * taking the better of the two.
+ */
+export function scoreLine(
+  heard: string,
+  line: { native?: string; translit?: string }
+): number {
+  const against = (text?: string) =>
+    text ? 0.5 * similarity(heard, text) + 0.5 * coverage(heard, text) : 0;
+  return Math.max(against(line.native), against(line.translit));
+}
+
+export interface MatchResult {
+  /** Index into the candidates, or -1 when nothing was clear enough. */
+  index: number;
+  accuracy: number;
+  /** Every candidate's score, best first, for debugging and the debrief. */
+  ranked: { index: number; score: number }[];
+}
+
+/** A line has to clear this to count as said at all. */
+export const MATCH_FLOOR = 0.34;
+/** And it has to beat the runner-up by this much to be unambiguous. */
+export const MATCH_MARGIN = 0.08;
+
+export function matchUtterance(
+  heard: string,
+  candidates: { native?: string; translit?: string }[]
+): MatchResult {
+  const ranked = candidates
+    .map((c, index) => ({ index, score: scoreLine(heard, c) }))
+    .sort((a, b) => b.score - a.score);
+
+  const best = ranked[0];
+  const runnerUp = ranked[1];
+  // With nothing to compare against, the floor is the only guard, so
+  // raise it: otherwise any vaguely Kannada noise picks the only option.
+  const floor = candidates.length === 1 ? MATCH_FLOOR + 0.16 : MATCH_FLOOR;
+  if (!best || best.score < floor) {
+    return { index: -1, accuracy: best?.score ?? 0, ranked };
+  }
+  if (runnerUp && best.score - runnerUp.score < MATCH_MARGIN) {
+    return { index: -1, accuracy: best.score, ranked };
+  }
+  return { index: best.index, accuracy: best.score, ranked };
+}

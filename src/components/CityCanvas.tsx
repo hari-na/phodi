@@ -1,19 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { CityGame, VIEW_H, VIEW_W, type Prompt } from "@/game/engine";
 import { loadMap } from "@/game/map";
 import type { MapDoc, MapEntity, IdleLine } from "@/game/types";
-import { currentDayFor, loadRun, type RunState } from "@/lib/player";
+import { currentDayFor, loadProfile, loadRun, type RunState } from "@/lib/player";
 import { getAllChapters } from "@/lib/chapters/content";
+import type { Chapter, VoiceProfile } from "@/lib/chapters/types";
 import type { LanguageCode } from "@/lib/types";
+import { CityDialogue } from "./CityDialogue";
 
 interface Props {
   doc: MapDoc;
   langCode: string;
+  voiceProfiles: VoiceProfile[];
 }
 
 interface OpenDialogue {
@@ -32,14 +34,16 @@ interface OpenDialogue {
  * The canvas is a fixed 320x180 backing store stretched by CSS, so the
  * pixel grid stays honest at any window size.
  */
-export function CityCanvas({ doc, langCode }: Props) {
-  const router = useRouter();
+export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gameRef = useRef<CityGame | null>(null);
 
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [dialogue, setDialogue] = useState<OpenDialogue | null>(null);
   const [run, setRun] = useState<RunState | null>(null);
+  /** The chapter being played in-world, if any. */
+  const [playing, setPlaying] = useState<Chapter | null>(null);
+  const [playerName, setPlayerName] = useState("You");
 
   const map = useMemo(() => loadMap(doc), [doc]);
   const chapters = useMemo(
@@ -61,6 +65,7 @@ export function CityCanvas({ doc, langCode }: Props) {
 
   useEffect(() => {
     setRun(loadRun());
+    setPlayerName(loadProfile()?.name ?? "You");
   }, []);
 
   const openDialogue = useCallback(
@@ -87,13 +92,50 @@ export function CityCanvas({ doc, langCode }: Props) {
     gameRef.current?.setPaused(false);
   }, []);
 
-  /* Boot the engine once the canvas exists. ------------------------- */
+  /** Swap the greeting box for the chapter itself, still in the street. */
+  const startChapter = useCallback(
+    (chapterId: string) => {
+      const chapter = chapters.find((c) => c.id === chapterId);
+      if (!chapter) return;
+      setDialogue(null);
+      setPlaying(chapter);
+      gameRef.current?.setPaused(true);
+    },
+    [chapters]
+  );
+
+  /** The day is recorded; pick up the new run so the marker moves on. */
+  const finishChapter = useCallback((next: RunState) => {
+    setRun(next);
+  }, []);
+
+  const leaveChapter = useCallback(() => {
+    setPlaying(null);
+    setRun(loadRun());
+    gameRef.current?.setPaused(false);
+  }, []);
+
+  /**
+   * The engine is built once per map and never rebuilt.
+   *
+   * `openDialogue` changes identity whenever the current day changes, and
+   * the current day changes the moment a chapter is recorded. Depending on
+   * it here would tear down the running game and construct a new one at
+   * the spawn point, teleporting the player across the street the instant
+   * they finished a conversation. The handler goes through a ref instead,
+   * so the engine always calls the latest one without being recreated.
+   */
+  const interactRef = useRef(openDialogue);
+  useEffect(() => {
+    interactRef.current = openDialogue;
+  }, [openDialogue]);
+
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const game = new CityGame(canvas, map, {
       onPrompt: setPrompt,
-      onInteract: openDialogue,
+      onInteract: (entity) => interactRef.current(entity),
     });
     gameRef.current = game;
     game.start();
@@ -104,7 +146,7 @@ export function CityCanvas({ doc, langCode }: Props) {
       game.stop();
       gameRef.current = null;
     };
-  }, [map, openDialogue]);
+  }, [map]);
 
   /* Light up whoever is holding today's chapter. --------------------- */
   useEffect(() => {
@@ -119,7 +161,7 @@ export function CityCanvas({ doc, langCode }: Props) {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         if (dialogue?.chapterId) {
-          router.push(`/${langCode}/chapter/${dialogue.chapterId}`);
+          startChapter(dialogue.chapterId);
         } else {
           closeDialogue();
         }
@@ -127,7 +169,7 @@ export function CityCanvas({ doc, langCode }: Props) {
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [dialogue, closeDialogue, router, langCode]);
+  }, [dialogue, closeDialogue, startChapter]);
 
   const pad = (x: number, y: number) => () =>
     gameRef.current?.getInput().setTouchAxis(x, y);
@@ -165,7 +207,10 @@ export function CityCanvas({ doc, langCode }: Props) {
           />
 
           {/* Objective line, inside the frame so it reads as HUD ----- */}
-          <div className="pointer-events-none absolute left-0 right-0 top-0 flex justify-center p-2">
+          <div className={cn(
+            "pointer-events-none absolute left-0 right-0 top-0 flex justify-center p-2",
+            playing && "opacity-0"
+          )}>
             <p className="rounded-sm bg-ink/80 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-cream-dim">
               {todayGiver ? (
                 <>
@@ -182,8 +227,19 @@ export function CityCanvas({ doc, langCode }: Props) {
             </p>
           </div>
 
+          {/* A chapter, played in the street ------------------------- */}
+          {playing && (
+            <CityDialogue
+              chapter={playing}
+              voiceProfiles={voiceProfiles}
+              playerName={playerName}
+              onFinish={finishChapter}
+              onClose={leaveChapter}
+            />
+          )}
+
           {/* Interaction prompt -------------------------------------- */}
-          {prompt && !dialogue && (
+          {prompt && !dialogue && !playing && (
             <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex justify-center p-3">
               <p
                 className={cn(
@@ -198,10 +254,10 @@ export function CityCanvas({ doc, langCode }: Props) {
             </div>
           )}
 
-          {/* Dialogue box -------------------------------------------- */}
-          {dialogue && (
-            <div className="absolute inset-x-0 bottom-0 p-3">
-              <div className="rounded-sm border-2 border-cream/25 bg-ink/95 p-4 shadow-[0_0_0_2px_#070706]">
+          {/* Greeting box -------------------------------------------- */}
+          {dialogue && !playing && (
+            <div className="pointer-events-none absolute inset-0 flex flex-col justify-end p-3">
+              <div className="pointer-events-auto max-h-full overflow-y-auto rounded-sm border-2 border-cream/25 bg-ink/95 p-4 shadow-[0_0_0_2px_#070706]">
                 <p className="text-[10px] uppercase tracking-[0.2em] text-accent">
                   {dialogue.entity.label}
                 </p>
@@ -239,9 +295,7 @@ export function CityCanvas({ doc, langCode }: Props) {
                 <div className="mt-4 flex items-center gap-3">
                   {dialogue.chapterId ? (
                     <button
-                      onClick={() =>
-                        router.push(`/${langCode}/chapter/${dialogue.chapterId}`)
-                      }
+                      onClick={() => startChapter(dialogue.chapterId!)}
                       className="rounded-sm bg-accent px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-ink transition hover:bg-accent-deep"
                     >
                       Enter the day
