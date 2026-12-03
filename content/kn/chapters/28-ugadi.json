@@ -10,30 +10,30 @@
     {
       "kind": "npc",
       "speakerId": "amma",
-      "native": "ಬಂದ್ಯಾ! ಎಲ್ಲರನ್ನು meet ಮಾಡಿಸ್ತೀನಿ. ಆದರೆ ಮೊದಲು — bevu-bella. ಬಾ.",
-      "translit": "bandyā! ellarannu meet māḍistīni. ādare modalu — bevu-bella. bā.",
+      "native": "ಬಂದ್ರಾ! ಎಲ್ಲರಿಗೂ ಪರಿಚಯ ಮಾಡಿಸ್ತೀನಿ. ಆದರೆ ಮೊದಲು — ಬೇವು-ಬೆಲ್ಲ. ಬನ್ನಿ.",
+      "translit": "bandrā! ellarigū paricaya māḍistīni. ādare modalu — bēvu-bella. banni.",
       "en": "You came! I'll introduce you to everyone. But first — bevu-bella. Come.",
-      "emotion": "warm",
+      "emotion": "amused",
       "beat": "for the first time, she's pulling you in by the elbow",
-      "audio": "/audio/kn/chapters/kn-day-28-ugadi/amma-warm-05f72c564d.wav"
+      "audio": "/audio/kn/chapters/kn-day-28-ugadi/amma-amused-d06bd243b0.wav"
     },
     {
       "kind": "npc",
       "speakerId": "amma",
-      "native": "ಒಂದು ಸ್ವಲ್ಪ ಬೇವು — ಕಷ್ಟ. ಒಂದು ಸ್ವಲ್ಪ ಬೆಲ್ಲ — ಸಿಹಿ. ವರ್ಷ ಎಲ್ಲ ಇದು. ಎಲ್ಲ ಕಷ್ಟ ಎಲ್ಲ ಸಿಹಿ ಒಪ್ಪಿಗೆ — ಹಾಗೇ ಬಾಳ್ಬೇಕು.",
-      "translit": "ondu svalpa bēvu — kaṣṭa. ondu svalpa bella — sihi. varṣa ella idu. ella kaṣṭa ella sihi oppige — hāgē bāḷbēku.",
+      "native": "ಸ್ವಲ್ಪ ಬೇವು — ಕಷ್ಟ. ಸ್ವಲ್ಪ ಬೆಲ್ಲ — ಸಿಹಿ. ಇಡೀ ವರ್ಷ ಇದೇ. ಎಲ್ಲ ಕಷ್ಟ ಎಲ್ಲ ಸಿಹಿ ಒಪ್ಪಿಗೆ — ಹಾಗೇ ಬಾಳ್ಬೇಕು.",
+      "translit": "svalpa bēvu — kaṣṭa. svalpa bella — sihi. iḍī varṣa idē. ella kaṣṭa ella sihi oppige — hāgē bāḷbēku.",
       "en": "A little neem — the bitter. A little jaggery — the sweet. That's the whole year. Accept all bitterness, all sweetness — that's how to live.",
       "emotion": "warm",
       "beat": "she puts the mix on your tongue herself. it's the speech she gives every guest.",
-      "audio": "/audio/kn/chapters/kn-day-28-ugadi/amma-warm-627c4a2415.wav"
+      "audio": "/audio/kn/chapters/kn-day-28-ugadi/amma-warm-d1459f1185.wav"
     },
     {
       "kind": "choice",
       "prompt": "You swallow. You say:",
       "choices": [
         {
-          "native": "ಧನ್ಯವಾದ ಆಂಟಿ. ಬೇವು ಮೊದಲ ಸಲ ತಿಂದ್ದು. ಬೆಲ್ಲ ಯಾವತ್ತೂ welcome.",
-          "translit": "dhanyavāda aunty. bēvu modala sala tinddu. bella yāvattū welcome.",
+          "native": "ಧನ್ಯವಾದ ಆಂಟಿ. ಬೇವು ಮೊದಲ ಸಲ ತಿಂದೆ. ಬೆಲ್ಲ ಯಾವಾಗಲೂ ಇಷ್ಟ.",
+          "translit": "dhanyavāda aunty. bēvu modala sala tinde. bella yāvāgalū iṣṭa.",
           "en": "Thank you, aunty. First time eating neem. Jaggery's always welcome.",
           "effects": {
             "fluency": 4,
@@ -61,9 +61,9 @@
       "native": "ಎಲ್ಲರೂ ಒಂದು ಸ್ವಲ್ಪ ಮಾತಾಡಬೇಕು ಸಾರ್. New year — ಒಂದು intention ಹೇಳಬೇಕು. ನೀನು ಒಂದು ಮಾತು ಹೇಳ್ತೀಯಾ ಎಲ್ಲರಿಗೆ?",
       "translit": "ellarū ondu svalpa mātāḍabēku sār. new year — ondu intention hēḷabēku. nīnu ondu mātu hēḷtīyā ellarige?",
       "en": "Everyone has to say a little something. New year — an intention. Will you say one to everybody?",
-      "emotion": "warm",
+      "emotion": "amused",
       "beat": "she didn't warn you. but she's looking at you like she has been believing this would happen.",
-      "audio": "/audio/kn/chapters/kn-day-28-ugadi/anika-warm-1f4aaa03ac.wav"
+      "audio": "/audio/kn/chapters/kn-day-28-ugadi/anika-amused-6df07a804e.wav"
     },
     {
       "kind": "choice",
@@ -112,12 +112,12 @@
     {
       "kind": "npc",
       "speakerId": "appa",
-      "native": "ಮೂರು ತಿಂಗಳಲ್ಲಿ ಇಷ್ಟು speech. ನನ್ನ ಸಹೋದರ ಇಪ್ಪತ್ತು ವರ್ಷ Bangalore ನಲ್ಲಿ — ಒಂದು sentence Kannada ಇಲ್ಲ. ನಿಮ್ಮ accent ಸ್ವಲ್ಪ heavy — ಆದರೆ ಧೈರ್ಯ ಒಳ್ಳೆಯದು. ಸ್ವಾಗತ ತಮ್ಮ.",
-      "translit": "mūru tiṅgaḷalli iṣṭu speech. nanna sahōdara ippattu varṣa Bangalore-nalli — ondu sentence Kannada illa. nimma accent svalpa heavy — ādare dhairya oḷḷeyadu. svāgata tamma.",
-      "en": "This much speech in three months. My brother's been in Bangalore twenty years — not one sentence of Kannada. Your accent is a little heavy — but the bravery is good. Welcome, tamma.",
+      "native": "ಮೂರು ತಿಂಗಳಲ್ಲಿ ಇಷ್ಟು speech. ನನ್ನ ಸಹೋದರ ಇಪ್ಪತ್ತು ವರ್ಷ Bangalore ನಲ್ಲಿ — ಒಂದು ವಾಕ್ಯ Kannada ಬರಲ್ಲ. ನಿಮ್ಮ accent ಸ್ವಲ್ಪ heavy — ಆದರೆ ಧೈರ್ಯ ಒಳ್ಳೆಯದು. ಬಂದಿದ್ದು ಸಂತೋಷ ತಮ್ಮಾ.",
+      "translit": "mūru tiṅgaḷalli iṣṭu speech. nanna sahōdara ippattu varṣa Bangalore-nalli — ondu vākya Kannada baralla. nimma accent svalpa heavy — ādare dhairya oḷḷeyadu. bandiddu santōṣa tammā.",
+      "en": "This much speech in three months. My brother's been in Bangalore twenty years — not one sentence of Kannada. Your accent is a little heavy — but the bravery is good. Glad you came, tamma.",
       "emotion": "warm",
       "beat": "tamma. younger brother, which from him is nearer than son. the room hears it. amma's eyes are wet but she's pouring the next coffee.",
-      "audio": "/audio/kn/chapters/kn-day-28-ugadi/appa-warm-b5d57db6b4.wav"
+      "audio": "/audio/kn/chapters/kn-day-28-ugadi/appa-warm-9964271f9b.wav"
     }
   ]
 }

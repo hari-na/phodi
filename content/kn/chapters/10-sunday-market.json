@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "vendor_aunty",
-      "native": "ಬೇಕಾ ಸಾರ್? Tomato fresh. Kilo ಅರವತ್ತು ರೂಪಾಯಿ.",
-      "translit": "bēkā sār? tomato fresh. kilo aravattu rūpāyi.",
+      "native": "ಬೇಕಾ ಸಾರ್? ಟೊಮ್ಯಾಟೊ fresh. ಕೆ.ಜಿ. ಅರವತ್ತು ರೂಪಾಯಿ.",
+      "translit": "bēkā sār? ṭomyāṭo fresh. ke.ji. aravattu rūpāyi.",
       "en": "Want some, boss? Tomatoes fresh. Sixty rupees a kilo.",
-      "emotion": "neutral",
+      "emotion": "pushy",
       "beat": "the price she gives the office-bag people",
-      "audio": "/audio/kn/chapters/kn-day-10-sunday-market/vendor_aunty-neutral-601f76b9b5.wav"
+      "audio": "/audio/kn/chapters/kn-day-10-sunday-market/vendor_aunty-pushy-9f8ab2141a.wav"
     },
     {
       "kind": "choice",
@@ -88,12 +88,12 @@
     {
       "kind": "npc",
       "speakerId": "vendor_aunty",
-      "native": "ಮೆಣಸಿನಕಾಯಿ free ಸಾರ್. ಮುಂದಿನ ವಾರ ಬರ್ರೀ, ಬೇರೆ ಒಳ್ಳೆ ಬೆಲೆ ಕೊಡ್ತೀನಿ.",
-      "translit": "meṇasinakāyi free sār. mundina vāra barrī, bēre oḷḷe bele koḍtīni.",
+      "native": "ಮುಂದಿನ ವಾರ ಬನ್ನಿ, ಬೇರೆ ಒಳ್ಳೆ ಬೆಲೆ ಕೊಡ್ತೀನಿ.",
+      "translit": "mundina vāra banni, bēre oḷḷe bele koḍtīni.",
       "en": "Chillies on the house, boss. Come next week, I'll give you a better price.",
       "emotion": "warm",
       "beat": "the granddaughter looks up — first time since you arrived",
-      "audio": "/audio/kn/chapters/kn-day-10-sunday-market/vendor_aunty-warm-94e1a17381.wav"
+      "audio": "/audio/kn/chapters/kn-day-10-sunday-market/vendor_aunty-warm-a7f997f0df.wav"
     },
     {
       "kind": "npc",

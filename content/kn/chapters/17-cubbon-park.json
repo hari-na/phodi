@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "ಇದು Pongamia. ಎಲ್ಲ ಸಮಯ ಹೂವು. Bangalore ನಲ್ಲಿ ಒಳ್ಳೆ ಮರ — ಶಬ್ದ ಕಡಿಮೆ ಮಾಡ್ತೆ.",
-      "translit": "idu Pongamia. ella samaya hūvu. Bangalore-nalli oḷḷe mara — śabda kaḍime māḍte.",
+      "native": "ಇದು Pongamia. ವರ್ಷ ಪೂರ್ತಿ ಹೂವು. Bangalore ನಲ್ಲಿ ಒಳ್ಳೆ ಮರ — ಶಬ್ದ ಕಡಿಮೆ ಮಾಡುತ್ತೆ.",
+      "translit": "idu Pongamia. varṣa pūrti hūvu. Bangalore-nalli oḷḷe mara — śabda kaḍime māḍutte.",
       "en": "This is Pongamia. Flowers all year. Good tree for Bangalore — cuts the noise.",
-      "emotion": "warm",
+      "emotion": "hushed",
       "beat": "doesn't look at you. looking up.",
-      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-warm-27a1db6b1d.wav"
+      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-hushed-1dcb831612.wav"
     },
     {
       "kind": "choice",
@@ -45,22 +45,22 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "Architect. ಆದರೆ trees ನನ್ನ amma. ಪ್ರತಿ Sunday ಇಲ್ಲಿ ಬರ್ತೀನಿ — ಒಂದು coffee, ಒಂದು ಮರ.",
-      "translit": "architect. ādare trees nanna amma. prati Sunday illi bartīni — ondu coffee, ondu mara.",
-      "en": "Architect. But trees are my mother's thing. Every Sunday I come here — one coffee, one tree.",
+      "native": "Architect. ಆದರೆ ಮರದ ವಿಷಯ ಅಮ್ಮನದು. ಪ್ರತಿ Sunday ಇಲ್ಲಿಗೆ ಬರ್ತೀನಿ — ಒಂದು ಕಾಫಿ, ಒಂದು ಮರ.",
+      "translit": "architect. ādare marada viṣaya ammanadu. prati Sunday illige bartīni — ondu kāphi, ondu mara.",
+      "en": "Architect. But the trees are my mother's thing. Every Sunday I come here — one coffee, one tree.",
       "emotion": "warm",
       "beat": "now she's looking at you",
-      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-warm-5c99990aa1.wav"
+      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-warm-8f7caecee7.wav"
     },
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "Engineer means — what kind of engineer? Coding? ಅಥವಾ ಬೇರೆ?",
-      "translit": "engineer means — what kind of engineer? coding? athavā bēre?",
-      "en": "Engineer means — what kind? Coding? Or something else?",
-      "emotion": "warm",
+      "native": "Engineer ಅಂದ್ರೆ — ಯಾವ ತರಹದ engineer? Coding? ಅಥವಾ ಬೇರೆ?",
+      "translit": "engineer andre — yāva tarahada engineer? coding? athavā bēre?",
+      "en": "Engineer meaning — what kind of engineer? Coding? Or something else?",
+      "emotion": "amused",
       "beat": "the casual interrogation begins",
-      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-warm-8b5c5dc81f.wav"
+      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-amused-803ac712de.wav"
     },
     {
       "kind": "choice",
@@ -106,22 +106,22 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "Sir alla. ತುಂಬಾ formal ಆಗ್ತಾ ಇದೀರಿ. Ee Bangalore ನಲ್ಲಿ Anika ಸಾಕು.",
+      "native": "Sir alla. ತುಂಬಾ formal ಆಗ್ತಾ ಇದೀರಿ. ಈ Bangalore ನಲ್ಲಿ Anika ಸಾಕು.",
       "translit": "sir alla. tumbā formal āgtā idīri. ee Bangalore-nalli Anika sāku.",
       "en": "Not 'boss.' You're being too formal. In Bangalore, just Anika is fine.",
       "emotion": "amused",
       "beat": "tucking a strand of hair. trying not to laugh.",
-      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-amused-c3fbe87850.wav"
+      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-amused-7196316d0c.wav"
     },
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "ಒಂದು homework ಸಾರ್... sorry, [your name]. Conversational Kannada needs practice — every day five sentences with a real person. Not your cook, not your watchman. ಗೆಳೆಯ ಬೇಕು.",
-      "translit": "ondu homework sār... sorry, [your name]. conversational Kannada needs practice — every day five sentences with a real person. not your cook, not your watchman. geḷeya bēku.",
-      "en": "One bit of homework, boss — sorry, [you]. Conversational Kannada needs practice — five sentences a day with a real person. Not your cook, not your watchman. A friend.",
-      "emotion": "warm",
+      "native": "ಒಂದು homework ಸಾರ್... sorry, [your name]. Conversational Kannada ಗೆ practice ಬೇಕು — ದಿನಕ್ಕೆ ಐದು sentence, ಒಬ್ಬ ನಿಜವಾದ ಮನುಷ್ಯನ ಜೊತೆ. ನಿಮ್ಮ cook ಅಲ್ಲ, watchman ಅಲ್ಲ. ಗೆಳೆಯ ಬೇಕು.",
+      "translit": "ondu homework sār... sorry, [your name]. conversational Kannada-ge practice bēku — dinakke aidu sentence, obba nijavāda manuṣyana jote. nimma cook alla, watchman alla. geḷeya bēku.",
+      "en": "One bit of homework, boss — sorry, [your name]. Conversational Kannada needs practice — five sentences a day, with a real person. Not your cook, not your watchman. A friend.",
+      "emotion": "hushed",
       "beat": "ಗೆಳೆಯ. she said friend, looking at you.",
-      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-warm-38c395d87c.wav"
+      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-hushed-9c6752579b.wav"
     },
     {
       "kind": "choice",

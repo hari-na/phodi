@@ -54,9 +54,9 @@
       "native": "ಕೆಮ್ಮು ಬರ್ತಾ ಇದೆಯಾ? ಒಣಗಿದ ಕೆಮ್ಮು ಅಥವಾ ಕಫ?",
       "translit": "kemmu bartā ideyā? oṇagida kemmu athavā kapha?",
       "en": "Are you coughing? Dry cough or with phlegm?",
-      "emotion": "neutral",
+      "emotion": "stern",
       "beat": "puts the marker down. clinical now.",
-      "audio": "/audio/kn/chapters/kn-day-15-pharmacy/pharmacist-neutral-5f6328262c.wav"
+      "audio": "/audio/kn/chapters/kn-day-15-pharmacy/pharmacist-stern-d9fd34a7da.wav"
     },
     {
       "kind": "choice",

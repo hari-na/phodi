@@ -62,9 +62,9 @@
       "native": "Two weeks ಗೆ ಚೆನ್ನಾಗಿ ಹೇಳ್ತೀರಾ ಸಾರ್. ಯಾವ book ಹುಡುಕ್ತಾ ಇದೀರಿ?",
       "translit": "two weeks-ge cennāgi hēḷtīrā sār. yāva book huḍuktā idīri?",
       "en": "For two weeks, you speak well, boss. What book are you looking for?",
-      "emotion": "warm",
+      "emotion": "amused",
       "beat": "her own copy of something tucked under one arm",
-      "audio": "/audio/kn/chapters/kn-day-16-bookstore/anika-warm-5090ad3f95.wav"
+      "audio": "/audio/kn/chapters/kn-day-16-bookstore/anika-amused-f44f7a35f5.wav"
     },
     {
       "kind": "choice",
@@ -114,12 +114,12 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "ನಾನು Anika. ಒಂದು kaapi try ಮಾಡ್ತೀರಾ next door? Conversational Kannada — I can help.",
-      "translit": "nānu Anika. ondu kaapi try māḍtīrā next door? conversational Kannada — I can help.",
+      "native": "ನಾನು Anika. ಒಂದು ಕಾಫಿ try ಮಾಡ್ತೀರಾ ಪಕ್ಕದಲ್ಲಿ? Conversational Kannada — I can help.",
+      "translit": "nānu Anika. ondu kāphi try māḍtīrā pakkadalli? conversational Kannada — I can help.",
       "en": "I'm Anika. Coffee next door? Conversational Kannada — I can help.",
-      "emotion": "warm",
+      "emotion": "hushed",
       "beat": "the offer is light. the eye contact isn't.",
-      "audio": "/audio/kn/chapters/kn-day-16-bookstore/anika-warm-e65bac822a.wav"
+      "audio": "/audio/kn/chapters/kn-day-16-bookstore/anika-hushed-20123847f4.wav"
     },
     {
       "kind": "choice",

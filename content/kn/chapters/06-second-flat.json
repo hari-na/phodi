@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "mysuru_uncle",
-      "native": "ನಮಸ್ಕಾರ ಸಾರ್. ಬನ್ನಿ. ನೀವು engineer ಅಂದ್ರೆ?",
-      "translit": "namaskāra sār. banni. nīvu engineer andre?",
+      "native": "ನಮಸ್ಕಾರ ಸಾರ್. ಬನ್ನಿ. ನೀವೇ engineer ಅಲ್ವಾ?",
+      "translit": "namaskāra sār. banni. nīvē engineer alvā?",
       "en": "Hello, boss. Come. You're the engineer?",
       "emotion": "neutral",
       "beat": "folds the paper, takes his time",
-      "audio": "/audio/kn/chapters/kn-day-06-second-flat/mysuru_uncle-neutral-edcaabca67.wav"
+      "audio": "/audio/kn/chapters/kn-day-06-second-flat/mysuru_uncle-neutral-22230c1c65.wav"
     },
     {
       "kind": "choice",
@@ -52,12 +52,12 @@
     {
       "kind": "npc",
       "speakerId": "mysuru_uncle",
-      "native": "ಬನ್ನಿ ಮೇಲೆ. ಎರಡು bedroom, ಒಂದು hall, kitchen. ಮನೆ ಚಿಕ್ಕ — but ಗಾಳಿ ಬೆಳಕು ಸಾಕು.",
-      "translit": "banni mēle. eraḍu bedroom, ondu hall, kitchen. mane cikka — but gāḷi beḷaku sāku.",
+      "native": "ಬನ್ನಿ ಮೇಲೆ. ಎರಡು bedroom, ಒಂದು hall, kitchen. ಮನೆ ಚಿಕ್ಕದು — ಆದರೆ ಗಾಳಿ ಬೆಳಕು ಸಾಕು.",
+      "translit": "banni mēle. eraḍu bedroom, ondu hall, kitchen. mane cikkadu — ādare gāḷi beḷaku sāku.",
       "en": "Come up. Two bedrooms, one hall, kitchen. The house is small — but enough light and air.",
-      "emotion": "neutral",
+      "emotion": "tired",
       "beat": "climbing the stairs slowly, one hand on the railing",
-      "audio": "/audio/kn/chapters/kn-day-06-second-flat/mysuru_uncle-neutral-f65c0b1d52.wav"
+      "audio": "/audio/kn/chapters/kn-day-06-second-flat/mysuru_uncle-tired-d34195a608.wav"
     },
     {
       "kind": "npc",
@@ -65,9 +65,9 @@
       "native": "Twenty-two thousand. ಆರು ತಿಂಗಳ advance. ಸಾಕು ತಾನೇ?",
       "translit": "twenty-two thousand. āru tiṅgaḷa advance. sāku tānē?",
       "en": "Twenty-two thousand. Six months advance. Is that enough?",
-      "emotion": "neutral",
+      "emotion": "stern",
       "beat": "doesn't haggle. just states it. waits.",
-      "audio": "/audio/kn/chapters/kn-day-06-second-flat/mysuru_uncle-neutral-1efcd51367.wav"
+      "audio": "/audio/kn/chapters/kn-day-06-second-flat/mysuru_uncle-stern-250cc4cc7b.wav"
     },
     {
       "kind": "choice",

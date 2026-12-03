@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "amma",
-      "native": "ಸಾರ್. ಬನ್ನಿ. Coffee ಬರುತ್ತೆ. ಏನು ಮಾತಾಡಬೇಕು — ಮಾತಾಡಿ.",
-      "translit": "sār. banni. coffee barutte. ēnu mātāḍabēku — mātāḍi.",
-      "en": "Sit. Coffee's coming. Whatever you came to say — say it.",
-      "emotion": "neutral",
+      "native": "ಬನ್ನಿ. ಕಾಫಿ ಬರುತ್ತೆ. ಏನು ಮಾತಾಡಬೇಕು — ಮಾತಾಡಿ.",
+      "translit": "banni. kāphi barutte. ēnu mātāḍabēku — mātāḍi.",
+      "en": "Come. Coffee's coming. Whatever you came to say — say it.",
+      "emotion": "stern",
       "beat": "no preamble. she knows why you're here.",
-      "audio": "/audio/kn/chapters/kn-day-27-apology/amma-neutral-a81321a848.wav"
+      "audio": "/audio/kn/chapters/kn-day-27-apology/amma-stern-27bd9e0994.wav"
     },
     {
       "kind": "choice",
@@ -36,7 +36,7 @@
           "setFlag": "amma_recovered"
         },
         {
-          "native": "ಆಂಟಿ. Sorry for ee misstep. ಇನ್ನು careful ಇರ್ತೀನಿ.",
+          "native": "ಆಂಟಿ. Sorry for ಈ misstep. ಇನ್ನು careful ಇರ್ತೀನಿ.",
           "translit": "aunty. sorry for ee misstep. innu careful irtīni.",
           "en": "Aunty. Sorry for the misstep. I'll be careful from now.",
           "effects": {
@@ -60,22 +60,22 @@
     {
       "kind": "npc",
       "speakerId": "amma",
-      "native": "Hm. Coffee ಇದೆ — ತಗೋಳಿ. Mistake ಗೊತ್ತಾಗಿದ್ರೆ ಸಾಕು. ನಾನು ಯಾವತ್ತೂ ಯಾರಿಗೂ correct ಮಾಡಲ್ಲ.",
-      "translit": "hm. coffee ide — tagoḷi. mistake gottāgidre sāku. nānu yāvattū yārigū correct māḍalla.",
+      "native": "ಹ್ಮ್. ಕಾಫಿ ಇದೆ — ತಗೋಳಿ. ತಪ್ಪು ಗೊತ್ತಾಗಿದ್ರೆ ಸಾಕು. ನಾನು ಯಾವತ್ತೂ ಯಾರನ್ನೂ ತಿದ್ದಲ್ಲ.",
+      "translit": "hm. kāphi ide — tagoḷi. tappu gottāgidre sāku. nānu yāvattū yārannū tiddalla.",
       "en": "Hmm. Coffee's here — take some. Knowing the mistake is enough. I never correct anyone.",
       "emotion": "warm",
       "beat": "the smallest nod. the test wasn't whether you'd slip; it was whether you'd notice.",
-      "audio": "/audio/kn/chapters/kn-day-27-apology/amma-warm-23d8c30881.wav"
+      "audio": "/audio/kn/chapters/kn-day-27-apology/amma-warm-0813af2e0e.wav"
     },
     {
       "kind": "npc",
       "speakerId": "appa",
-      "native": "ನೀನು — ನೀವು — engineer ತಾನೇ. ಚೆನ್ನಾಗಿ ಕಲಿಯ್ತಾ ಇದ್ದೀರಿ. ಮುಂದುವರಿ.",
-      "translit": "nīnu — nīvu — engineer tānē. cennāgi kaliytā iddīri. munduvari.",
-      "en": "You're — nīvu — an engineer. Learning well. Keep going.",
-      "emotion": "warm",
+      "native": "ನೀನು — ನೀವು — engineer ತಾನೇ. ಚೆನ್ನಾಗಿ ಕಲೀತಾ ಇದ್ದೀರಿ. ಮುಂದುವರಿಸಿ.",
+      "translit": "nīnu — nīvu — engineer tānē. cennāgi kalītā iddīri. munduvarisi.",
+      "en": "You're — nīvu — an engineer. Learning well. Keep it up.",
+      "emotion": "amused",
       "beat": "he corrected himself mid-sentence. that was a joke. that was his joke.",
-      "audio": "/audio/kn/chapters/kn-day-27-apology/appa-warm-f6cfd65878.wav"
+      "audio": "/audio/kn/chapters/kn-day-27-apology/appa-amused-e4caf02100.wav"
     },
     {
       "kind": "choice",
@@ -113,19 +113,19 @@
       "native": "Amma, Appa — ನಾನು coffee ತಗೊಂಡು ಬರ್ತೀನಿ. ಸಾರ್ ಜೊತೆ ಸ್ವಲ್ಪ ಹೊರಗೆ ನಿಲ್ಲೋಣ.",
       "translit": "Amma, Appa — nānu coffee tagoṇḍu bartīni. sār jote svalpa horage nillōṇa.",
       "en": "Amma, Appa — let me take coffee out. I'll stand a bit outside with him.",
-      "emotion": "warm",
+      "emotion": "hushed",
       "beat": "she stands. you stand. Amma nods. it's permission.",
-      "audio": "/audio/kn/chapters/kn-day-27-apology/anika-warm-072c99f201.wav"
+      "audio": "/audio/kn/chapters/kn-day-27-apology/anika-hushed-8177300c4c.wav"
     },
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "Ee ರೀತಿ apologise ಮಾಡಿದ್ದು ಸಾಕು. ನನಗೆ ಸ್ವಲ್ಪ ಸಮಯ ಬೇಕು. But — ನೀನು — sorry — ನೀವು — gah, ನಾವು ಎಲ್ಲರೂ make ಮಾಡ್ತೀವಿ.",
+      "native": "ಈ ರೀತಿ apologise ಮಾಡಿದ್ದು ಸಾಕು. ನನಗೆ ಸ್ವಲ್ಪ ಸಮಯ ಬೇಕು. But — ನೀನು — sorry — ನೀವು — gah, ನಾವು ಎಲ್ಲರೂ make ಮಾಡ್ತೀವಿ.",
       "translit": "ee rīti apologise māḍiddu sāku. nanage svalpa samaya bēku. but — nīnu — sorry — nīvu — gah, nāvu ellarū make māḍtīvi.",
       "en": "That kind of apology is enough. I need a little time. But — nīnu — sorry — nīvu — gah, all of us make mistakes.",
       "emotion": "hushed",
       "beat": "she laughs at her own slip. you laugh. for the first time this week the air is lighter.",
-      "audio": "/audio/kn/chapters/kn-day-27-apology/anika-hushed-4cd28f4f0d.wav"
+      "audio": "/audio/kn/chapters/kn-day-27-apology/anika-hushed-a40e76e8c7.wav"
     }
   ]
 }

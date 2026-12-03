@@ -18,9 +18,9 @@
       "native": "ಎಲ್ಲಿಗೆ ಸಾರ್?",
       "translit": "ellige sār?",
       "en": "Where to, boss?",
-      "emotion": "neutral",
+      "emotion": "pushy",
       "beat": "leaning over the handlebar, eyeing your suitcase",
-      "audio": "/audio/kn/chapters/kn-day-01-airport/ravi_auto-neutral-5ce5c03fb6.wav"
+      "audio": "/audio/kn/chapters/kn-day-01-airport/ravi_auto-pushy-1344b3b97e.wav"
     },
     {
       "kind": "choice",
@@ -58,12 +58,12 @@
     {
       "kind": "npc",
       "speakerId": "ravi_auto",
-      "native": "ಐನೂರು ರೂಪಾಯಿ, ಸಾರ್. ಮಳೆ ಬೀಳ್ತಾ ಇದೆ.",
-      "translit": "ainūru rūpāyi, sār. maḷe bīḷtā ide.",
+      "native": "ಐನೂರು ರೂಪಾಯಿ, ಸಾರ್. ಮಳೆ ಬರ್ತಾ ಇದೆ.",
+      "translit": "ainūru rūpāyi, sār. maḷe bartā ide.",
       "en": "Five hundred rupees, boss. It's raining.",
       "emotion": "pushy",
       "beat": "a beat too quick — he's already decided you don't know the meter",
-      "audio": "/audio/kn/chapters/kn-day-01-airport/ravi_auto-pushy-6b2697db44.wav"
+      "audio": "/audio/kn/chapters/kn-day-01-airport/ravi_auto-pushy-73266a7472.wav"
     },
     {
       "kind": "choice",
@@ -118,9 +118,9 @@
       "native": "ಆಯ್ತು ಸಾರ್. ಮುನ್ನೂರು ರೂಪಾಯಿ. ಬನ್ನಿ.",
       "translit": "āytu sār. munnūru rūpāyi. banni.",
       "en": "Alright boss. Three hundred rupees. Hop in.",
-      "emotion": "neutral",
+      "emotion": "warm",
       "beat": "the price he'd give a local — fair, because you sounded like one",
-      "audio": "/audio/kn/chapters/kn-day-01-airport/ravi_auto-neutral-fb5af177fd.wav"
+      "audio": "/audio/kn/chapters/kn-day-01-airport/ravi_auto-warm-aaae6cf803.wav"
     }
   ]
 }

@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "ನೀನು ನಿಜವಾಗಿ ಕಲಿಯ್ತಾ ಇದ್ಯಾ — ಅಥವಾ ಸ್ವಲ್ಪ perform ಮಾಡ್ತಾ ಇದ್ಯಾ? Tonight Divya ಜೊತೆ — ಒಂದು good performance ಆಗಿತ್ತು. Genuine ಆಗಿತ್ತಾ ಅಲ್ಲ ಗೊತ್ತಿಲ್ಲ.",
-      "translit": "nīnu nijavāgi kaliytā idyā — athavā svalpa perform māḍtā idyā? tonight Divya jote — ondu good performance āgittu. genuine āgittā alla gottilla.",
+      "native": "ನೀನು ನಿಜವಾಗಿ ಕಲೀತಾ ಇದ್ಯಾ — ಅಥವಾ ಸ್ವಲ್ಪ perform ಮಾಡ್ತಾ ಇದ್ಯಾ? Tonight Divya ಜೊತೆ — ಒಂದು good performance ಆಗಿತ್ತು. Genuine ಆಗಿತ್ತಾ ಅಲ್ಲ ಗೊತ್ತಿಲ್ಲ.",
+      "translit": "nīnu nijavāgi kalītā idyā — athavā svalpa perform māḍtā idyā? tonight Divya jote — ondu good performance āgittu. genuine āgittā alla gottilla.",
       "en": "Are you actually learning — or are you performing a little? Tonight with Divya — that was a good performance. Whether it was real, I don't know.",
       "emotion": "stern",
       "beat": "not raising her voice. that's the problem.",
-      "audio": "/audio/kn/chapters/kn-day-26-fight/anika-stern-50bdb35e32.wav"
+      "audio": "/audio/kn/chapters/kn-day-26-fight/anika-stern-234d3eb827.wav"
     },
     {
       "kind": "choice",
@@ -63,12 +63,12 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "ನನಗೋಸ್ಕರ ಅಲ್ಲ — ಎಂದು ಹೇಳಿದ್ದು ಒಳ್ಳೆಯದು. ಆದರೆ ನೀನು ಯಾವತ್ತಾದರೂ ಮನೆ ಗೆ ಹೋಗ್ತೀಯ.",
-      "translit": "nanagōskara alla — endu hēḷiddu oḷḷeyadu. ādare nīnu yāvattādarū mane-ge hōgtīya.",
+      "native": "ನನಗೋಸ್ಕರ ಅಲ್ಲ — ಎಂದು ಹೇಳಿದ್ದು ಒಳ್ಳೆಯದು. ಆದರೆ ನೀನು ಒಂದಿನ ಮನೆಗೆ ಹೋಗ್ತೀಯ.",
+      "translit": "nanagōskara alla — endu hēḷiddu oḷḷeyadu. ādare nīnu ondina manege hōgtīya.",
       "en": "'Not for me' — good that you said that. But someday you'll go home.",
       "emotion": "hushed",
       "beat": "the real fear, finally said out loud",
-      "audio": "/audio/kn/chapters/kn-day-26-fight/anika-hushed-9fae5f9de6.wav"
+      "audio": "/audio/kn/chapters/kn-day-26-fight/anika-hushed-2bfbcc866a.wav"
     },
     {
       "kind": "choice",
@@ -153,12 +153,12 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "ನಾನು ಈಗ ಹೋಗ್ತೀನಿ. Tomorrow ಬೆಳಿಗ್ಗೆ Amma ಗೆ help ಬೇಕು. Sunday — see you.",
-      "translit": "nānu īga hōgtīni. tomorrow beḷigge Amma-ge help bēku. Sunday — see you.",
+      "native": "ನಾನು ಈಗ ಹೋಗ್ತೀನಿ. ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಅಮ್ಮಂಗೆ ಸಹಾಯ ಬೇಕು. Sunday — see you.",
+      "translit": "nānu īga hōgtīni. nāḷe beḷigge ammaṅge sahāya bēku. Sunday — see you.",
       "en": "I'll go now. Tomorrow morning Amma needs help. Sunday — see you.",
-      "emotion": "warm",
+      "emotion": "tired",
       "beat": "stands up. picks up her bag. she doesn't look back at the door, but she pauses there for a half second.",
-      "audio": "/audio/kn/chapters/kn-day-26-fight/anika-warm-c3a3171358.wav"
+      "audio": "/audio/kn/chapters/kn-day-26-fight/anika-tired-34ad2ffd00.wav"
     }
   ]
 }

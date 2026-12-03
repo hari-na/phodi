@@ -13,9 +13,9 @@
       "native": "ನಮಸ್ಕಾರ ಸಾರ್. ನೀವು ಬುಕ್ ಮಾಡಿದ್ದೀರಾ?",
       "translit": "namaskāra sār. nīvu buk māḍiddīrā?",
       "en": "Hello boss. Have you booked?",
-      "emotion": "neutral",
+      "emotion": "tired",
       "beat": "barely glances up from the register",
-      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-neutral-b6f1bd8551.wav"
+      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-tired-101130d062.wav"
     },
     {
       "kind": "choice",
@@ -60,20 +60,20 @@
     {
       "kind": "npc",
       "speakerId": "hotel_clerk",
-      "native": "ಕ್ಷಮಿಸಿ ಸಾರ್. ನಿಮ್ಮ booking ರಲ್ಲಿ ಒಂದು ಸಣ್ಣ problem ಇದೆ. Breakfast ಸೇರಿಸಿಲ್ಲ.",
-      "translit": "kṣamisi sār. nimma booking-ralli ondu saṇṇa problem ide. breakfast sērisilla.",
+      "native": "ಕ್ಷಮಿಸಿ ಸಾರ್. ನಿಮ್ಮ booking ನಲ್ಲಿ ಒಂದು ಸಣ್ಣ problem ಇದೆ. Breakfast ಸೇರಿಲ್ಲ.",
+      "translit": "kṣamisi sār. nimma booking-nalli ondu saṇṇa problem ide. breakfast sērilla.",
       "en": "Sorry boss. There's a small problem with your booking. Breakfast isn't included.",
       "emotion": "hushed",
       "beat": "as if she's apologising for the receipt printer",
-      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-hushed-9c7be6d0b6.wav"
+      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-hushed-16efd3c47d.wav"
     },
     {
       "kind": "choice",
       "prompt": "You say:",
       "choices": [
         {
-          "native": "ಪರವಾಗಿಲ್ಲ. Booking ರಲ್ಲಿ included ಅಂತ ಇತ್ತು. ನೋಡಿ ಪ್ಲೀಸ್.",
-          "translit": "paravāgilla. booking-ralli included anta ittu. nōḍi please.",
+          "native": "ಪರವಾಗಿಲ್ಲ. Booking ನಲ್ಲಿ included ಅಂತ ಇತ್ತು. ನೋಡಿ ಪ್ಲೀಸ್.",
+          "translit": "paravāgilla. booking-nalli included anta ittu. nōḍi please.",
           "en": "It's okay. The booking said it was included. Please check.",
           "effects": {
             "fluency": 3,
@@ -112,12 +112,12 @@
     {
       "kind": "npc",
       "speakerId": "hotel_clerk",
-      "native": "ಸಿಕ್ಕಿತು ಸಾರ್. Tomorrow breakfast ಕೊಡ್ತಾರೆ. Room three-oh-four. Wi-Fi password ಇಲ್ಲಿ ಇದೆ.",
-      "translit": "sikkitu sār. tomorrow breakfast koḍtāre. room three-oh-four. Wi-Fi password illi ide.",
+      "native": "ಸರಿ ಆಯ್ತು ಸಾರ್. ನಾಳೆ breakfast ಕೊಡ್ತಾರೆ. Room three-oh-four. Wi-Fi password ಇಲ್ಲಿದೆ.",
+      "translit": "sari āytu sār. nāḷe breakfast koḍtāre. room three-oh-four. Wi-Fi password illide.",
       "en": "Sorted, boss. They'll give you breakfast tomorrow. Room three-oh-four. The Wi-Fi password is here.",
-      "emotion": "warm",
+      "emotion": "neutral",
       "beat": "slides the key card and a printed slip across the desk",
-      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-warm-279a8cfbcb.wav"
+      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-neutral-9b4aec024d.wav"
     },
     {
       "kind": "choice",
@@ -144,12 +144,12 @@
     {
       "kind": "npc",
       "speakerId": "hotel_clerk",
-      "native": "ಶುಭ ರಾತ್ರಿ ಸಾರ್. Welcome.",
-      "translit": "śubha rātri sār. welcome.",
+      "native": "ಗುಡ್ ನೈಟ್ ಸಾರ್. ಆರಾಮಾಗಿ ಇರಿ.",
+      "translit": "guḍ naiṭ sār. ārāmāgi iri.",
       "en": "Good night, boss. Welcome.",
       "emotion": "warm",
       "beat": "the smile reaches her eyes this time",
-      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-warm-5b45daa203.wav"
+      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-warm-3f4a4d1077.wav"
     }
   ]
 }

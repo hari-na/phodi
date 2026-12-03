@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "rangaswamy",
-      "native": "ಸಾರ್! ಬನ್ನಿ ಬನ್ನಿ. ಮಾಲೀಕ out of town ಇದ್ದಾರೆ — ನಾನು key ಇಟ್ಟಿದ್ದೇನೆ.",
-      "translit": "sār! banni banni. mālīka out of town iddāre — nānu key iṭṭiddēne.",
+      "native": "ಸಾರ್! ಬನ್ನಿ ಬನ್ನಿ. Owner out of town ಇದ್ದಾರೆ — ನಾನು key ಇಟ್ಟಿದ್ದೇನೆ.",
+      "translit": "sār! banni banni. owner out of town iddāre — nānu key iṭṭiddēne.",
       "en": "Boss! Come come. The owner's out of town — I have the keys.",
-      "emotion": "warm",
+      "emotion": "pushy",
       "beat": "key chain spinning on one finger, phone wedged between ear and shoulder",
-      "audio": "/audio/kn/chapters/kn-day-05-first-flat/rangaswamy-warm-8bc66af10f.wav"
+      "audio": "/audio/kn/chapters/kn-day-05-first-flat/rangaswamy-pushy-65fc5c65f0.wav"
     },
     {
       "kind": "npc",
@@ -30,12 +30,12 @@
     {
       "kind": "npc",
       "speakerId": "rangaswamy",
-      "native": "ಇಲ್ಲಿ ಬಚ್ಚಲು, ಇಲ್ಲಿ kitchen. Geyser ಸ್ವಲ್ಪ problem ಇದೆ but ನಾಳೆ fix.",
-      "translit": "illi baccalu, illi kitchen. geyser svalpa problem ide but nāḷe fix.",
+      "native": "ಇಲ್ಲಿ ಬಾತ್‌ರೂಮ್, ಇಲ್ಲಿ kitchen. Geyser ಸ್ವಲ್ಪ problem ಇದೆ but ನಾಳೆ fix.",
+      "translit": "illi bātrūm, illi kitchen. geyser svalpa problem ide but nāḷe fix.",
       "en": "Bathroom here, kitchen here. Geyser has a small problem — but tomorrow fix.",
       "emotion": "pushy",
       "beat": "the geyser is unplugged. the tap is dripping. the wall has a damp patch.",
-      "audio": "/audio/kn/chapters/kn-day-05-first-flat/rangaswamy-pushy-e40eb54479.wav"
+      "audio": "/audio/kn/chapters/kn-day-05-first-flat/rangaswamy-pushy-2441650b32.wav"
     },
     {
       "kind": "choice",
@@ -117,12 +117,12 @@
     {
       "kind": "npc",
       "speakerId": "rangaswamy",
-      "native": "Hmm. ಸರಿ ಸಾರ್. ನಾಳೆ ಬೇರೆ ಒಂದು ತೋರಿಸ್ತೀನಿ. Indiranagar ನಲ್ಲಿ ಒಂದು ಇದೆ — Krishnamurthy uncle ಮಾಲೀಕ. ಸ್ವಲ್ಪ ಚಿಕ್ಕ but clean.",
-      "translit": "hmm. sari sār. nāḷe bēre ondu tōristīni. Indiranagar-nalli ondu ide — Krishnamurthy uncle mālīka. svalpa cikka but clean.",
+      "native": "Hmm. ಸರಿ ಸಾರ್. ನಾಳೆ ಬೇರೆ ಒಂದು ತೋರಿಸ್ತೀನಿ. Indiranagar ನಲ್ಲಿ ಒಂದು ಇದೆ — Krishnamurthy uncle owner. ಸ್ವಲ್ಪ ಚಿಕ್ಕ but clean.",
+      "translit": "hmm. sari sār. nāḷe bēre ondu tōristīni. Indiranagar-nalli ondu ide — Krishnamurthy uncle owner. svalpa cikka but clean.",
       "en": "Hmm. Okay boss. Tomorrow I'll show another. There's one in Indiranagar — Krishnamurthy uncle is the owner. A bit smaller, but clean.",
-      "emotion": "neutral",
+      "emotion": "warm",
       "beat": "the hustle softens — he's reading the room now",
-      "audio": "/audio/kn/chapters/kn-day-05-first-flat/rangaswamy-neutral-a91bc6065a.wav"
+      "audio": "/audio/kn/chapters/kn-day-05-first-flat/rangaswamy-warm-e1a52bdf4f.wav"
     }
   ]
 }

@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "karthik",
-      "native": "ಬಂದ್ಯಾ ಬಾಸ್! ನಿನ್ನ pint already ordered. Ee dark ale try ಮಾಡು — ಒಳ್ಳೆಯದು.",
+      "native": "ಬಂದ್ಯಾ ಬಾಸ್! ನಿನ್ನ pint already ordered. ಈ dark ale try ಮಾಡು — ಒಳ್ಳೆಯದು.",
       "translit": "bandyā bās! ninna pint already ordered. ee dark ale try māḍu — oḷḷeyadu.",
       "en": "You're here, boss! Pint already ordered for you. Try this dark ale — it's good.",
-      "emotion": "warm",
+      "emotion": "amused",
       "beat": "claps your shoulder hard enough that you spill a little",
-      "audio": "/audio/kn/chapters/kn-day-11-first-friday/karthik-warm-8113bc9e2c.wav"
+      "audio": "/audio/kn/chapters/kn-day-11-first-friday/karthik-amused-4252f301fe.wav"
     },
     {
       "kind": "npc",
@@ -61,22 +61,22 @@
     {
       "kind": "npc",
       "speakerId": "karthik",
-      "native": "Yaaru helideyo Karthik ಒಳ್ಳೆ ಜನ ಸಿಗ್ತಾರೆ ಅಂತ? ನಾವೆಲ್ಲ ಕೆಟ್ಟವರು. Especially ee Suresh — boss is watching, boss is watching ಅಂತ ಹೇಳ್ತಾ ಇರ್ತಾನೆ.",
-      "translit": "yāru helideyo Karthik oḷḷe jana sigtāre anta? nāvella keṭṭavaru. especially ee Suresh — boss is watching, boss is watching anta hēḷtā irtāne.",
+      "native": "ಯಾರು ಹೇಳಿದ್ರು Karthik ಒಳ್ಳೆ ಜನ ಸಿಗ್ತಾರೆ ಅಂತ? ನಾವೆಲ್ಲ ಕೆಟ್ಟವರು. Especially ಈ Suresh — boss is watching, boss is watching ಅಂತ ಹೇಳ್ತಾ ಇರ್ತಾನೆ.",
+      "translit": "yāru hēḷidru Karthik oḷḷe jana sigtāre anta? nāvella keṭṭavaru. especially ī Suresh — boss is watching, boss is watching anta hēḷtā irtāne.",
       "en": "Who said Karthik's people are good? We're all bad. Especially this Suresh — keeps saying 'boss is watching, boss is watching'.",
       "emotion": "amused",
       "beat": "the table laughs. someone protests in Tamil. it gets louder.",
-      "audio": "/audio/kn/chapters/kn-day-11-first-friday/karthik-amused-ab282315b0.wav"
+      "audio": "/audio/kn/chapters/kn-day-11-first-friday/karthik-amused-fcf08416a5.wav"
     },
     {
       "kind": "npc",
       "speakerId": "karthik",
-      "native": "Anyway. Two rules ಬಾಸ್. Manager Ravi ಗೆ promise ಮಾಡಬೇಡ Friday EOD. ಅವನು ಎಲ್ಲ remember ಮಾಡ್ತಾನೆ. And ee canteen sambar ಮಾತ್ರ — bisi bele bath skip.",
+      "native": "Anyway. Two rules ಬಾಸ್. Manager Ravi ಗೆ promise ಮಾಡಬೇಡ Friday EOD. ಅವನು ಎಲ್ಲ remember ಮಾಡ್ತಾನೆ. And ಈ canteen sambar ಮಾತ್ರ — bisi bele bath skip.",
       "translit": "anyway. two rules bās. manager Ravi-ge promise māḍabēḍa Friday EOD. avanu ella remember māḍtāne. and ee canteen sambar mātra — bisi bele bath skip.",
       "en": "Anyway. Two rules, boss. Never promise Manager Ravi anything by Friday EOD — he remembers everything. And in the canteen — only the sambar. Skip the bisi bele bath.",
-      "emotion": "warm",
+      "emotion": "amused",
       "beat": "his hand wraps around the back of your chair — you're in",
-      "audio": "/audio/kn/chapters/kn-day-11-first-friday/karthik-warm-e1775dbc0e.wav"
+      "audio": "/audio/kn/chapters/kn-day-11-first-friday/karthik-amused-c15707d3c7.wav"
     },
     {
       "kind": "choice",
@@ -104,12 +104,12 @@
     {
       "kind": "npc",
       "speakerId": "karthik",
-      "native": "Ee ee, that's how we keep ee boy! ಮುಂದಿನ ವಾರ Saturday — colleague ಒಬ್ಬನ housewarming. ನೀನು ಬರಬೇಕು.",
+      "native": "ಈ ಈ, that's how we keep ಈ boy! ಮುಂದಿನ ವಾರ Saturday — colleague ಒಬ್ಬನ housewarming. ನೀನು ಬರಬೇಕು.",
       "translit": "ee ee, that's how we keep ee boy! mundina vāra Saturday — colleague obbana housewarming. nīnu barabēku.",
       "en": "Ee ee, that's how we keep this boy! Next Saturday — a colleague's housewarming. You're coming.",
-      "emotion": "warm",
+      "emotion": "amused",
       "beat": "not a question. you're in the calendar now.",
-      "audio": "/audio/kn/chapters/kn-day-11-first-friday/karthik-warm-ed5b6fcaea.wav"
+      "audio": "/audio/kn/chapters/kn-day-11-first-friday/karthik-amused-716fdd5bd1.wav"
     }
   ]
 }

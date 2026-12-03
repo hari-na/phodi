@@ -60,12 +60,12 @@
     {
       "kind": "npc",
       "speakerId": "lokesh",
-      "native": "ಒಂದು ಮಾತು ಸಾರ್. Krishnamurthy uncle ಸ್ವಲ್ಪ traditional. Madam ಬರ್ತಾರೆ — ಸರಿ. ಆದರೆ uncle ಗೆ confirmation ಆಗದ ಹಾಗೆ ಇರಲಿ.",
-      "translit": "ondu mātu sār. Krishnamurthy uncle svalpa traditional. madam bartāre — sari. ādare uncle-ge confirmation āgada hāge irali.",
-      "en": "One thing, boss. Krishnamurthy uncle is a bit traditional. Madam visiting — fine. But it shouldn't become a confirmed thing for uncle.",
+      "native": "ಒಂದು ಮಾತು ಸಾರ್. Krishnamurthy uncle ಸ್ವಲ್ಪ ಹಳೇ ಕಾಲದವರು. Madam ಬರ್ತಾರೆ — ಸರಿ. ಆದರೆ uncle ಗೆ ಗೊತ್ತಾಗದ ಹಾಗೆ ಇರಲಿ.",
+      "translit": "ondu mātu sār. Krishnamurthy uncle svalpa haḷē kāladavaru. madam bartāre — sari. ādare uncle-ge gottāgada hāge irali.",
+      "en": "One thing, boss. Krishnamurthy uncle is old-fashioned. Madam visiting — fine. Just don't let it get back to him.",
       "emotion": "stern",
       "beat": "not a threat. a real heads-up.",
-      "audio": "/audio/kn/chapters/kn-day-18-lokesh-knows/lokesh-stern-610facad98.wav"
+      "audio": "/audio/kn/chapters/kn-day-18-lokesh-knows/lokesh-stern-618ebf4388.wav"
     },
     {
       "kind": "choice",
@@ -102,12 +102,12 @@
     {
       "kind": "npc",
       "speakerId": "lokesh",
-      "native": "Ee that's it ಸಾರ್. ಇನ್ನು ಹೋಗಿ — late ಆಗ್ತಾ ಇದೆ. ಮನೆಯ ಒಳ್ಳೆ ಹೆಸರು ಎಲ್ಲರ ಜವಾಬ್ದಾರಿ.",
-      "translit": "ee that's it sār. innu hōgi — late āgtā ide. maneya oḷḷe hesaru ellara javābdāri.",
+      "native": "ಈ that's it ಸಾರ್. ಇನ್ನು ಹೋಗಿ — late ಆಗ್ತಾ ಇದೆ. ಕಟ್ಟಡದ ಒಳ್ಳೆ ಹೆಸರು ಎಲ್ಲರ ಜವಾಬ್ದಾರಿ.",
+      "translit": "ee that's it sār. innu hōgi — late āgtā ide. kaṭṭaḍada oḷḷe hesaru ellara javābdāri.",
       "en": "That's it, boss. Go on now — you're late. A good name for the building is everyone's responsibility.",
-      "emotion": "warm",
+      "emotion": "stern",
       "beat": "closes the notebook. taps it twice. goes back to watching the gate.",
-      "audio": "/audio/kn/chapters/kn-day-18-lokesh-knows/lokesh-warm-b41f5b1d4b.wav"
+      "audio": "/audio/kn/chapters/kn-day-18-lokesh-knows/lokesh-stern-4c3657919c.wav"
     }
   ]
 }

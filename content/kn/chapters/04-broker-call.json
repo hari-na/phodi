@@ -50,12 +50,12 @@
     {
       "kind": "npc",
       "speakerId": "rangaswamy",
-      "native": "Oh, ಹೌದು ಹೌದು ಸಾರ್. Indiranagar 2BHK. ಸೂಪರ್ flat. Fully furnished. ಮುಂದೆ ಮೆಟ್ರೋ.",
-      "translit": "oh, haudu haudu sār. Indiranagar 2BHK. super flat. fully furnished. munde metro.",
+      "native": "Oh, ಹೌದು ಹೌದು ಸಾರ್. Indiranagar 2BHK. ಸೂಪರ್ flat. Fully furnished. ಮುಂದೇನೇ ಮೆಟ್ರೋ.",
+      "translit": "oh, haudu haudu sār. Indiranagar 2BHK. super flat. fully furnished. mundēnē metro.",
       "en": "Oh yes yes boss. Indiranagar 2BHK. Super flat. Fully furnished. Metro right in front.",
       "emotion": "pushy",
       "beat": "the honking gets louder — he's walking somewhere fast",
-      "audio": "/audio/kn/chapters/kn-day-04-broker-call/rangaswamy-pushy-dceb240da3.wav"
+      "audio": "/audio/kn/chapters/kn-day-04-broker-call/rangaswamy-pushy-acf1aeafcd.wav"
     },
     {
       "kind": "npc",
@@ -113,12 +113,12 @@
     {
       "kind": "npc",
       "speakerId": "rangaswamy",
-      "native": "ನೋಡಿ ಒಮ್ಮೆ ಸಾರ್, ನಿಮಗೆ ಇಷ್ಟ ಆಗುತ್ತೆ. Today evening 6 o'clock ಬರ್ರೀ. ನಾನು ಬಂದು meet ಮಾಡ್ತೀನಿ.",
-      "translit": "nōḍi omme sār, nimage iṣṭa āgutte. today evening 6 o'clock barrī. nānu bandu meet māḍtīni.",
+      "native": "ನೋಡಿ ಒಮ್ಮೆ ಸಾರ್, ನಿಮಗೆ ಇಷ್ಟ ಆಗುತ್ತೆ. Today evening 6 o'clock ಬನ್ನಿ. ನಾನು ಬಂದು meet ಮಾಡ್ತೀನಿ.",
+      "translit": "nōḍi omme sār, nimage iṣṭa āgutte. today evening 6 o'clock banni. nānu bandu meet māḍtīni.",
       "en": "Just come see it once, boss, you'll love it. Today evening 6 o'clock, come. I'll meet you there.",
-      "emotion": "warm",
+      "emotion": "pushy",
       "beat": "the honking has stopped. he's standing still for the first time on this call.",
-      "audio": "/audio/kn/chapters/kn-day-04-broker-call/rangaswamy-warm-5a9784af45.wav"
+      "audio": "/audio/kn/chapters/kn-day-04-broker-call/rangaswamy-pushy-6a26520596.wav"
     },
     {
       "kind": "choice",
@@ -159,9 +159,9 @@
       "native": "Done ಸಾರ್. Address ಬರ್ತಾ ಇದೆ. Bye!",
       "translit": "done sār. address bartā ide. bye!",
       "en": "Done, boss. Address is coming. Bye!",
-      "emotion": "warm",
+      "emotion": "pushy",
       "beat": "he's already on the next call before the line cuts",
-      "audio": "/audio/kn/chapters/kn-day-04-broker-call/rangaswamy-warm-eccf0578ad.wav"
+      "audio": "/audio/kn/chapters/kn-day-04-broker-call/rangaswamy-pushy-047a6904ca.wav"
     }
   ]
 }

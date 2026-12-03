@@ -10,21 +10,21 @@
     {
       "kind": "npc",
       "speakerId": "chai_anna",
-      "native": "ನಮಸ್ಕಾರ, ಸಾರ್! ಒಂದು ಚಹಾ?",
-      "translit": "namaskāra, sār! ondu cahā?",
-      "en": "Hello, boss! One chai?",
-      "emotion": "warm",
+      "native": "ನಮಸ್ಕಾರ ಸಾರ್! ಒಂದು ಟೀ?",
+      "translit": "namaskāra sār! ondu ṭī?",
+      "en": "Hello, boss! One tea?",
+      "emotion": "neutral",
       "beat": "doesn't look up — already pouring",
-      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-warm-bdd49efcee.wav"
+      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-neutral-ccb64ec19c.wav"
     },
     {
       "kind": "choice",
       "prompt": "You say:",
       "choices": [
         {
-          "native": "ಹೌದು, ಒಂದು ಚಹಾ. ಸಕ್ಕರೆ ಕಡಿಮೆ ಪ್ಲೀಸ್.",
-          "translit": "haudu, ondu cahā. sakkare kaḍime please.",
-          "en": "Yes, one chai. Less sugar, please.",
+          "native": "ಹೌದು, ಒಂದು ಟೀ. ಸಕ್ಕರೆ ಕಡಿಮೆ ಪ್ಲೀಸ್.",
+          "translit": "haudu, ondu ṭī. sakkare kaḍime please.",
+          "en": "Yes, one tea. Less sugar, please.",
           "effects": {
             "fluency": 2,
             "vibes": 2
@@ -51,22 +51,22 @@
     {
       "kind": "npc",
       "speakerId": "chai_anna",
-      "native": "ಸಕ್ಕರೆ ಕಡಿಮೆ? ಒಳ್ಳೆ choice ಸಾರ್.",
-      "translit": "sakkare kaḍime? oḷḷe choice sār.",
+      "native": "ಸಕ್ಕರೆ ಕಡಿಮೆ? ಒಳ್ಳೇದು ಸಾರ್ ಸಾರ್.",
+      "translit": "sakkare kaḍime? oḷḷēdu sār sār.",
       "en": "Less sugar? Good choice, boss.",
       "emotion": "amused",
       "beat": "raises an eyebrow — most people don't ask",
-      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-amused-ee65905060.wav"
+      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-amused-b0548a1f53.wav"
     },
     {
       "kind": "npc",
       "speakerId": "chai_anna",
-      "native": "ಯಾವ ಕಡೆ ಇಂದ ಸಾರ್?",
-      "translit": "yāva kaḍe inda sār?",
+      "native": "ಯಾವ ಊರು ಸಾರ್?",
+      "translit": "yāva ūru sār?",
       "en": "Where are you from, boss?",
       "emotion": "warm",
       "beat": "stirring the pot, glancing up now",
-      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-warm-356edcbc3f.wav"
+      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-warm-1a7ccd6a7e.wav"
     },
     {
       "kind": "choice",
@@ -83,8 +83,8 @@
           "setFlag": "told_anna_engineer"
         },
         {
-          "native": "ಯಾವುದೋ ಕಡೆ ಇಂದ.",
-          "translit": "yāvudō kaḍe inda.",
+          "native": "ಯಾವುದೋ ಕಡೆಯಿಂದ.",
+          "translit": "yāvudō kaḍeyinda.",
           "en": "From somewhere.",
           "effects": {
             "fluency": 1,
@@ -103,22 +103,22 @@
     {
       "kind": "npc",
       "speakerId": "chai_anna",
-      "native": "ಓ, engineering! Bangalore ನಲ್ಲಿ ಎಲ್ಲರೂ engineer. ನಾನು ಕೂಡ before. ಈಗ ಇದು better.",
-      "translit": "ō, engineering! Bangalore-nalli ellarū engineer. nānu kūḍa before. īga idu better.",
-      "en": "Oh, engineering! Everyone in Bangalore is an engineer. I was too, before. Now this is better.",
+      "native": "ಓ, engineering! Bangalore ನಲ್ಲಿ ಎಲ್ಲರೂ engineer. ನಾನೂ ಮೊದಲು ಅದೇ ಕೆಲಸ. ಈಗ ಇದು ವಾಸಿ.",
+      "translit": "ō, engineering! Bangalore-nalli ellarū engineer. nānū modalu adē kelasa. īga idu vāsi.",
+      "en": "Oh, engineering! Everyone in Bangalore is an engineer. Same job for me once. This is better.",
       "emotion": "amused",
       "beat": "laughs, taps the side of the kettle",
-      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-amused-a2ed3c1b8b.wav"
+      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-amused-88627169fa.wav"
     },
     {
       "kind": "npc",
       "speakerId": "chai_anna",
-      "native": "ಇಲ್ಲಿ ಪ್ರತಿ ದಿನ ಬರ್ರೀ ಸಾರ್. ಒಳ್ಳೆ ಚಹಾ ಕೊಡ್ತೀನಿ.",
-      "translit": "illi prati dina barrī sār. oḷḷe cahā koḍtīni.",
-      "en": "Come every day, boss. I'll make you good chai.",
+      "native": "ಇಲ್ಲಿ ಪ್ರತಿ ದಿನ ಬನ್ನಿ ಸಾರ್. ಒಳ್ಳೆ ಟೀ ಕೊಡ್ತೀನಿ.",
+      "translit": "illi prati dina banni sār. oḷḷe ṭī koḍtīni.",
+      "en": "Come every day, boss. I'll make you good tea.",
       "emotion": "warm",
       "beat": "hands you the cup — too hot to hold the wrong way",
-      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-warm-8cc9a4d965.wav"
+      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-warm-c90080983b.wav"
     },
     {
       "kind": "npc",

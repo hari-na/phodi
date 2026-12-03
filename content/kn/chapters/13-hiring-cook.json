@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "cook_aunty",
-      "native": "ನಮಸ್ಕಾರ ಸಾರ್. ಪದ್ಮ ಮ್ಯಾಡಮ್ ಹೇಳಿದರು. ನಾನು Saraswati. ಈ ಬಿಲ್ಡಿಂಗ್ ನಲ್ಲಿ ನಾಲ್ಕು flats ಅಡಿಗೆ ಮಾಡ್ತಾ ಇದ್ದೇನೆ.",
-      "translit": "namaskāra sār. Padma madam hēḷidaru. nānu Saraswati. ī building-nalli nālku flats aḍige māḍtā iddēne.",
+      "native": "ನಮಸ್ಕಾರ ಸಾರ್. ಪದ್ಮ ಮ್ಯಾಡಮ್ ಹೇಳಿದರು. ನಾನು Saraswati. ಈ ಬಿಲ್ಡಿಂಗ್ ನಲ್ಲಿ ನಾಲ್ಕು flat ಗಳಲ್ಲಿ ಅಡಿಗೆ ಮಾಡ್ತಾ ಇದ್ದೇನೆ.",
+      "translit": "namaskāra sār. Padma madam hēḷidaru. nānu Saraswati. ī building-nalli nālku flat-gaḷalli aḍige māḍtā iddēne.",
       "en": "Hello boss. Padma madam sent me. I'm Saraswati. I cook in four flats in this building.",
-      "emotion": "neutral",
+      "emotion": "hushed",
       "beat": "doesn't step inside until you gesture",
-      "audio": "/audio/kn/chapters/kn-day-13-hiring-cook/cook_aunty-neutral-0692cb061a.wav"
+      "audio": "/audio/kn/chapters/kn-day-13-hiring-cook/cook_aunty-hushed-b851b3f8a1.wav"
     },
     {
       "kind": "choice",
@@ -42,12 +42,12 @@
     {
       "kind": "npc",
       "speakerId": "cook_aunty",
-      "native": "Monday, Wednesday, Friday — ಬೆಳಿಗ್ಗೆ ಆರ್ರಿಂದ ಎಂಟು. ಒಂದು ಬಾರಿ ಒಂದು meal. ತಿಂಗಳಿಗೆ ಆರು ಸಾವಿರ.",
-      "translit": "Monday, Wednesday, Friday — beḷigge ārinda eṇṭu. ondu bāri ondu meal. tiṅgaḷige āru sāvira.",
+      "native": "Monday, Wednesday, Friday — ಬೆಳಿಗ್ಗೆ ಆರರಿಂದ ಎಂಟು. ಒಂದು ಬಾರಿ ಒಂದು meal. ತಿಂಗಳಿಗೆ ಆರು ಸಾವಿರ.",
+      "translit": "Monday, Wednesday, Friday — beḷigge ārarinda eṇṭu. ondu bāri ondu meal. tiṅgaḷige āru sāvira.",
       "en": "Monday, Wednesday, Friday — six to eight in the morning. One meal per visit. Six thousand a month.",
-      "emotion": "neutral",
+      "emotion": "stern",
       "beat": "the rate she charges flats one floor up. no haggle in her tone.",
-      "audio": "/audio/kn/chapters/kn-day-13-hiring-cook/cook_aunty-neutral-0e268cc63e.wav"
+      "audio": "/audio/kn/chapters/kn-day-13-hiring-cook/cook_aunty-stern-e7c340ca90.wav"
     },
     {
       "kind": "choice",
@@ -118,12 +118,12 @@
     {
       "kind": "npc",
       "speakerId": "cook_aunty",
-      "native": "ಆಯ್ತು ಸಾರ್. ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಆರಕ್ಕೆ ಬರ್ತೀನಿ. ಒಂದು ಒಳ್ಳೆ pan ತಗೊಳ್ಳಿ — ನಿಮ್ಮದು ಪತ್ಲ ಇದೆ.",
-      "translit": "āytu sār. nāḷe beḷigge ārakke bartīni. ondu oḷḷe pan tagoḷḷi — nimmadu patla ide.",
+      "native": "ಆಯ್ತು ಸಾರ್. ನಾಳೆ ಬೆಳಿಗ್ಗೆ ಆರಕ್ಕೆ ಬರ್ತೀನಿ. ಒಂದು ಒಳ್ಳೆ pan ತಗೊಳ್ಳಿ — ನಿಮ್ಮದು ತೆಳ್ಳಗಿದೆ.",
+      "translit": "āytu sār. nāḷe beḷigge ārakke bartīni. ondu oḷḷe pan tagoḷḷi — nimmadu teḷḷagide.",
       "en": "Done, boss. Tomorrow six am. And get a good pan — yours is too thin.",
       "emotion": "amused",
       "beat": "her eyes already on your kitchen as she turns to leave",
-      "audio": "/audio/kn/chapters/kn-day-13-hiring-cook/cook_aunty-amused-7d807025af.wav"
+      "audio": "/audio/kn/chapters/kn-day-13-hiring-cook/cook_aunty-amused-ccbe8a9be3.wav"
     }
   ]
 }

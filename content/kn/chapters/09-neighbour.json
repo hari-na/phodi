@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "neighbour",
-      "native": "ನಮಸ್ಕಾರ! ನಾನು ಪದ್ಮ — 2B. ಸ್ವಾಗತ ಸಾರ್.",
-      "translit": "namaskāra! nānu Padma — 2B. svāgata sār.",
+      "native": "ನಮಸ್ಕಾರ! ನಾನು ಪದ್ಮ — 2B. ಬಂದಿದ್ದು ಸಂತೋಷ.",
+      "translit": "namaskāra! nānu Padma — 2B. bandiddu santōṣa.",
       "en": "Hello! I'm Padma — 2B. Welcome, boss.",
       "emotion": "warm",
       "beat": "holds out the steel container — something is warm inside",
-      "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-warm-009768cfec.wav"
+      "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-warm-09f3ad389b.wav"
     },
     {
       "kind": "choice",
@@ -49,12 +49,12 @@
     {
       "kind": "npc",
       "speakerId": "neighbour",
-      "native": "Bisi bele bath. ಸ್ವಲ್ಪ extra ಮಾಡಿದ್ದೆ. ಹೊಸ ಮನೆ ಮೊದಲ ರಾತ್ರಿ ಊಟ ಮಾಡಿಲ್ಲ ತಾನೇ?",
-      "translit": "bisi bele bath. svalpa extra māḍidde. hosa mane modala rātri ūṭa māḍilla tānē?",
+      "native": "ಬಿಸಿಬೇಳೆಬಾತ್. ಸ್ವಲ್ಪ extra ಮಾಡಿದ್ದೆ. ಹೊಸ ಮನೇಲಿ ಮೊದಲ ರಾತ್ರಿ ಊಟ ಮಾಡಿಲ್ಲ ತಾನೇ?",
+      "translit": "bisi bele bath. svalpa extra māḍidde. hosa manēli modala rātri ūṭa māḍilla tānē?",
       "en": "Bisi bele bath. I made a bit extra. First night in a new place — you haven't eaten, right?",
       "emotion": "warm",
       "beat": "she did know. she made extra on purpose.",
-      "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-warm-8c7d617582.wav"
+      "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-warm-04566f0936.wav"
     },
     {
       "kind": "npc",
@@ -62,9 +62,9 @@
       "native": "ನೀವು ಯಾವ ಊರಿನವರು ಸಾರ್? Accent ಸ್ವಲ್ಪ ಬೇರೆ ಇದೆ.",
       "translit": "nīvu yāva ūrinavaru sār? accent svalpa bēre ide.",
       "en": "Where are you from, boss? Your accent is a little different.",
-      "emotion": "warm",
+      "emotion": "neutral",
       "beat": "not pushy — Indiranagar's too small not to ask",
-      "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-warm-71ab36a731.wav"
+      "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-neutral-8f1ac826aa.wav"
     },
     {
       "kind": "choice",
@@ -87,8 +87,8 @@
           }
         },
         {
-          "native": "ದೂರ ಇಂದ.",
-          "translit": "dūra inda.",
+          "native": "ದೂರದಿಂದ.",
+          "translit": "dūradinda.",
           "en": "From far away.",
           "effects": {
             "fluency": 1,
@@ -100,12 +100,12 @@
     {
       "kind": "npc",
       "speakerId": "neighbour",
-      "native": "ಆಯ್ತು. ಯಾವುದೇ ಸಮಸ್ಯೆ ಇದ್ದರೆ, knock ಮಾಡಿ ಸಾರ್. ನಾನು ಬೆಳಿಗ್ಗೆ ಎಂಟರ ಹೊತ್ತಿಗೆ office ಗೆ ಹೋಗ್ತೀನಿ — ಮೊದಲು ಸಿಗ್ತೀನಿ.",
-      "translit": "āytu. yāvudē samasye iddare, knock māḍi sār. nānu beḷigge eṇṭara hottige office-ge hōgtīni — modalu sigtīni.",
+      "native": "ಆಯ್ತು. ಯಾವುದೇ ಸಮಸ್ಯೆ ಇದ್ದರೆ, knock ಮಾಡಿ ಸಾರ್. ನಾನು ಬೆಳಿಗ್ಗೆ ಎಂಟು ಗಂಟೆ ಹೊತ್ತಿಗೆ office ಗೆ ಹೋಗ್ತೀನಿ — ಮೊದಲು ಸಿಗ್ತೀನಿ.",
+      "translit": "āytu. yāvudē samasye iddare, knock māḍi sār. nānu beḷigge eṇṭu gaṇṭe hottige office-ge hōgtīni — modalu sigtīni.",
       "en": "Okay. Any trouble, just knock, boss. I leave for the office around eight — you'll find me before then.",
-      "emotion": "warm",
+      "emotion": "neutral",
       "beat": "already turning to go. neighbourly without being nosy.",
-      "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-warm-1be6b71ce8.wav"
+      "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-neutral-d9b15ec8ed.wav"
     },
     {
       "kind": "choice",

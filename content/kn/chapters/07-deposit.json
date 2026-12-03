@@ -10,22 +10,22 @@
     {
       "kind": "npc",
       "speakerId": "mysuru_uncle",
-      "native": "ಸಾರ್, ರಾತ್ರಿ ಯೋಚಿಸಿದೆ. ನಾಲ್ಕು ತಿಂಗಳ advance, twenty-two thousand rent. ಆಗುತ್ತಾ?",
-      "translit": "sār, rātri yōcisidde. nālku tiṅgaḷa advance, twenty-two thousand rent. āguttā?",
+      "native": "ಸಾರ್, ನಿನ್ನೆ ರಾತ್ರಿ ಯೋಚಿಸಿದ್ದೆ. ನಾಲ್ಕು ತಿಂಗಳ advance, twenty-two thousand rent. ಆಗುತ್ತಾ?",
+      "translit": "sār, ninne rātri yōcisidde. nālku tiṅgaḷa advance, twenty-two thousand rent. āguttā?",
       "en": "Boss, I thought about it last night. Four months advance, twenty-two thousand rent. Works for you?",
-      "emotion": "warm",
+      "emotion": "neutral",
       "beat": "meeting you halfway already — six down to four",
-      "audio": "/audio/kn/chapters/kn-day-07-deposit/mysuru_uncle-warm-da638ad86f.wav"
+      "audio": "/audio/kn/chapters/kn-day-07-deposit/mysuru_uncle-neutral-fd5d6d5693.wav"
     },
     {
       "kind": "npc",
       "speakerId": "rangaswamy",
-      "native": "ಸಾರ್, four months ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ. Owners ಎಲ್ಲ ten ಕೇಳ್ತಾರೆ ಇಂದು. Sign ಮಾಡಿ ಸಾರ್.",
-      "translit": "sār, four months tumbā cennāgide. Owners ella ten kēḷtāre indu. sign māḍi sār.",
+      "native": "ಸಾರ್, four months ತುಂಬಾ ಚೆನ್ನಾಗಿದೆ. ಇವಾಗೆಲ್ಲ owners ಎಲ್ಲ ten ಕೇಳ್ತಾರೆ. Sign ಮಾಡಿ ಸಾರ್.",
+      "translit": "sār, four months tumbā cennāgide. ivāgella owners ella ten kēḷtāre. sign māḍi sār.",
       "en": "Boss, four months is very good. Owners all ask for ten these days. Sign boss.",
       "emotion": "pushy",
       "beat": "leaning forward — his commission is in the room",
-      "audio": "/audio/kn/chapters/kn-day-07-deposit/rangaswamy-pushy-8c3f820523.wav"
+      "audio": "/audio/kn/chapters/kn-day-07-deposit/rangaswamy-pushy-5b61ded878.wav"
     },
     {
       "kind": "choice",
@@ -63,22 +63,22 @@
     {
       "kind": "npc",
       "speakerId": "mysuru_uncle",
-      "native": "Twenty-one thousand. ನನ್ನ final ಸಾರ್. ಒಂದು sahi ಇಲ್ಲಿ, ಇನ್ನೊಂದು ಇಲ್ಲಿ.",
-      "translit": "twenty-one thousand. nanna final sār. ondu sahi illi, innondu illi.",
-      "en": "Twenty-one thousand. My final, boss. One signature here, another here.",
+      "native": "Twenty-one thousand. ಇದೇ final ಸಾರ್. ಒಂದು ಸಹಿ ಇಲ್ಲಿ, ಇನ್ನೊಂದು ಇಲ್ಲಿ.",
+      "translit": "twenty-one thousand. idē final sār. ondu sahi illi, innondu illi.",
+      "en": "Twenty-one thousand. That's my final, boss. One signature here, another here.",
       "emotion": "stern",
       "beat": "slides the agreement across. one finger taps where you sign.",
-      "audio": "/audio/kn/chapters/kn-day-07-deposit/mysuru_uncle-stern-a719b53abe.wav"
+      "audio": "/audio/kn/chapters/kn-day-07-deposit/mysuru_uncle-stern-601d8375a6.wav"
     },
     {
       "kind": "npc",
       "speakerId": "rangaswamy",
-      "native": "Ha, ನೋಡಿ ಸಾರ್! Uncle ತುಂಬಾ kind. Sign ಮಾಡಿ ನಂತರ key.",
-      "translit": "ha, nōḍi sār! uncle tumbā kind. sign māḍi nantara key.",
+      "native": "Ha, ನೋಡಿ ಸಾರ್! Uncle ತುಂಬಾ ಒಳ್ಳೆಯವರು. Sign ಮಾಡಿ ನಂತರ key.",
+      "translit": "ha, nōḍi sār! uncle tumbā oḷḷeyavaru. sign māḍi nantara key.",
       "en": "Ha, see boss! Uncle is very kind. Sign and then keys.",
-      "emotion": "warm",
+      "emotion": "amused",
       "beat": "his commission is officially in the bag",
-      "audio": "/audio/kn/chapters/kn-day-07-deposit/rangaswamy-warm-f613660834.wav"
+      "audio": "/audio/kn/chapters/kn-day-07-deposit/rangaswamy-amused-70df97ef1e.wav"
     },
     {
       "kind": "choice",
@@ -107,12 +107,12 @@
     {
       "kind": "npc",
       "speakerId": "mysuru_uncle",
-      "native": "ಒಳ್ಳೆಯದು ಸಾರ್. ಸ್ವಾಗತ. ಯಾವಾಗ ಬೇಕಾದರೂ ಬನ್ನಿ.",
-      "translit": "oḷḷeyadu sār. svāgata. yāvāga bēkādarū banni.",
+      "native": "ಒಳ್ಳೆಯದು ಸಾರ್. ಆರಾಮಾಗಿ ಇರಿ. ಯಾವಾಗ ಬೇಕಾದರೂ ಬನ್ನಿ.",
+      "translit": "oḷḷeyadu sār. ārāmāgi iri. yāvāga bēkādarū banni.",
       "en": "Good, boss. Welcome. Come whenever you need anything.",
       "emotion": "warm",
       "beat": "hands you a single brass key with a faded red thread tied to it",
-      "audio": "/audio/kn/chapters/kn-day-07-deposit/mysuru_uncle-warm-c5a6d5ca1f.wav"
+      "audio": "/audio/kn/chapters/kn-day-07-deposit/mysuru_uncle-warm-f30f5e84de.wav"
     }
   ]
 }

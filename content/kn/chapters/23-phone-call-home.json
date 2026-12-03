@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "mom",
-      "native": "Hi kanna. ate already? You sound tired.",
+      "native": "Hi kanna. Have you eaten? You sound tired.",
       "translit": "(in your mother tongue, soft and unhurried)",
       "en": "Hi, child. Have you eaten? You sound tired.",
       "emotion": "warm",
       "beat": "your mother's voice — the one that knows what you sound like at every age",
-      "audio": "/audio/kn/chapters/kn-day-23-phone-call-home/mom-warm-ae7beb3c8e.wav"
+      "audio": "/audio/kn/chapters/kn-day-23-phone-call-home/mom-warm-db480de012.wav"
     },
     {
       "kind": "choice",
@@ -146,9 +146,9 @@
       "native": "Okay okay. Don't keep too many secrets. Sleep early — you sound tired. I'll call Sunday.",
       "translit": "(she's not going to push tonight. she just wanted to know.)",
       "en": "Okay okay. Don't keep too many secrets. Sleep early — you sound tired. I'll call Sunday.",
-      "emotion": "warm",
+      "emotion": "amused",
       "beat": "she hangs up before you can argue about anything",
-      "audio": "/audio/kn/chapters/kn-day-23-phone-call-home/mom-warm-c24cfc3219.wav"
+      "audio": "/audio/kn/chapters/kn-day-23-phone-call-home/mom-amused-c39048a4f5.wav"
     },
     {
       "kind": "npc",

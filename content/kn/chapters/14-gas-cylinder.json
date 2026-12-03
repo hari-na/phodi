@@ -94,12 +94,12 @@
     {
       "kind": "npc",
       "speakerId": "gas_uncle",
-      "native": "Ee number ಚೆನ್ನಾಗಿದೆ ಸಾರ್. ಆಯ್ತು. ಒಬ್ಬ boy ಕಳಿಸ್ತೀನಿ — half-an-hour ನಲ್ಲಿ ಬರ್ತಾನೆ. ನೀವು ಮನೇ ಇರಿ.",
-      "translit": "ee number cennāgide sār. āytu. obba boy kaḷistīni — half-an-hour-nalli bartāne. nīvu manē iri.",
-      "en": "Good that you have the number, boss. Okay — I'll send a boy, half-an-hour. Stay home.",
+      "native": "Connection number ಇಟ್ಟಿದ್ದೀರಿ — ಒಳ್ಳೇದಾಯ್ತು ಸಾರ್. ಒಬ್ಬ boy ಕಳಿಸ್ತೀನಿ — ಅರ್ಧ ಗಂಟೆಯಲ್ಲಿ ಬರ್ತಾನೆ. ನೀವು ಮನೇಲಿ ಇರಿ.",
+      "translit": "connection number iṭṭiddīri — oḷḷēdāytu sār. obba boy kaḷistīni — ardha gaṇṭeyalli bartāne. nīvu manēli iri.",
+      "en": "Good that you kept the connection number, boss. I'll send a boy — he'll be there in half an hour. Stay home.",
       "emotion": "warm",
       "beat": "for the first time, a small softening in his voice",
-      "audio": "/audio/kn/chapters/kn-day-14-gas-cylinder/gas_uncle-warm-dd6601784d.wav"
+      "audio": "/audio/kn/chapters/kn-day-14-gas-cylinder/gas_uncle-warm-ba67cf3832.wav"
     },
     {
       "kind": "choice",

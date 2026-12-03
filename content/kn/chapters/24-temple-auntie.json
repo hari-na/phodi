@@ -13,9 +13,9 @@
       "native": "ತಮ್ಮಾ! ಯಾವ ಊರಿನವರು? ಮುಖ ಹೊಸದು.",
       "translit": "tammā! yāva ūrinavaru? mukha hosadu.",
       "en": "Brother! Which town are you from? Your face is new.",
-      "emotion": "warm",
+      "emotion": "pushy",
       "beat": "tapping your shoulder before you've finished turning",
-      "audio": "/audio/kn/chapters/kn-day-24-temple-auntie/temple_auntie-warm-66e6cc4ba4.wav"
+      "audio": "/audio/kn/chapters/kn-day-24-temple-auntie/temple_auntie-pushy-0e6f157db9.wav"
     },
     {
       "kind": "choice",
@@ -42,12 +42,12 @@
     {
       "kind": "npc",
       "speakerId": "temple_auntie",
-      "native": "Engineering! ಒಳ್ಳೆಯದು. ಮದುವೆ ಆಗಿದ್ಯಾ ತಮ್ಮಾ? Age ಎಷ್ಟು?",
-      "translit": "engineering! oḷḷeyadu. maduve āgidyā tammā? age eṣṭu?",
-      "en": "Engineering! Wonderful. Married yet, brother? What's your age?",
-      "emotion": "warm",
+      "native": "Engineering! ಒಳ್ಳೆಯದು. ಮದುವೆ ಆಗಿದ್ಯಾ ತಮ್ಮಾ? ವಯಸ್ಸು ಎಷ್ಟು?",
+      "translit": "engineering! oḷḷeyadu. maduve āgidyā tammā? vayassu eṣṭu?",
+      "en": "Engineering! Wonderful. Married yet, brother? How old are you?",
+      "emotion": "pushy",
       "beat": "she has not blinked since this conversation began",
-      "audio": "/audio/kn/chapters/kn-day-24-temple-auntie/temple_auntie-warm-4704cc0f28.wav"
+      "audio": "/audio/kn/chapters/kn-day-24-temple-auntie/temple_auntie-pushy-44c1ef0cff.wav"
     },
     {
       "kind": "choice",
@@ -84,12 +84,12 @@
     {
       "kind": "npc",
       "speakerId": "temple_auntie",
-      "native": "ಇಪ್ಪತ್ತೇಳು! ಪರ್ಫೆಕ್ಟ್. ನನ್ನ ತಂಗಿ ಮಗಳು — ಪ್ರೀತಿ. Twenty-five, Bangalore ನಲ್ಲಿ accountant. Photo ತೋರಿಸ್ತೀನಿ ತಮ್ಮಾ — ಒಂದು second.",
-      "translit": "ippattēḷu! perfect. nanna taṅgi magaḷu — Preethi. twenty-five, Bangalore-nalli accountant. photo tōristīni tammā — ondu second.",
+      "native": "ಇಪ್ಪತ್ತೇಳು! ಪರ್ಫೆಕ್ಟ್. ನನ್ನ ತಂಗಿ ಮಗಳು — ಪ್ರೀತಿ. ಇಪ್ಪತ್ತೈದು, Bangalore ನಲ್ಲಿ accountant. Photo ತೋರಿಸ್ತೀನಿ ತಮ್ಮಾ — ಒಂದು ನಿಮಿಷ.",
+      "translit": "ippattēḷu! perfect. nanna taṅgi magaḷu — Preethi. ippattaidu, Bangalore-nalli accountant. photo tōristīni tammā — ondu nimiṣa.",
       "en": "Twenty-seven! Perfect. My sister's daughter — Preethi. Twenty-five, accountant in Bangalore. Let me show you a photo, brother — one second.",
-      "emotion": "warm",
+      "emotion": "pushy",
       "beat": "her phone is in her hand before you can object",
-      "audio": "/audio/kn/chapters/kn-day-24-temple-auntie/temple_auntie-warm-e1ba27a6cc.wav"
+      "audio": "/audio/kn/chapters/kn-day-24-temple-auntie/temple_auntie-pushy-8e8ee9671c.wav"
     },
     {
       "kind": "choice",
@@ -126,12 +126,12 @@
     {
       "kind": "npc",
       "speakerId": "temple_auntie",
-      "native": "Ayyo, already taken! ಅವಳಿಗೆ ಒಳ್ಳೆ ಆಶೀರ್ವಾದ ತಮ್ಮಾ. ಒಂದು Preethi ಗೆ ತೋರಿಸ್ತೀನಿ — ಬೇರೆ ಒಬ್ಬರು ಸಿಗ್ತಾರೆ. ಹೋಗಿ, late ಆಗ್ತಿದೆ — God bless.",
-      "translit": "ayyo, already taken! avaḷige oḷḷe āśīrvāda tammā. ondu Preethi-ge tōristīni — bēre obbaru sigtāre. hōgi, late āgtide — God bless.",
-      "en": "Ayyo, already taken! Blessings to her, brother. I'll show Preethi — someone else will turn up. Go, you're late — God bless.",
+      "native": "ಅಯ್ಯೋ, ಆಗಲೇ ಆಗಿದೆ! ಅವಳಿಗೆ ಒಳ್ಳೆ ಆಶೀರ್ವಾದ ತಮ್ಮಾ. Preethi ಗೆ ಹೇಳ್ತೀನಿ — ಬೇರೆ ಒಬ್ಬರು ಸಿಗ್ತಾರೆ. ಹೋಗಿ, late ಆಗ್ತಿದೆ — God bless.",
+      "translit": "ayyō, āgalē āgide! avaḷige oḷḷe āśīrvāda tammā. Preethi-ge hēḷtīni — bēre obbaru sigtāre. hōgi, late āgtide — God bless.",
+      "en": "Ayyo, already taken! Blessings to her, brother. I'll tell Preethi — someone else will turn up. Go, you're late — God bless.",
       "emotion": "warm",
       "beat": "puts her phone away. pats your back. forgives you for being unavailable.",
-      "audio": "/audio/kn/chapters/kn-day-24-temple-auntie/temple_auntie-warm-7906ba6a54.wav"
+      "audio": "/audio/kn/chapters/kn-day-24-temple-auntie/temple_auntie-warm-d5b018d244.wav"
     }
   ]
 }

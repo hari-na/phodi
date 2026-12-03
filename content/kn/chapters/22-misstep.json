@@ -10,22 +10,22 @@
     {
       "kind": "npc",
       "speakerId": "amma",
-      "native": "ಸ್ವಲ್ಪ bisi bele bath ತಗೊಳ್ಳಿ ಸಾರ್. Spicy ಆಗಿದೆ — ಬೇಕಾ extra mosaranna?",
-      "translit": "svalpa bisi bele bath tagoḷḷi sār. spicy āgide — bēkā extra mosaranna?",
-      "en": "Take some bisi bele bath. It's spicy — want extra curd rice?",
+      "native": "ಸ್ವಲ್ಪ ಬಿಸಿಬೇಳೆಬಾತ್ ತಗೊಳ್ಳಿ. ಖಾರ ಆಗಿದೆ — ಇನ್ನೂ ಸ್ವಲ್ಪ ಮೊಸರನ್ನ ಬೇಕಾ?",
+      "translit": "svalpa bisibēḷebāt tagoḷḷi. khāra āgide — innū svalpa mosaranna bēkā?",
+      "en": "Take some bisi bele bath. It's got heat — want a little more curd rice?",
       "emotion": "warm",
       "beat": "watching how you serve yourself",
-      "audio": "/audio/kn/chapters/kn-day-22-misstep/amma-warm-abafa3f4a9.wav"
+      "audio": "/audio/kn/chapters/kn-day-22-misstep/amma-warm-64dc3d17e1.wav"
     },
     {
       "kind": "npc",
       "speakerId": "amma",
-      "native": "ಮನೆಯಲ್ಲಿ ಯಾವ ಊಟ ಜಾಸ್ತಿ ಸಾರ್? Cooking ಮಾಡ್ತೀರಾ?",
-      "translit": "maneyalli yāva ūṭa jāsti sār? cooking māḍtīrā?",
+      "native": "ಮನೆಯಲ್ಲಿ ಯಾವ ಊಟ ಜಾಸ್ತಿ? ಅಡಿಗೆ ಮಾಡ್ತೀರಾ?",
+      "translit": "maneyalli yāva ūṭa jāsti? aḍige māḍtīrā?",
       "en": "What do you eat at home? Do you cook?",
       "emotion": "neutral",
       "beat": "small-talk weight, but the question is doing work",
-      "audio": "/audio/kn/chapters/kn-day-22-misstep/amma-neutral-75406b5393.wav"
+      "audio": "/audio/kn/chapters/kn-day-22-misstep/amma-neutral-cc66c401d0.wav"
     },
     {
       "kind": "choice",
@@ -62,12 +62,12 @@
     {
       "kind": "npc",
       "speakerId": "amma",
-      "native": "Hm. Three days cook — ಎಷ್ಟು ಕೊಡ್ತೀರಿ? ಒಳ್ಳೆ rate ಸಿಕ್ತಾ?",
-      "translit": "hm. three days cook — eṣṭu koḍtīri? oḷḷe rate sikkā?",
-      "en": "Hmm. Three days cook — how much do you pay? Got a good rate?",
-      "emotion": "neutral",
+      "native": "ಹ್ಮ್. ವಾರಕ್ಕೆ ಮೂರು ದಿನ cook — ಎಷ್ಟು ಕೊಡ್ತೀರಿ? ಒಳ್ಳೆ ದರ ಸಿಕ್ತಾ?",
+      "translit": "hm. vārakke mūru dina cook — eṣṭu koḍtīri? oḷḷe dara siktā?",
+      "en": "Hmm. Three days a week of cooking — how much do you pay? Got a good rate?",
+      "emotion": "stern",
       "beat": "she heard the slip. she's not going to mention it. she's just going to remember.",
-      "audio": "/audio/kn/chapters/kn-day-22-misstep/amma-neutral-a4ca920e72.wav"
+      "audio": "/audio/kn/chapters/kn-day-22-misstep/amma-stern-3ae7696bed.wav"
     },
     {
       "kind": "choice",
@@ -94,12 +94,12 @@
     {
       "kind": "npc",
       "speakerId": "amma",
-      "native": "ಸರಿ ರೇಟ್. ಪದ್ಮ ಒಳ್ಳೆಯವಳು. ನಿಮ್ಮ ಮನೆ ಬಗ್ಗೆ ಮಾತಾಡ್ತೀರಾ — ಯಾವ floor? ಎಷ್ಟು room?",
+      "native": "ಸರಿ ರೇಟ್. ಪದ್ಮ ಒಳ್ಳೆಯವಳು. ನಿಮ್ಮ ಮನೆ ಬಗ್ಗೆ ಮಾತಾಡ್ತೀರಾ — ಯಾವ floor? ಎಷ್ಟು ರೂಮ್‌ಗಳು?",
       "translit": "sari rate. Padma oḷḷeyavaḷu. nimma mane baggē mātāḍtīrā — yāva floor? eṣṭu room?",
       "en": "Fair rate. Padma's a good one. Tell me about your place — what floor? How many rooms?",
-      "emotion": "warm",
+      "emotion": "neutral",
       "beat": "moving on, but not really. building the picture.",
-      "audio": "/audio/kn/chapters/kn-day-22-misstep/amma-warm-4049c6aa94.wav"
+      "audio": "/audio/kn/chapters/kn-day-22-misstep/amma-neutral-2bbcdcf10b.wav"
     },
     {
       "kind": "npc",
@@ -107,9 +107,9 @@
       "native": "Engineering ಒಳ್ಳೆಯದು.",
       "translit": "engineering oḷḷeyadu.",
       "en": "Engineering's a good field.",
-      "emotion": "neutral",
+      "emotion": "warm",
       "beat": "first words in twenty minutes. small approval.",
-      "audio": "/audio/kn/chapters/kn-day-22-misstep/appa-neutral-c0ca4200f7.wav"
+      "audio": "/audio/kn/chapters/kn-day-22-misstep/appa-warm-cdb326b87f.wav"
     }
   ]
 }

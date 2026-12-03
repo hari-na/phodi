@@ -10,12 +10,12 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "Ee speech — ನಿಜವಾಗಿ ಒಳ್ಳೆಯದು ಆಗಿತ್ತು. Amma cried after you left. Appa ಒಂದು ಸಲ ಮಾತ್ರ ಎಲ್ಲರ ಜೊತೆ smile ಮಾಡ್ತಾರೆ — ನಿನ್ನೆ ನೋಡಿದೆ.",
-      "translit": "ee speech — nijavāgi oḷḷeyadu āgittu. Amma cried after you left. Appa ondu sala mātra ellara jote smile māḍtāre — ninne nōḍide.",
+      "native": "ಈ speech — ನಿಜವಾಗಿ ಒಳ್ಳೆಯದು ಆಗಿತ್ತು. Amma ಅತ್ರು ನೀನು ಹೋದ ಮೇಲೆ. Appa ವರ್ಷಕ್ಕೆ ಒಂದು ಸಲ ಮಾತ್ರ ಎಲ್ಲರ ಜೊತೆ smile ಮಾಡ್ತಾರೆ — ನಿನ್ನೆ ನೋಡಿದೆ.",
+      "translit": "ee speech — nijavāgi oḷḷeyadu āgittu. Amma atru nīnu hōda mēle. Appa varṣakke ondu sala mātra ellara jote smile māḍtāre — ninne nōḍide.",
       "en": "That speech — was actually good. Amma cried after you left. Appa smiles in front of everyone maybe once a year — saw it last night.",
-      "emotion": "warm",
+      "emotion": "hushed",
       "beat": "she takes the coffee. doesn't sip yet.",
-      "audio": "/audio/kn/chapters/kn-day-29-eve/anika-warm-c8ae1ae8a2.wav"
+      "audio": "/audio/kn/chapters/kn-day-29-eve/anika-hushed-34aebbbe97.wav"
     },
     {
       "kind": "choice",
@@ -61,12 +61,12 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "ನನಗೆ ಗೊತ್ತಿತ್ತು ಏನೋ ಇದೆ ಅಂತಾ. Two weeks ಆದರೆ ನೀನು ಯಾವತ್ತಾದರೂ phone ಮುಗಿಸಿ ಬರ್ತಾ ಇದ್ದೆ — face ಬೇರೆ ಆಗಿತ್ತು.",
-      "translit": "nanage gottittu ēnō ide antā. two weeks ādare nīnu yāvattādarū phone mugisi bartā idde — face bēre āgittu.",
+      "native": "ನನಗೆ ಗೊತ್ತಿತ್ತು ಏನೋ ಇದೆ ಅಂತಾ. Two weeks ಆದರೆ ನೀನು ಯಾವಾಗಲೂ phone ಮುಗಿಸಿ ಬರ್ತಾ ಇದ್ದೆ — face ಬೇರೆ ಆಗಿತ್ತು.",
+      "translit": "nanage gottittu ēnō ide antā. two weeks ādare nīnu yāvāgalū phone mugisi bartā idde — face bēre āgittu.",
       "en": "I knew something was up. For two weeks you'd come back from a call with a different face.",
       "emotion": "hushed",
       "beat": "doesn't sound surprised. just tired.",
-      "audio": "/audio/kn/chapters/kn-day-29-eve/anika-hushed-86b808e831.wav"
+      "audio": "/audio/kn/chapters/kn-day-29-eve/anika-hushed-7f497653e7.wav"
     },
     {
       "kind": "npc",
@@ -109,12 +109,12 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "ನಿನ್ನ choice. ನಿಜವಾಗಿ. ನಾನು ಎಲ್ಲಿಗೆ ಬರಲ್ಲ — ee ಬೆಂಗಳೂರು ನನ್ನ ಊರು. ಆದರೆ ನಿನ್ನ choice ನಲ್ಲಿ ನಾನು ಒಂದು variable ಇರಬೇಕು — ಅಷ್ಟೇ ಕೇಳ್ತೀನಿ.",
-      "translit": "ninna choice. nijavāgi. nānu ellige baralla — ee Beṅgaḷūru nanna ūru. ādare ninna choice-nalli nānu ondu variable irabēku — aṣṭē kēḷtīni.",
+      "native": "ನಿನ್ನ choice. ನಿಜವಾಗಿ. ನಾನು ಎಲ್ಲಿಗೂ ಬರಲ್ಲ — ಈ ಬೆಂಗಳೂರು ನನ್ನ ಊರು. ಆದರೆ ನಿನ್ನ choice ನಲ್ಲಿ ನಾನು ಒಂದು variable ಆಗಿರಬೇಕು — ಅಷ್ಟೇ ಕೇಳ್ತೀನಿ.",
+      "translit": "ninna choice. nijavāgi. nānu elligū baralla — ī Beṅgaḷūru nanna ūru. ādare ninna choice-nalli nānu ondu variable āgirabēku — aṣṭē kēḷtīni.",
       "en": "Your choice. Really. I'm not coming anywhere — Bangalore is my home. But I should be one variable in your decision — that's all I'm asking.",
       "emotion": "hushed",
       "beat": "she finally sips. holds the cup with both hands.",
-      "audio": "/audio/kn/chapters/kn-day-29-eve/anika-hushed-0230e5ace5.wav"
+      "audio": "/audio/kn/chapters/kn-day-29-eve/anika-hushed-3a813e4936.wav"
     },
     {
       "kind": "choice",
@@ -159,9 +159,9 @@
       "native": "ಆಯ್ತು. ನಾಳೆ ಬೆಳಿಗ್ಗೆ. Pongamia ತಾನೇ?",
       "translit": "āytu. nāḷe beḷigge. Pongamia tānē?",
       "en": "Okay. Tomorrow morning. The Pongamia, right?",
-      "emotion": "warm",
+      "emotion": "hushed",
       "beat": "the smallest small smile. the cup, halfway to her face, pauses.",
-      "audio": "/audio/kn/chapters/kn-day-29-eve/anika-warm-5821c6f0fe.wav"
+      "audio": "/audio/kn/chapters/kn-day-29-eve/anika-hushed-1e93f741ba.wav"
     }
   ]
 }
