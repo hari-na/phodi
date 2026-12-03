@@ -8,9 +8,11 @@ import { loadMap } from "@/game/map";
 import type { MapDoc, MapEntity, IdleLine } from "@/game/types";
 import { currentDayFor, loadProfile, loadRun, type RunState } from "@/lib/player";
 import { getAllChapters } from "@/lib/chapters/content";
+import { HINTS, noteHintShown, retireHint, shouldShowHint } from "@/lib/tutorial";
 import type { Chapter, VoiceProfile } from "@/lib/chapters/types";
 import type { LanguageCode } from "@/lib/types";
 import { CityDialogue } from "./CityDialogue";
+import { Key } from "./ui/Key";
 
 interface Props {
   doc: MapDoc;
@@ -26,13 +28,23 @@ interface OpenDialogue {
   chapterDay: number | null;
 }
 
+/** Which of the three things the street has to teach is still unlearned. */
+type Coach = "walk" | "find" | "talk" | null;
+
+const ARROWS = {
+  up: "\u2191",
+  down: "\u2193",
+  left: "\u2190",
+  right: "\u2192",
+} as const;
+
 /**
  * The city screen.
  *
  * Owns everything the engine deliberately does not: which chapter is live
- * today, what the dialogue box says, and the on-screen pad for phones.
- * The canvas is a fixed 320x180 backing store stretched by CSS, so the
- * pixel grid stays honest at any window size.
+ * today, what the dialogue box says, the first-run coaching, and the
+ * on-screen pad for phones. The canvas is a fixed 320x180 backing store
+ * stretched by CSS, so the pixel grid stays honest at any window size.
  */
 export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -44,6 +56,16 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
   /** The chapter being played in-world, if any. */
   const [playing, setPlaying] = useState<Chapter | null>(null);
   const [playerName, setPlayerName] = useState("You");
+  /** Set once the player takes a step, so the walk hint can stand down. */
+  const [walked, setWalked] = useState(false);
+  /** Which way today's giver lies from here, for the HUD compass. */
+  const [bearing, setBearing] = useState<keyof typeof ARROWS | null>(null);
+  /**
+   * Hint counts live in localStorage, which the server cannot see. Holding
+   * the coaching back until after mount keeps the first client render
+   * identical to the server's instead of hydrating into a mismatch.
+   */
+  const [mounted, setMounted] = useState(false);
 
   const map = useMemo(() => loadMap(doc), [doc]);
   const chapters = useMemo(
@@ -66,6 +88,7 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
   useEffect(() => {
     setRun(loadRun());
     setPlayerName(loadProfile()?.name ?? "You");
+    setMounted(true);
   }, []);
 
   const openDialogue = useCallback(
@@ -75,6 +98,7 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
         ? chapters.find((c) => c.id === entity.chapterId) ?? null
         : null;
       const idle = entity.idle ?? [];
+      retireHint(HINTS.talk);
       setDialogue({
         entity,
         line: isToday ? null : idle[Math.floor(Math.random() * idle.length)] ?? null,
@@ -125,6 +149,8 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
    * they finished a conversation. The handler goes through a ref instead,
    * so the engine always calls the latest one without being recreated.
    */
+  const walkedRef = useRef(false);
+
   const interactRef = useRef(openDialogue);
   useEffect(() => {
     interactRef.current = openDialogue;
@@ -153,7 +179,40 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
     gameRef.current?.setActive(todayGiver ? [todayGiver.id] : []);
   }, [todayGiver]);
 
-  /* Escape closes the dialogue. ------------------------------------- */
+  /**
+   * Poll the engine for the two things the HUD needs.
+   *
+   * Four times a second is far below the frame rate and well above what
+   * the eye reads as laggy, and it keeps the render loop free of React.
+   */
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      const game = gameRef.current;
+      if (!game) return;
+      if (game.hasWalked() && !walkedRef.current) {
+        walkedRef.current = true;
+        retireHint(HINTS.walk);
+        setWalked(true);
+      }
+      if (!todayGiver) {
+        setBearing(null);
+        return;
+      }
+      const me = game.playerTile();
+      const dx = todayGiver.x - me.x;
+      const dy = todayGiver.y - me.y;
+      if (Math.abs(dx) < 1.5 && Math.abs(dy) < 1.5) {
+        setBearing(null);
+      } else if (Math.abs(dx) > Math.abs(dy)) {
+        setBearing(dx < 0 ? "left" : "right");
+      } else {
+        setBearing(dy < 0 ? "up" : "down");
+      }
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [todayGiver]);
+
+  /* Greeting box keys. ---------------------------------------------- */
   useEffect(() => {
     if (!dialogue) return;
     function onKey(e: KeyboardEvent) {
@@ -170,6 +229,32 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [dialogue, closeDialogue, startChapter]);
+
+  /**
+   * One lesson at a time, in the order the street teaches them.
+   *
+   * Walk, then find the person with the mark, then press the key. Each
+   * drops out as soon as the player has done it, and each is capped so a
+   * returning player is not lectured.
+   */
+  const coach: Coach =
+    !mounted || dialogue || playing
+      ? null
+      : !walked && shouldShowHint(HINTS.walk)
+      ? "walk"
+      : prompt
+      ? shouldShowHint(HINTS.talk)
+        ? "talk"
+        : null
+      : todayGiver && shouldShowHint(HINTS.findMarker)
+      ? "find"
+      : null;
+
+  useEffect(() => {
+    if (coach === "walk") noteHintShown(HINTS.walk);
+    if (coach === "find") noteHintShown(HINTS.findMarker);
+    if (coach === "talk") noteHintShown(HINTS.talk);
+  }, [coach]);
 
   const pad = (x: number, y: number) => () =>
     gameRef.current?.getInput().setTouchAxis(x, y);
@@ -206,23 +291,32 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
             style={{ imageRendering: "pixelated" }}
           />
 
-          {/* Objective line, inside the frame so it reads as HUD ----- */}
-          <div className={cn(
-            "pointer-events-none absolute left-0 right-0 top-0 flex justify-center p-2",
-            playing && "opacity-0"
-          )}>
-            <p className="rounded-sm bg-ink/80 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-cream-dim">
+          {/* Objective, with a compass so "find" is answerable ------- */}
+          <div
+            className={cn(
+              "pointer-events-none absolute left-0 right-0 top-0 flex justify-center p-2",
+              (playing || dialogue) && "opacity-0"
+            )}
+          >
+            <p className="flex items-center gap-2 rounded-sm bg-ink/85 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-cream-dim">
               {todayGiver ? (
                 <>
-                  Find <span className="text-accent">{todayGiver.label}</span>
-                  {todayChapter ? ` - ${todayChapter.title}` : ""}
+                  <span>
+                    Find <span className="text-accent">{todayGiver.label}</span>
+                    {todayChapter ? ` - ${todayChapter.title}` : ""}
+                  </span>
+                  {bearing && (
+                    <span className="text-sm leading-none text-accent">
+                      {ARROWS[bearing]}
+                    </span>
+                  )}
                 </>
+              ) : todayChapter ? (
+                <span>
+                  Day {currentDay}: {todayChapter.title} is not on this street yet
+                </span>
               ) : (
-                <>
-                  {todayChapter
-                    ? `Day ${currentDay}: ${todayChapter.title} is not on this street yet`
-                    : "Nothing waiting on this street"}
-                </>
+                <span>Nothing waiting on this street</span>
               )}
             </p>
           </div>
@@ -238,19 +332,57 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
             />
           )}
 
-          {/* Interaction prompt -------------------------------------- */}
-          {prompt && !dialogue && !playing && (
-            <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex justify-center p-3">
-              <p
-                className={cn(
-                  "rounded-sm border px-3 py-1.5 text-[11px] uppercase tracking-[0.15em]",
-                  prompt.isChapter
-                    ? "border-accent/60 bg-ink/90 text-accent"
-                    : "border-cream/20 bg-ink/90 text-cream-muted"
-                )}
-              >
-                Space - talk to {prompt.label}
-              </p>
+          {/* The bottom stack: coaching above, the live prompt below.
+              Both live in one column so a hint can never sit on top of
+              the key the player is being told to press. ------------- */}
+          {!playing && !dialogue && (coach || prompt) && (
+            <div className="pointer-events-none absolute bottom-0 left-0 right-0 flex flex-col items-center gap-2 p-3">
+              {coach === "walk" && (
+                <p className="flex flex-wrap items-center justify-center gap-2 rounded-sm border border-cream/20 bg-ink/92 px-3 py-2 text-[11px] text-cream-muted">
+                  <Key>W</Key>
+                  <Key>A</Key>
+                  <Key>S</Key>
+                  <Key>D</Key>
+                  <span className="uppercase tracking-[0.14em]">
+                    or the arrow keys to walk
+                  </span>
+                </p>
+              )}
+
+              {coach === "find" && (
+                <p className="flex items-center gap-2 rounded-sm border border-cream/20 bg-ink/92 px-3 py-2 text-[11px] text-cream-muted">
+                  <span className="text-accent">{"★"}</span>
+                  <span className="uppercase tracking-[0.14em]">
+                    Walk up to the person with the mark over their head
+                  </span>
+                  {bearing && (
+                    <span className="text-sm leading-none text-accent">
+                      {ARROWS[bearing]}
+                    </span>
+                  )}
+                </p>
+              )}
+
+              {prompt && (
+                <p
+                  className={cn(
+                    "flex items-center gap-2 rounded-sm border px-3 py-2 text-[11px] uppercase tracking-[0.14em]",
+                    prompt.isChapter
+                      ? "border-accent/60 bg-ink/92 text-accent"
+                      : "border-cream/20 bg-ink/92 text-cream-muted"
+                  )}
+                >
+                  <Key tone={prompt.isChapter ? "accent" : "default"}>
+                    Space
+                  </Key>
+                  <span>
+                    Talk to {prompt.label}
+                    {prompt.isChapter && todayChapter
+                      ? ` - start day ${currentDay}`
+                      : ""}
+                  </span>
+                </p>
+              )}
             </div>
           )}
 
@@ -296,16 +428,20 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
                   {dialogue.chapterId ? (
                     <button
                       onClick={() => startChapter(dialogue.chapterId!)}
-                      className="rounded-sm bg-accent px-4 py-2 text-xs font-medium uppercase tracking-[0.12em] text-ink transition hover:bg-accent-deep"
+                      className="flex items-center gap-2 rounded-sm bg-accent px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.12em] text-ink transition hover:bg-accent-deep"
                     >
-                      Enter the day
+                      <span>Enter the day</span>
+                      <Key className="border-ink/30 bg-ink/20 text-ink">
+                        Enter
+                      </Key>
                     </button>
                   ) : null}
                   <button
                     onClick={closeDialogue}
-                    className="text-[10px] uppercase tracking-[0.18em] text-cream-dim transition hover:text-cream"
+                    className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.18em] text-cream-dim transition hover:text-cream"
                   >
-                    {dialogue.chapterId ? "Not yet" : "Walk on"}
+                    <Key>Esc</Key>
+                    <span>{dialogue.chapterId ? "Not yet" : "Walk on"}</span>
                   </button>
                 </div>
               </div>
@@ -318,25 +454,44 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
       <div className="flex items-center justify-between gap-6 px-6 pb-6 sm:hidden">
         <div className="grid grid-cols-3 gap-1">
           <span />
-          <PadButton label="^" onStart={pad(0, -1)} onEnd={pad(0, 0)} />
+          <PadButton label={ARROWS.up} onStart={pad(0, -1)} onEnd={pad(0, 0)} />
           <span />
-          <PadButton label="&lt;" onStart={pad(-1, 0)} onEnd={pad(0, 0)} />
+          <PadButton label={ARROWS.left} onStart={pad(-1, 0)} onEnd={pad(0, 0)} />
           <span />
-          <PadButton label="&gt;" onStart={pad(1, 0)} onEnd={pad(0, 0)} />
+          <PadButton label={ARROWS.right} onStart={pad(1, 0)} onEnd={pad(0, 0)} />
           <span />
-          <PadButton label="v" onStart={pad(0, 1)} onEnd={pad(0, 0)} />
+          <PadButton label={ARROWS.down} onStart={pad(0, 1)} onEnd={pad(0, 0)} />
           <span />
         </div>
         <button
           onPointerDown={() => gameRef.current?.getInput().pressConfirm()}
-          className="h-16 w-16 rounded-full border-2 border-accent/50 bg-accent/10 text-xs uppercase tracking-[0.1em] text-accent"
+          className={cn(
+            "h-16 w-16 rounded-full border-2 text-xs uppercase tracking-[0.1em]",
+            prompt
+              ? "border-accent bg-accent/20 text-accent"
+              : "border-cream/25 bg-cream/5 text-cream-dim"
+          )}
         >
           Talk
         </button>
       </div>
 
-      <p className="hidden px-6 pb-6 text-center text-[10px] uppercase tracking-[0.18em] text-cream-dim sm:block">
-        Arrows or WASD to walk · Space to talk
+      {/* The standing legend, for anyone who wants it in one place --- */}
+      <p className="hidden items-center justify-center gap-2 px-6 pb-6 text-[10px] uppercase tracking-[0.14em] text-cream-dim sm:flex">
+        <Key>W</Key>
+        <Key>A</Key>
+        <Key>S</Key>
+        <Key>D</Key>
+        <span>walk</span>
+        <span className="text-cream/20">|</span>
+        <Key>Space</Key>
+        <span>talk</span>
+        <span className="text-cream/20">|</span>
+        <Key>V</Key>
+        <span>hold to speak Kannada</span>
+        <span className="text-cream/20">|</span>
+        <Key>Esc</Key>
+        <span>back out</span>
       </p>
     </div>
   );
@@ -358,7 +513,8 @@ function PadButton({
       onPointerLeave={onEnd}
       onPointerCancel={onEnd}
       className="h-12 w-12 rounded-sm border border-cream/20 bg-ink-soft text-sm text-cream-muted active:bg-ink-muted"
-      dangerouslySetInnerHTML={{ __html: label }}
-    />
+    >
+      {label}
+    </button>
   );
 }

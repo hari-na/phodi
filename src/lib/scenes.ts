@@ -2,7 +2,7 @@
  * Scene palettes — one per chapter — that drive the procedural backdrop
  * in `<SceneBackground>` until real generated images are wired in.
  *
- * Each palette is three colour stops + a "glow" position. The component
+ * Each palette is three color stops + a "glow" position. The component
  * renders them as a vertical gradient plus a soft radial light overlay,
  * then animates the whole thing with a slow Ken Burns drift so it feels
  * alive without ever showing a hard cut.
@@ -18,7 +18,7 @@ export interface ScenePalette {
   top: string;
   /** Bottom of the vertical gradient — usually ground / floor / near. */
   bottom: string;
-  /** Radial glow colour — light source, window, lamp, sun. */
+  /** Radial glow color — light source, window, lamp, sun. */
   glow: string;
   /** Glow position as CSS background-position-ish: "center", "30% 70%", etc. */
   glowAt: string;
@@ -238,7 +238,7 @@ const SCENES: Record<string, ScenePalette> = {
     bottom: "#2e1e08",
     glow: "rgba(255, 200, 80, 0.38)",
     glowAt: "50% 50%",
-    note: "Indian family Ugadi celebration Bangalore home morning, mango leaf toran across doorway, rangoli colourful chalk pattern on doorstep, bevu-bella plate of neem and jaggery on wooden table, brass bell, family members seated on sofa and floor, golden natural light from open balcony",
+    note: "Indian family Ugadi celebration Bangalore home morning, mango leaf toran across doorway, rangoli colorful chalk pattern on doorstep, bevu-bella plate of neem and jaggery on wooden table, brass bell, family members seated on sofa and floor, golden natural light from open balcony",
   },
   "kn-day-29-eve": {
     top: "#0a0c14",

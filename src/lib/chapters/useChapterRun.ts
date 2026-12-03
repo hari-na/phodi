@@ -36,7 +36,7 @@ export interface SpokenRecord {
   beatIdx: number;
   /** 0..1 similarity between what they said and the line they picked. */
   accuracy: number;
-  /** What the recogniser heard, kept for the debrief. */
+  /** What the recognizer heard, kept for the debrief. */
   heard: string;
 }
 

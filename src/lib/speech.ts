@@ -71,6 +71,9 @@ export class Utterance {
   private recorder: MediaRecorder | null = null;
   private chunks: BlobPart[] = [];
   private stream: MediaStream | null = null;
+  private audio: AudioContext | null = null;
+  private analyser: AnalyserNode | null = null;
+  private samples: Uint8Array<ArrayBuffer> | null = null;
 
   async start(): Promise<void> {
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -84,6 +87,47 @@ export class Utterance {
       if (e.data.size > 0) this.chunks.push(e.data);
     };
     this.recorder.start();
+
+    // A live level tap, so the UI can prove it is hearing something.
+    // Silence that looks identical to a broken microphone is the single
+    // most common way voice input loses a user's trust.
+    try {
+      const Ctx =
+        window.AudioContext ??
+        (window as unknown as { webkitAudioContext?: typeof AudioContext })
+          .webkitAudioContext;
+      if (Ctx) {
+        this.audio = new Ctx();
+        const source = this.audio.createMediaStreamSource(this.stream);
+        this.analyser = this.audio.createAnalyser();
+        this.analyser.fftSize = 256;
+        this.samples = new Uint8Array(new ArrayBuffer(this.analyser.fftSize));
+        source.connect(this.analyser);
+      }
+    } catch {
+      // Metering is a nicety. Losing it must never lose the recording.
+      this.audio = null;
+      this.analyser = null;
+    }
+  }
+
+  /**
+   * Current input loudness, 0 to 1, for the level meter.
+   *
+   * Root mean square over the time-domain samples, scaled so ordinary
+   * speech at arm's length lands around the middle of the bar rather
+   * than pinned to one end.
+   */
+  level(): number {
+    if (!this.analyser || !this.samples) return 0;
+    this.analyser.getByteTimeDomainData(this.samples);
+    let sum = 0;
+    for (let i = 0; i < this.samples.length; i++) {
+      const v = (this.samples[i] - 128) / 128;
+      sum += v * v;
+    }
+    const rms = Math.sqrt(sum / this.samples.length);
+    return Math.max(0, Math.min(1, rms * 4));
   }
 
   async stop(): Promise<Blob> {
@@ -103,6 +147,10 @@ export class Utterance {
     this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
     this.recorder = null;
+    this.analyser = null;
+    this.samples = null;
+    void this.audio?.close().catch(() => undefined);
+    this.audio = null;
   }
 }
 
@@ -161,7 +209,7 @@ const HUNDREDS: [string, number][] = [
 const THOUSAND = "ಸಾವಿರ";
 
 /**
- * Write spoken numbers the way the recogniser writes them.
+ * Write spoken numbers the way the recognizer writes them.
  *
  * Sarvam returns "500 ರೂಪಾಯಿ" for a line our content spells
  * "ಐನೂರು ರೂಪಾಯಿ". That matters more than it looks: several
@@ -244,7 +292,7 @@ function tokens(s: string): string[] {
  *
  * Edit distance alone is the wrong instrument here, because our lines
  * code-switch: "ನಮಸ್ಕಾರ. Indiranagar ಗೆ ಹೋಗಬೇಕು." is one line with an
- * English place name in it, and the recogniser will write that name in
+ * English place name in it, and the recognizer will write that name in
  * Kannada script. Edit distance reads that as a large deletion and a
  * large insertion and scores a perfectly good answer at 0.59. Coverage
  * asks the better question: did each piece of the target show up
@@ -259,7 +307,7 @@ export function coverage(heard: string, target: string): number {
   const heardHasLatin = LATIN.test(heardFlat);
 
   let targetTokens = tokens(target);
-  // A recogniser that wrote everything in Kannada cannot be expected to
+  // A recognizer that wrote everything in Kannada cannot be expected to
   // produce the Latin spelling of a loan word, so stop asking for it.
   if (!heardHasLatin) {
     const withoutLatin = targetTokens.filter((t) => !LATIN.test(t));
@@ -287,7 +335,7 @@ export function coverage(heard: string, target: string): number {
  *
  * Half edit distance, half coverage. Edit distance keeps a short line
  * from matching anything that merely contains it; coverage keeps a
- * correct answer from being punished for how the recogniser spelled a
+ * correct answer from being punished for how the recognizer spelled a
  * loan word. Compared against both the Kannada and the transliteration,
  * taking the better of the two.
  */

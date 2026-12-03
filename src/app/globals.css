@@ -159,7 +159,7 @@ ruby rt {
 }
 
 /* Lamp flicker: opacity-only pulse on a radial overlay — suggests a
-   warm bulb breathing without ever changing colour or position. */
+   warm bulb breathing without ever changing color or position. */
 @keyframes scene-atmosphere-flicker {
   0%, 100% {
     opacity: 0.55;
@@ -191,6 +191,70 @@ ruby rt {
   .scene-atmosphere-mist,
   .scene-atmosphere-ember,
   .scene-atmosphere-flicker {
+    animation: none;
+  }
+}
+
+/* ============================================================================
+   City UI: the small animated cues that carry meaning.
+   ========================================================================== */
+
+/* The "there is more, press to continue" marker at the end of a dialogue
+   box. Bobbing rather than merely blinking: motion reads as an invitation,
+   a blink reads as an alarm. */
+@keyframes caret-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translateY(3px);
+    opacity: 1;
+  }
+}
+
+.caret-bob {
+  display: inline-block;
+  animation: caret-bob 1.1s ease-in-out infinite;
+}
+
+/* The selection arrow beside the reply the player is about to choose. */
+@keyframes cursor-nudge {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+.cursor-nudge {
+  display: inline-block;
+  animation: cursor-nudge 0.9s ease-in-out infinite;
+}
+
+/* Recording indicator. A steady pulse so "listening" never looks frozen
+   even when the room is silent and the level meter sits at zero. */
+@keyframes mic-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.mic-pulse {
+  animation: mic-pulse 1.2s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .caret-bob,
+  .cursor-nudge,
+  .mic-pulse {
     animation: none;
   }
 }

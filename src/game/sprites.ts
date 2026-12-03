@@ -1,10 +1,10 @@
 /**
  * Procedural character sprites.
  *
- * Same bargain as the tileset: no art files. A character is four colours
+ * Same bargain as the tileset: no art files. A character is four colors
  * (skin, hair, shirt, legs) plus a silhouette flag, and `buildCharSheet`
  * paints the twelve cells (4 facings x 3 walk frames) that the engine
- * needs. Seventeen recurring cast members become seventeen colour rows in
+ * needs. Seventeen recurring cast members become seventeen color rows in
  * `LOOKS` rather than seventeen sprite sheets somebody has to draw.
  *
  * Sheet layout: columns are walk frames, rows are facings.
@@ -35,7 +35,7 @@ export interface CharLook {
   skin: string;
   hair: string;
   shirt: string;
-  /** Second shirt colour: a stripe, a shawl edge, a sari border. */
+  /** Second shirt color: a stripe, a shawl edge, a sari border. */
   trim: string;
   legs: string;
   /** Long garment: lungi, sari, long kurta. Legs render as one block. */

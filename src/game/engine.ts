@@ -87,6 +87,7 @@ export class CityGame {
   private prompt: Prompt | null = null;
   /** Entity ids whose chapter is currently available. */
   private active = new Set<string>();
+  private walked = false;
 
   constructor(
     private canvas: HTMLCanvasElement,
@@ -149,6 +150,21 @@ export class CityGame {
     return this.input;
   }
 
+  /** Where the player is, in tiles. The HUD compass reads this. */
+  playerTile() {
+    return { x: this.px / TILE, y: this.py / TILE };
+  }
+
+  /**
+   * Has the player taken a single step yet?
+   *
+   * The "use the arrow keys" hint should disappear the moment it is no
+   * longer news, and the only honest signal for that is a step taken.
+   */
+  hasWalked() {
+    return this.walked;
+  }
+
   /**
    * Development-only inspection hook.
    *
@@ -199,7 +215,7 @@ export class CityGame {
     let dx = inp.x;
     let dy = inp.y;
     if (dx !== 0 && dy !== 0) {
-      // Normalise so diagonals are not faster than the cardinals.
+      // Normalize so diagonals are not faster than the cardinals.
       const inv = Math.SQRT1_2;
       dx *= inv;
       dy *= inv;
@@ -207,6 +223,7 @@ export class CityGame {
 
     this.moving = dx !== 0 || dy !== 0;
     if (this.moving) {
+      this.walked = true;
       // Facing follows the dominant axis, which keeps the sprite from
       // flickering between two facings on a diagonal.
       if (Math.abs(inp.x) > Math.abs(inp.y)) {

@@ -1,7 +1,7 @@
 /**
  * The phodi 8-bit palette.
  *
- * Twenty-four colours, derived from the existing brand wash (ink #0a0908,
+ * Twenty-four colors, derived from the existing brand wash (ink #0a0908,
  * accent #e8b86d, cream #f2f0e6) so the pixel city reads as the same
  * product as the landing page, not a different app wearing a costume.
  *
