@@ -74,8 +74,15 @@ export class Utterance {
   private audio: AudioContext | null = null;
   private analyser: AnalyserNode | null = null;
   private samples: Uint8Array<ArrayBuffer> | null = null;
+  /** Resolves once start() has finished, so stop() can wait for it. */
+  private opening: Promise<void> | null = null;
 
   async start(): Promise<void> {
+    this.opening = this.open();
+    return this.opening;
+  }
+
+  private async open(): Promise<void> {
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: true });
     const mimeType = pickMimeType();
     this.recorder = new MediaRecorder(
@@ -130,7 +137,26 @@ export class Utterance {
     return Math.max(0, Math.min(1, rms * 4));
   }
 
+  /**
+   * Stop and hand back what was recorded.
+   *
+   * The first press of the key is also the press that triggers the
+   * browser's permission prompt, and a player holds the key for about a
+   * second while that prompt sits there waiting. Releasing before
+   * getUserMedia resolves used to drop the recording on the floor and
+   * leave the microphone open for the rest of the session, with the
+   * browser's recording dot still lit. Waiting for the opening handshake
+   * here is what makes a short press behave like a short press.
+   */
   async stop(): Promise<Blob> {
+    if (this.opening) {
+      try {
+        await this.opening;
+      } catch {
+        this.release();
+        return new Blob();
+      }
+    }
     const rec = this.recorder;
     if (!rec) return new Blob();
     const done = new Promise<Blob>((resolve) => {
@@ -144,6 +170,7 @@ export class Utterance {
 
   /** Abort without waiting for a blob. Safe to call twice. */
   release() {
+    this.opening = null;
     this.stream?.getTracks().forEach((t) => t.stop());
     this.stream = null;
     this.recorder = null;
@@ -158,15 +185,141 @@ export interface TranscribeResult {
   transcript: string;
 }
 
+/** What Sarvam wants: 16 kHz, mono, 16-bit PCM. */
+const TARGET_RATE = 16000;
+
+/**
+ * Re-encode a recording as a WAV file.
+ *
+ * MediaRecorder gives us webm/opus in Chrome and mp4/aac in Safari, and
+ * Sarvam rejects both with a flat 400. The browser can already decode
+ * its own container, so we decode, fold to mono, resample to 16 kHz and
+ * write the eleven-field RIFF header by hand. No dependency, and the
+ * upload gets smaller on the way.
+ *
+ * Mono at 16 kHz is not a compromise here: it is what the recognizer
+ * resamples to anyway, so sending anything richer only costs upload
+ * time on a phone.
+ */
+export async function toWav(blob: Blob): Promise<Blob> {
+  const Ctx =
+    window.AudioContext ??
+    (window as unknown as { webkitAudioContext?: typeof AudioContext })
+      .webkitAudioContext;
+  if (!Ctx) throw new Error("no_audio_context");
+
+  const ctx = new Ctx();
+  let decoded: AudioBuffer;
+  try {
+    decoded = await ctx.decodeAudioData(await blob.arrayBuffer());
+  } finally {
+    void ctx.close().catch(() => undefined);
+  }
+
+  // Resample through an offline graph rather than by hand: it gives us
+  // a proper filter instead of the aliasing that naive decimation adds,
+  // and aliasing is exactly the kind of noise an ASR model trips on.
+  const frames = Math.max(
+    1,
+    Math.ceil((decoded.duration * TARGET_RATE) || 1)
+  );
+  const offline = new OfflineAudioContext(1, frames, TARGET_RATE);
+  const source = offline.createBufferSource();
+  source.buffer = decoded;
+  source.connect(offline.destination);
+  source.start();
+  const flat = await offline.startRendering();
+
+  return encodeWav(flat.getChannelData(0), TARGET_RATE);
+}
+
+/** Write 16-bit PCM samples into a RIFF/WAVE container. */
+export function encodeWav(samples: Float32Array, rate: number): Blob {
+  const bytes = new ArrayBuffer(44 + samples.length * 2);
+  const view = new DataView(bytes);
+  const ascii = (at: number, text: string) => {
+    for (let i = 0; i < text.length; i++) view.setUint8(at + i, text.charCodeAt(i));
+  };
+
+  ascii(0, "RIFF");
+  view.setUint32(4, 36 + samples.length * 2, true);
+  ascii(8, "WAVE");
+  ascii(12, "fmt ");
+  view.setUint32(16, 16, true); // PCM header length
+  view.setUint16(20, 1, true); // format: uncompressed PCM
+  view.setUint16(22, 1, true); // channels
+  view.setUint32(24, rate, true);
+  view.setUint32(28, rate * 2, true); // byte rate
+  view.setUint16(32, 2, true); // block align
+  view.setUint16(34, 16, true); // bits per sample
+  ascii(36, "data");
+  view.setUint32(40, samples.length * 2, true);
+
+  for (let i = 0; i < samples.length; i++) {
+    // Clamp before scaling: a sample above 1 would wrap to full-scale
+    // negative and put a click in the middle of the word.
+    const v = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(44 + i * 2, v < 0 ? v * 0x8000 : v * 0x7fff, true);
+  }
+
+  return new Blob([bytes], { type: "audio/wav" });
+}
+
+/** Why a transcription attempt failed, in terms the UI can speak. */
+export type TranscribeFailure =
+  | "unconfigured"
+  | "rejected"
+  | "busy"
+  | "network";
+
+export class TranscribeError extends Error {
+  // Declared and assigned longhand rather than as a constructor
+  // parameter property: this module is imported directly by the
+  // matcher's test runner under Node's type stripping, which cannot
+  // rewrite that shorthand.
+  readonly reason: TranscribeFailure;
+
+  constructor(reason: TranscribeFailure) {
+    super(reason);
+    this.name = "TranscribeError";
+    this.reason = reason;
+  }
+}
+
 export async function transcribe(blob: Blob): Promise<TranscribeResult> {
-  const ext = blob.type.includes("mp4") ? "mp4" : blob.type.includes("ogg") ? "ogg" : "webm";
+  let upload = blob;
+  let name = "utterance.wav";
+  try {
+    upload = await toWav(blob);
+  } catch {
+    // If the browser cannot decode its own recording there is still a
+    // chance the service copes, so send the original rather than
+    // failing outright.
+    name = blob.type.includes("mp4") ? "utterance.mp4" : "utterance.webm";
+  }
+
   const form = new FormData();
-  form.append("audio", blob, `utterance.${ext}`);
-  const res = await fetch("/api/stt", { method: "POST", body: form });
+  form.append("audio", upload, name);
+
+  let res: Response;
+  try {
+    res = await fetch("/api/stt", { method: "POST", body: form });
+  } catch {
+    throw new TranscribeError("network");
+  }
+
   if (!res.ok) {
     const detail = (await res.json().catch(() => ({}))) as { error?: string };
-    throw new Error(detail.error ?? "stt_failed");
+    if (res.status === 503 || detail.error === "unconfigured") {
+      throw new TranscribeError("unconfigured");
+    }
+    if (res.status === 429) throw new TranscribeError("busy");
+    if (res.status === 502 || res.status === 400) {
+      throw new TranscribeError("rejected");
+    }
+    throw new TranscribeError("network");
   }
+
   return (await res.json()) as TranscribeResult;
 }
 

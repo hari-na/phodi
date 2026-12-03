@@ -1,23 +1,16 @@
 "use client";
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Chapter, PlayerChoice, VoiceProfile } from "@/lib/chapters/types";
 import { useChapterRun } from "@/lib/chapters/useChapterRun";
 import { withName } from "@/lib/chapters/text";
 import { netFluency, type RunState } from "@/lib/player";
-import { HINTS, noteHintShown, retireHint, shouldShowHint } from "@/lib/tutorial";
+import { HINTS, retireHint } from "@/lib/tutorial";
 import { AudioButton } from "./AudioButton";
 import { PixelPortrait } from "./PixelPortrait";
 import { AdvanceCaret, Key } from "./ui/Key";
-import {
-  matchUtterance,
-  probeSpeechSupport,
-  scoreLine,
-  transcribe,
-  Utterance,
-  type SpeechSupport,
-} from "@/lib/speech";
+import { SpeakRow, type SpeakTarget } from "./SpeakRow";
 
 interface Props {
   chapter: Chapter;
@@ -26,27 +19,6 @@ interface Props {
   onFinish: (run: RunState) => void;
   onClose: () => void;
 }
-
-/**
- * Microphone states.
- *
- * "starting" is its own state on purpose: the gap between pressing and
- * actually recording is where a user says the first syllable into
- * nothing and concludes the feature is broken.
- */
-type MicState =
-  | { kind: "idle" }
-  | { kind: "starting" }
-  | { kind: "listening" }
-  | { kind: "thinking" }
-  | { kind: "missed"; heard: string }
-  | { kind: "practice"; accuracy: number; heard: string }
-  | { kind: "error"; message: string };
-
-/** Stop listening on our own after this, so a stuck key cannot hang. */
-const MAX_UTTERANCE_MS = 15000;
-/** Push-to-talk key. Shown on the button, never only in a help screen. */
-const TALK_KEY = "KeyV";
 
 export function CityDialogue({
   chapter,
@@ -73,17 +45,12 @@ export function CityDialogue({
     applyChoice,
   } = run;
 
-  const [support, setSupport] = useState<SpeechSupport | null>(null);
-  const [mic, setMic] = useState<MicState>({ kind: "idle" });
-  const [level, setLevel] = useState(0);
   /** Which reply the keyboard cursor is on. */
   const [cursor, setCursor] = useState(0);
   /** Reply a successful utterance landed on, highlighted before it applies. */
   const [matchedIdx, setMatchedIdx] = useState<number | null>(null);
-
-  const utteranceRef = useRef<Utterance | null>(null);
-  const timeoutRef = useRef<number | null>(null);
-  const levelRaf = useRef(0);
+  /** True while the microphone is live, so Enter does not fire mid-answer. */
+  const [micBusy, setMicBusy] = useState(false);
 
   const profilesById = useMemo(() => {
     const m: Record<string, VoiceProfile> = {};
@@ -92,148 +59,37 @@ export function CityDialogue({
   }, [voiceProfiles]);
 
   useEffect(() => {
-    let alive = true;
-    probeSpeechSupport().then((s) => alive && setSupport(s));
-    return () => {
-      alive = false;
-    };
-  }, []);
-
-  useEffect(() => {
-    setMic({ kind: "idle" });
     setMatchedIdx(null);
     setCursor(0);
   }, [beatIdx]);
 
-  useEffect(
-    () => () => {
-      if (timeoutRef.current) window.clearTimeout(timeoutRef.current);
-      cancelAnimationFrame(levelRaf.current);
-      utteranceRef.current?.release();
+  const choices = beat?.kind === "choice" ? beat.choices : null;
+  const busy = micBusy;
+
+  /**
+   * A spoken reply is shown landing on its row before it is applied.
+   *
+   * Going straight from "listening" to the next beat gives the player no
+   * confirmation of what the game thought they said, which is the one
+   * thing they most want to know when they are not sure of the words.
+   */
+  const applySpoken = useCallback(
+    (index: number, accuracy: number, heard: string) => {
+      const picked = choices?.[index];
+      if (!picked) return;
+      setMatchedIdx(index);
+      window.setTimeout(() => {
+        applyChoice(picked, index, "spoken", { accuracy, heard });
+      }, 750);
     },
-    []
+    [choices, applyChoice]
   );
 
-  const speechReady = Boolean(support?.recording && support?.transcription);
-  const choices = beat?.kind === "choice" ? beat.choices : null;
-  const sayableCount = choices
-    ? choices.filter((c) => c.native).length
-    : beat?.kind === "npc" && beat.native
-    ? 1
-    : 0;
-  const listening = mic.kind === "listening" || mic.kind === "starting";
-  const busy = listening || mic.kind === "thinking";
-
-  /* ------------------------------------------------------------------ */
-  /* speech                                                              */
-  /* ------------------------------------------------------------------ */
-
-  const stopListening = useCallback(async (): Promise<Blob | null> => {
-    if (timeoutRef.current) {
-      window.clearTimeout(timeoutRef.current);
-      timeoutRef.current = null;
-    }
-    cancelAnimationFrame(levelRaf.current);
-    setLevel(0);
-    const u = utteranceRef.current;
-    if (!u) return null;
-    utteranceRef.current = null;
-    try {
-      return await u.stop();
-    } catch {
-      u.release();
-      return null;
-    }
-  }, []);
-
-  const finishListening = useCallback(async () => {
-    const blob = await stopListening();
-    if (!blob || blob.size === 0) {
-      setMic({ kind: "idle" });
-      return;
-    }
-    setMic({ kind: "thinking" });
-
-    let heard = "";
-    try {
-      heard = (await transcribe(blob)).transcript.trim();
-    } catch {
-      setMic({
-        kind: "error",
-        message: "Could not reach the listener. Pick a reply instead.",
-      });
-      return;
-    }
-    if (!heard) {
-      setMic({ kind: "missed", heard: "" });
-      return;
-    }
-
-    const current = chapter.beats[beatIdx];
-
-    if (current?.kind === "npc") {
-      setMic({ kind: "practice", accuracy: scoreLine(heard, current), heard });
-      return;
-    }
-
-    if (current?.kind === "choice") {
-      const candidates = current.choices
-        .map((choice, index) => ({ choice, index }))
-        .filter((c) => Boolean(c.choice.native));
-      const result = matchUtterance(
-        heard,
-        candidates.map((c) => c.choice)
-      );
-      if (result.index < 0) {
-        setMic({ kind: "missed", heard });
-        return;
-      }
-      const picked = candidates[result.index];
-      setMatchedIdx(picked.index);
-      setMic({ kind: "idle" });
-      retireHint(HINTS.speak);
-      window.setTimeout(() => {
-        applyChoice(picked.choice, picked.index, "spoken", {
-          accuracy: result.accuracy,
-          heard,
-        });
-      }, 750);
-    }
-  }, [stopListening, chapter, beatIdx, applyChoice]);
-
-  const finishRef = useRef(finishListening);
-  useEffect(() => {
-    finishRef.current = finishListening;
-  }, [finishListening]);
-
-  const beginListening = useCallback(async () => {
-    if (!speechReady || utteranceRef.current) return;
-    setMatchedIdx(null);
-    setMic({ kind: "starting" });
-    retireHint(HINTS.micPermission, 2);
-    try {
-      const u = new Utterance();
-      utteranceRef.current = u;
-      await u.start();
-      setMic({ kind: "listening" });
-
-      const sample = () => {
-        setLevel(u.level());
-        levelRaf.current = requestAnimationFrame(sample);
-      };
-      sample();
-
-      timeoutRef.current = window.setTimeout(() => {
-        void finishRef.current();
-      }, MAX_UTTERANCE_MS);
-    } catch {
-      utteranceRef.current = null;
-      setMic({
-        kind: "error",
-        message: "No microphone available. Pick a reply instead.",
-      });
-    }
-  }, [speechReady]);
+  const speakTarget: SpeakTarget | null = choices
+    ? { kind: "answer", choices }
+    : beat?.kind === "npc"
+    ? { kind: "practice", line: beat }
+    : null;
 
   /* ------------------------------------------------------------------ */
   /* keyboard                                                            */
@@ -254,16 +110,14 @@ export function CityDialogue({
     if (done) return;
 
     function onKeyDown(e: KeyboardEvent) {
-      if (e.code === TALK_KEY && !e.repeat) {
-        e.preventDefault();
-        if (speechReady && sayableCount > 0 && !busy) void beginListening();
-        return;
-      }
       if (e.key === "Escape") {
         e.preventDefault();
         onClose();
         return;
       }
+      // While the microphone is live every other key is the player
+      // fumbling, not answering: swallow it rather than advancing the
+      // conversation out from under them.
       if (busy) return;
 
       if (choices) {
@@ -286,7 +140,6 @@ export function CityDialogue({
         if (e.key === "Enter" || e.code === "Space") {
           e.preventDefault();
           pick(cursor);
-          return;
         }
         return;
       }
@@ -298,31 +151,9 @@ export function CityDialogue({
       }
     }
 
-    function onKeyUp(e: KeyboardEvent) {
-      if (e.code === TALK_KEY) {
-        e.preventDefault();
-        if (utteranceRef.current) void finishRef.current();
-      }
-    }
-
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("keyup", onKeyUp);
-    return () => {
-      window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("keyup", onKeyUp);
-    };
-  }, [
-    done,
-    choices,
-    cursor,
-    busy,
-    speechReady,
-    sayableCount,
-    beginListening,
-    advance,
-    pick,
-    onClose,
-  ]);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [done, choices, cursor, busy, advance, pick, onClose]);
 
   /* ------------------------------------------------------------------ */
 
@@ -425,16 +256,14 @@ export function CityDialogue({
             </div>
           )}
 
-          <MicRow
-            state={mic}
-            level={level}
-            ready={speechReady}
-            support={support}
-            mode={beat.kind === "choice" ? "answer" : "practice"}
-            sayable={sayableCount > 0}
-            onStart={beginListening}
-            onStop={() => void finishRef.current()}
-          />
+          {speakTarget && (
+            <SpeakRow
+              target={speakTarget}
+              onAnswer={applySpoken}
+              onBusyChange={setMicBusy}
+              compact
+            />
+          )}
         </div>
 
         {/* Footer: what the player can do, right where they are doing it. */}
@@ -510,13 +339,17 @@ function ChoiceRow({
     >
       {/* Selection cursor: the player should never have to guess which
           line Enter is about to commit them to. */}
+      {/* The glyph is only rendered for the selected row. Painting it
+          transparent on the others would keep it in the accessibility
+          tree, so every reply would announce itself as the chosen one. */}
       <span
+        aria-hidden
         className={cn(
-          "mt-0.5 w-3 shrink-0 text-xs",
-          selected && !matched ? "cursor-nudge text-accent" : "text-transparent"
+          "mt-0.5 w-3 shrink-0 text-xs text-accent",
+          selected && !matched && "cursor-nudge"
         )}
       >
-        &#9654;
+        {selected && !matched ? "▶" : " "}
       </span>
       <Key
         tone={selected || matched ? "accent" : "default"}
@@ -554,162 +387,6 @@ function ChoiceRow({
 }
 
 /* -------------------------------------------------------------------------- */
-
-function LevelMeter({ level }: { level: number }) {
-  const bars = 12;
-  const lit = Math.round(level * bars);
-  return (
-    <span className="flex items-end gap-[2px]" aria-hidden>
-      {Array.from({ length: bars }).map((_, i) => (
-        <span
-          key={i}
-          className={cn(
-            "w-[3px] rounded-[1px] transition-[height,background-color] duration-75",
-            i < lit ? "bg-accent" : "bg-cream/15"
-          )}
-          style={{ height: 4 + i }}
-        />
-      ))}
-    </span>
-  );
-}
-
-function MicRow({
-  state,
-  level,
-  ready,
-  support,
-  mode,
-  sayable,
-  onStart,
-  onStop,
-}: {
-  state: MicState;
-  level: number;
-  ready: boolean;
-  support: SpeechSupport | null;
-  mode: "answer" | "practice";
-  sayable: boolean;
-  onStart: () => void;
-  onStop: () => void;
-}) {
-  /**
-   * The permission note is a one-off reassurance, not a status line, so
-   * it is counted the moment it appears rather than when the microphone
-   * is first used. Left on the use counter it would sit under every
-   * single beat of a player who never presses the key.
-   */
-  const firstTime = shouldShowHint(HINTS.micPermission, 2);
-  const showSpeakHint = shouldShowHint(HINTS.speak);
-
-  useEffect(() => {
-    if (!sayable || !ready) return;
-    if (showSpeakHint) noteHintShown(HINTS.speak);
-    if (firstTime) noteHintShown(HINTS.micPermission);
-    // Counted once per beat: the deps are the beat's own conditions.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sayable, ready]);
-
-  if (!sayable || !support) return null;
-
-  if (!ready) {
-    return (
-      <p className="mt-3 text-[10px] uppercase tracking-[0.15em] text-cream-dim">
-        {!support.recording
-          ? "This browser will not record audio. Replies are tap-only here."
-          : "Speaking needs a Sarvam key on the server. Replies are tap-only here."}
-      </p>
-    );
-  }
-
-  const listening = state.kind === "listening";
-  const starting = state.kind === "starting";
-  const thinking = state.kind === "thinking";
-
-  const label = starting
-    ? "Starting microphone..."
-    : listening
-    ? "Listening - release to send"
-    : thinking
-    ? "Working out what you said..."
-    : mode === "answer"
-    ? "Hold to say it in Kannada"
-    : "Hold to practice this line";
-
-  return (
-    <div className="mt-3 rounded-sm border border-cream/10 bg-ink-soft/50 p-2.5">
-      <div className="flex flex-wrap items-center gap-3">
-        <button
-          onPointerDown={(e) => {
-            e.preventDefault();
-            onStart();
-          }}
-          onPointerUp={(e) => {
-            e.preventDefault();
-            if (listening || starting) onStop();
-          }}
-          onPointerLeave={() => {
-            if (listening || starting) onStop();
-          }}
-          disabled={thinking}
-          className={cn(
-            "flex items-center gap-2 rounded-sm border px-3 py-2 text-[10px] uppercase tracking-[0.12em] transition",
-            listening || starting
-              ? "border-accent bg-accent/20 text-accent"
-              : "border-cream/25 bg-ink-soft text-cream-muted hover:border-accent/50 hover:text-accent",
-            thinking && "opacity-60"
-          )}
-        >
-          <Key tone={listening || starting ? "accent" : "default"}>V</Key>
-          <span className={cn(listening && "mic-pulse")}>{label}</span>
-        </button>
-
-        {listening && <LevelMeter level={level} />}
-
-        {mode === "answer" && state.kind === "idle" && (
-          <span className="text-[10px] text-cream-dim">
-            Worth more than tapping. Getting it wrong costs nothing.
-          </span>
-        )}
-      </div>
-
-      {firstTime && state.kind === "idle" && (
-        <p className="mt-2 text-[10px] text-cream-dim">
-          Your browser will ask for the microphone the first time. The clip is
-          sent once to be transcribed and is not kept.
-        </p>
-      )}
-
-      {state.kind === "missed" && (
-        <p className="mt-2 text-[10px] text-cream-dim">
-          {state.heard ? (
-            <>
-              Heard <span className="font-kn text-cream-muted">{state.heard}</span>
-              {" - that is not any of these. Try again, or tap a reply."}
-            </>
-          ) : (
-            "Did not catch anything. Hold the key a little longer."
-          )}
-        </p>
-      )}
-
-      {state.kind === "practice" && (
-        <p className="mt-2 text-[10px] text-cream-dim">
-          {state.accuracy >= 0.75
-            ? "Close enough. That would land."
-            : state.accuracy >= 0.5
-            ? "Nearly. Once more."
-            : "Not quite yet."}{" "}
-          Heard <span className="font-kn text-cream-muted">{state.heard}</span>
-        </p>
-      )}
-
-      {state.kind === "error" && (
-        <p className="mt-2 text-[10px] text-cream-dim">{state.message}</p>
-      )}
-    </div>
-  );
-}
 
 /* -------------------------------------------------------------------------- */
 

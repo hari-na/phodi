@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
@@ -20,6 +20,7 @@ import {
   type PhoneticDict,
 } from "./Phonetic";
 import { AudioButton } from "./AudioButton";
+import { SpeakRow, type SpeakTarget } from "./SpeakRow";
 import { SceneBackground } from "./SceneBackground";
 import { AmbientPlayer } from "./AmbientPlayer";
 import { CharacterPortrait } from "./CharacterPortrait";
@@ -207,6 +208,12 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
             <ChoiceBeatView
               beat={beat}
               onChoose={applyChoice}
+              onSpeak={(index, accuracy, heard) =>
+                applyChoice(beat.choices[index], index, "spoken", {
+                  accuracy,
+                  heard,
+                })
+              }
               playerName={playerName}
             />
           )}
@@ -288,6 +295,8 @@ function NpcBeatView({
         <AudioButton src={beat.audio} autoPlay size="md" />
       </div>
 
+      <SpeakRow target={{ kind: "practice", line: beat }} />
+
       <button
         onClick={onAdvance}
         className="mt-4 self-start rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-accent-deep"
@@ -301,12 +310,34 @@ function NpcBeatView({
 function ChoiceBeatView({
   beat,
   onChoose,
+  onSpeak,
   playerName,
 }: {
   beat: PlayerChoiceBeat;
   onChoose: (c: PlayerChoice, choiceIdx: number) => void;
+  onSpeak: (index: number, accuracy: number, heard: string) => void;
   playerName: string;
 }) {
+  const [spokenIdx, setSpokenIdx] = useState<number | null>(null);
+
+  /**
+   * Show the reply landing on its row before it is applied.
+   *
+   * Going straight from "listening" to the next beat leaves the player
+   * with no confirmation of which line the game thought they said, which
+   * is the one thing they most want to know when they are unsure of the
+   * words.
+   */
+  const applySpoken = useCallback(
+    (index: number, accuracy: number, heard: string) => {
+      setSpokenIdx(index);
+      window.setTimeout(() => onSpeak(index, accuracy, heard), 750);
+    },
+    [onSpeak]
+  );
+
+  const target: SpeakTarget = { kind: "answer", choices: beat.choices };
+
   return (
     <div className="flex flex-col gap-5">
       {beat.prompt && (
@@ -319,7 +350,13 @@ function ChoiceBeatView({
           <button
             key={i}
             onClick={() => onChoose(c, i)}
-            className="group rounded-md border border-cream/10 bg-ink-soft px-5 py-4 text-left transition hover:border-accent/40 hover:bg-ink-muted"
+            className={cn(
+              "group rounded-md border px-5 py-4 text-left transition",
+              spokenIdx === i
+                ? "border-accent bg-accent/15"
+                : "border-cream/10 bg-ink-soft hover:border-accent/40 hover:bg-ink-muted",
+              spokenIdx !== null && spokenIdx !== i && "opacity-40"
+            )}
           >
             {c.native ? (
               <p className="font-kn text-lg text-cream">
@@ -342,6 +379,8 @@ function ChoiceBeatView({
           </button>
         ))}
       </div>
+
+      <SpeakRow target={target} onAnswer={applySpoken} />
     </div>
   );
 }
