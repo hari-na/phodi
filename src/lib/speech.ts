@@ -188,6 +188,9 @@ export interface TranscribeResult {
 /** What Sarvam wants: 16 kHz, mono, 16-bit PCM. */
 const TARGET_RATE = 16000;
 
+/** How long to wait for /api/stt before calling it a network failure. */
+const TRANSCRIBE_TIMEOUT_MS = 12000;
+
 /**
  * Re-encode a recording as a WAV file.
  *
@@ -301,11 +304,28 @@ export async function transcribe(blob: Blob): Promise<TranscribeResult> {
   const form = new FormData();
   form.append("audio", upload, name);
 
+  /*
+   * Deadline on the upload. Without one a hung request parked the mic on
+   * "Working out what you said..." forever, and in the city that is worse
+   * than it sounds: while the mic is busy the dialogue swallows every key
+   * except Escape, and Escape abandons the chapter without recording it. A
+   * stalled request cost the player the whole day. Fail as a network error
+   * instead, which is what it is, and let them try again.
+   */
+  const deadline = new AbortController();
+  const timer = setTimeout(() => deadline.abort(), TRANSCRIBE_TIMEOUT_MS);
+
   let res: Response;
   try {
-    res = await fetch("/api/stt", { method: "POST", body: form });
+    res = await fetch("/api/stt", {
+      method: "POST",
+      body: form,
+      signal: deadline.signal,
+    });
   } catch {
     throw new TranscribeError("network");
+  } finally {
+    clearTimeout(timer);
   }
 
   if (!res.ok) {
@@ -533,6 +553,43 @@ export function coverage(heard: string, target: string): number {
     weight += w;
   }
   return weight === 0 ? 0 : weighted / weight;
+}
+
+/**
+ * The words of `target` the recognizer did not hear.
+ *
+ * coverage() already scores every token and then throws the detail away,
+ * which left the player with a number and no idea which part went wrong.
+ * This runs the same comparison and keeps the losers, so the feedback can
+ * name the word instead of saying "Nearly. Once more." Latin tokens are
+ * dropped on the same rule coverage() uses: a recognizer writing pure
+ * Kannada cannot be asked for the Latin spelling of a loan word.
+ *
+ * Returns at most `limit` words, worst first. Empty when the line landed.
+ */
+export function missedWords(heard: string, target: string, limit = 2): string[] {
+  const heardFlat = normalize(heard);
+  const heardTokens = tokens(heard);
+  if (!heardFlat) return [];
+
+  let targetTokens = tokens(target);
+  if (!LATIN.test(heardFlat)) {
+    const withoutLatin = targetTokens.filter((t) => !LATIN.test(t));
+    if (withoutLatin.length > 0) targetTokens = withoutLatin;
+  }
+
+  return targetTokens
+    .map((t) => ({
+      token: t,
+      score: heardFlat.includes(t)
+        ? 1
+        : Math.max(0, ...heardTokens.map((h) => similarity(t, h))),
+    }))
+    // Below this a token is not a pronunciation wobble, it is absent.
+    .filter((x) => x.score < 0.6)
+    .sort((a, b) => a.score - b.score)
+    .slice(0, limit)
+    .map((x) => x.token);
 }
 
 /**

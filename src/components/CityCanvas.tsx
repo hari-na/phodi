@@ -351,7 +351,10 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
 
               {coach === "find" && (
                 <p className="flex items-center gap-2 rounded-sm border border-cream/20 bg-ink/92 px-3 py-2 text-[11px] text-cream-muted">
-                  <span className="text-accent">{"★"}</span>
+                  {/* The engine draws a bar over a dot: an exclamation mark.
+                      This hint's only job is "find this shape", so it has to
+                      be the shape the engine actually draws. */}
+                  <span className="text-accent">{"!"}</span>
                   <span className="uppercase tracking-[0.14em]">
                     Walk up to the person with the mark over their head
                   </span>

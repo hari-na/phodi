@@ -476,7 +476,11 @@ export class CityGame {
     const c = this.ctx;
     const bob = Math.round(Math.sin(performance.now() / 260) * 1.5);
     const x = dx + 6;
-    const y = dy - 8 + bob;
+    // The camera clamps to the map edge, so a giver standing near the top of
+    // the view would have had their marker drawn above the backing store and
+    // simply not appear - on the one screen whose instruction is "look for
+    // the mark". Keep it inside the frame; the bob still reads.
+    const y = Math.max(1, dy - 8 + bob);
     c.fillStyle = P.ink;
     c.fillRect(x - 1, y - 1, 6, 9);
     c.fillStyle = P.accent;

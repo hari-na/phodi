@@ -1,12 +1,13 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { PlayerChoice } from "@/lib/chapters/types";
 import { HINTS, noteHintShown, retireHint, shouldShowHint } from "@/lib/tutorial";
 import { Key } from "./ui/Key";
 import {
   matchUtterance,
+  missedWords,
   probeSpeechSupport,
   scoreLine,
   transcribe,
@@ -54,7 +55,7 @@ type MicState =
   | { kind: "listening" }
   | { kind: "thinking" }
   | { kind: "missed"; heard: string }
-  | { kind: "scored"; accuracy: number; heard: string }
+  | { kind: "scored"; accuracy: number; heard: string; missed: string[] }
   | { kind: "error"; message: string };
 
 /** Stop listening on our own after this, so a stuck key cannot hang. */
@@ -86,17 +87,32 @@ function failureMessage(err: unknown): string {
 
 export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
   const [support, setSupport] = useState<SpeechSupport | null>(null);
+  const idBase = useId();
   const [mic, setMic] = useState<MicState>({ kind: "idle" });
+  // The button is aria-disabled rather than disabled while the clip is in
+  // flight, so focus is not dumped to <body> mid-interaction. That means it
+  // still receives events, so the guard has to live here.
+  const thinkingRef = useRef(false);
+  thinkingRef.current = mic.kind === "thinking";
   const [level, setLevel] = useState(0);
 
   const utteranceRef = useRef<Utterance | null>(null);
   const timeoutRef = useRef<number | null>(null);
   const levelRaf = useRef(0);
 
+  /*
+   * A line counts as sayable only if it actually contains Kannada. Ten lines
+   * in the corpus - all of day 23, the chapter where you phone home and speak
+   * your own mother tongue - carry English in the `native` field. Testing for
+   * a non-empty string offered "hold to practice this line" on "Hi kanna. ate
+   * already?", shipped it to a Kannada recognizer, and scored the result 1.00
+   * with "Close enough. That would land."
+   */
+  const hasKannada = (s?: string) => Boolean(s && /[ಀ-೿]/.test(s));
   const sayable =
     target.kind === "answer"
-      ? target.choices.some((c) => c.native)
-      : Boolean(target.line.native);
+      ? target.choices.some((c) => hasKannada(c.native))
+      : hasKannada(target.line.native);
   const ready = Boolean(support?.recording && support?.transcription);
   const listening = mic.kind === "listening" || mic.kind === "starting";
   const busy = listening || mic.kind === "thinking";
@@ -174,7 +190,12 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
     const now = targetRef.current;
 
     if (now.kind === "practice") {
-      setMic({ kind: "scored", accuracy: scoreLine(heard, now.line), heard });
+      setMic({
+        kind: "scored",
+        accuracy: scoreLine(heard, now.line),
+        heard,
+        missed: missedWords(heard, now.line.native ?? now.line.translit ?? ""),
+      });
       return;
     }
 
@@ -190,7 +211,15 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
       return;
     }
     const picked = candidates[result.index];
-    setMic({ kind: "scored", accuracy: result.accuracy, heard });
+    setMic({
+      kind: "scored",
+      accuracy: result.accuracy,
+      heard,
+      missed: missedWords(
+        heard,
+        picked.choice.native ?? picked.choice.translit ?? ""
+      ),
+    });
     retireHint(HINTS.speak);
     answerRef.current?.(picked.index, result.accuracy, heard);
   }, [stopListening]);
@@ -201,7 +230,10 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
   }, [finishListening]);
 
   const beginListening = useCallback(async () => {
-    if (!ready || utteranceRef.current) return;
+    if (!ready || utteranceRef.current || thinkingRef.current) return;
+    if (shouldShowHint(HINTS.micPermission, 2)) {
+      noteHintShown(HINTS.micPermission);
+    }
     setMic({ kind: "starting" });
     try {
       const u = new Utterance();
@@ -256,12 +288,18 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
     };
   }, [ready, sayable, beginListening]);
 
-  /* The hint is counted when it appears, not when it is obeyed. ------ */
+  /*
+   * The "press V" hint is counted when it appears, because seeing it is the
+   * point. The permission note is not: it explains what happens when you
+   * first press the key, so counting it on sight meant tapping through two
+   * npc beats spent it before the player had ever held the key, and the one
+   * piece of copy explaining the browser prompt was gone by the time it
+   * mattered. It is counted in beginListening instead.
+   */
   const showPermissionNote = shouldShowHint(HINTS.micPermission, 2);
   useEffect(() => {
     if (!sayable || !ready) return;
     if (shouldShowHint(HINTS.speak)) noteHintShown(HINTS.speak);
-    if (showPermissionNote) noteHintShown(HINTS.micPermission);
     // Counted once per beat; the deps are that beat's own conditions.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sayable, ready]);
@@ -284,6 +322,7 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
   }
 
   const answering = target.kind === "answer";
+  const statusId = `${idBase}-status`;
   const label =
     mic.kind === "starting"
       ? "Starting microphone..."
@@ -302,9 +341,38 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
         compact ? "mt-3 p-2.5" : "mt-4 p-3"
       )}
     >
+      {/*
+       * Everything this component says lived in ordinary <p>s, so a player
+       * using a screen reader held the key, spoke, let go, and was told
+       * nothing at all - they could not tell a dead microphone from a wrong
+       * answer. The level meter proves we are listening visually and is
+       * correctly aria-hidden; this is its spoken equivalent.
+       */}
+      <p id={statusId} className="sr-only" role="status" aria-live="polite">
+        {mic.kind === "starting"
+          ? "Starting microphone. If your browser asks, let go and click Allow."
+          : mic.kind === "listening"
+          ? "Listening. Release to send."
+          : mic.kind === "thinking"
+          ? "Working out what you said."
+          : mic.kind === "scored"
+          ? `Heard ${mic.heard}.${
+              mic.missed.length > 0 ? ` Lost ${mic.missed.join(", ")}.` : ""
+            }`
+          : mic.kind === "missed"
+          ? mic.heard
+            ? `Heard ${mic.heard}. That is not one of these replies.`
+            : "Nothing was recorded. Hold the key a little longer."
+          : mic.kind === "error"
+          ? mic.message
+          : ""}
+      </p>
+
       <div className="flex flex-wrap items-center gap-3">
         <button
           type="button"
+          aria-keyshortcuts="V"
+          aria-describedby={statusId}
           onPointerDown={(e) => {
             e.preventDefault();
             void beginListening();
@@ -316,7 +384,28 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
           onPointerLeave={() => {
             if (utteranceRef.current) void finishRef.current();
           }}
-          disabled={mic.kind === "thinking"}
+          /*
+           * Hold-to-talk was pointer-only, so the control a keyboard user
+           * tabs to - and the one a screen reader reads out - did nothing at
+           * all. Space and Enter now hold while held and send on release,
+           * matching the V shortcut. Browsers repeat keydown while a key is
+           * down, so ignore the repeats.
+           */
+          onKeyDown={(e) => {
+            if (e.key !== " " && e.key !== "Enter") return;
+            e.preventDefault();
+            if (e.repeat) return;
+            void beginListening();
+          }}
+          onKeyUp={(e) => {
+            if (e.key !== " " && e.key !== "Enter") return;
+            e.preventDefault();
+            if (utteranceRef.current) void finishRef.current();
+          }}
+          onBlur={() => {
+            if (utteranceRef.current) void finishRef.current();
+          }}
+          aria-disabled={mic.kind === "thinking"}
           className={cn(
             "flex items-center gap-2 rounded-sm border px-3 py-2 text-[10px] uppercase tracking-[0.12em] transition",
             listening
@@ -342,9 +431,9 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
 
       {showPermissionNote && mic.kind === "idle" && (
         <p className="mt-2 text-[10px] text-cream-dim">
-          Your browser will ask for the microphone the first time. Keep holding
-          while you answer it. The clip is sent once to be transcribed and is
-          not kept.
+          The first time, your browser will ask for the microphone. Let go,
+          click Allow, then hold again. The clip is sent once to be
+          transcribed and is not kept.
         </p>
       )}
 
@@ -363,13 +452,30 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
         </p>
       )}
 
+      {/*
+       * The bands are the ones useChapterRun actually pays on (0.9 -> +2,
+       * 0.7 -> +1). They used to be 0.75 and 0.5, so the game could say
+       * "Close enough" and pay the same as "Nearly", and on an answer beat
+       * it could say "Not quite yet" while awarding the reply in full.
+       * When a word is genuinely missing, name it: coverage() has always
+       * known which one, and throwing that away left the player to guess.
+       */}
       {mic.kind === "scored" && (
         <p className="mt-2 text-[10px] text-cream-dim">
-          {mic.accuracy >= 0.75
-            ? "Close enough. That would land."
-            : mic.accuracy >= 0.5
-            ? "Nearly. Once more."
-            : "Not quite yet."}{" "}
+          {mic.accuracy >= 0.9
+            ? "That would land anywhere."
+            : mic.accuracy >= 0.7
+            ? "Understood. A little rounder next time."
+            : "Understood, but only just."}{" "}
+          {mic.missed.length > 0 && (
+            <>
+              Lost{" "}
+              <span className="font-kn text-cream-muted">
+                {mic.missed.join(", ")}
+              </span>
+              .{" "}
+            </>
+          )}
           Heard <span className="font-kn text-cream-muted">{mic.heard}</span>
         </p>
       )}

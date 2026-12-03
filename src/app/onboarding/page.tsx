@@ -7,7 +7,7 @@ import { saveProfile, type KnownLanguage } from "@/lib/player";
 
 const LANG_OPTIONS: Array<{ code: KnownLanguage; label: string; native: string }> = [
   { code: "ta", label: "Tamil", native: "தமிழ்" },
-  { code: "ml", label: "Malayalam", native: "மലയാളം" },
+  { code: "ml", label: "Malayalam", native: "മലയാളം" },
   { code: "hi", label: "Hindi", native: "हिन्दी" },
   { code: "te", label: "Telugu", native: "తెలుగు" },
   { code: "en", label: "Just English", native: "English" },
