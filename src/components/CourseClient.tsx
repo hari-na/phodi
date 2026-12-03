@@ -121,6 +121,24 @@ export function CourseClient({ course, chapters }: Props) {
           </Link>
         )}
 
+        {!finished && currentChapter && (
+          <Link
+            href={`/${course.language}/city`}
+            className="mt-3 flex items-center justify-between rounded-lg border border-cream/10 bg-ink-soft px-6 py-4 transition hover:border-accent/40 hover:bg-ink-muted"
+          >
+            <div>
+              <p className="text-xs uppercase tracking-[0.2em] text-cream-dim">
+                New
+              </p>
+              <p className="mt-1 text-cream">Walk Indiranagar instead</p>
+              <p className="mt-1 text-xs text-cream-muted">
+                Find the person holding today&apos;s day, on foot.
+              </p>
+            </div>
+            <span className="text-cream-dim">&rarr;</span>
+          </Link>
+        )}
+
         {completedChapters.length > 0 && (
           <div className="mt-6">
             <button

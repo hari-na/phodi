@@ -1,0 +1,201 @@
+{
+  "id": "indiranagar-100ft",
+  "name": "100 Feet Road, Indiranagar",
+  "width": 52,
+  "height": 20,
+  "tint": "dusk",
+  "legend": {
+    " ": "void",
+    "^": "wallTop",
+    "#": "wall",
+    "W": "window",
+    "S": "shutter",
+    "D": "door",
+    "_": "sidewalk",
+    "=": "kerb",
+    "k": "kerbSouth",
+    ".": "asphalt",
+    "-": "roadline",
+    "o": "drain",
+    "g": "grass",
+    "d": "dirt",
+    "|": "compound",
+    "T": "treeTrunk",
+    "C": "treeCanopy",
+    "A": "awning",
+    "B": "stall"
+  },
+  "ground": [
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "##W####W####W####W####W####W####W####W####W####W####",
+    "####SSS#D#SSS#D#S###D#SSS#D#S##D#SS#D#S#D#SS#D##S#D#",
+    "____________________________________________________",
+    "____________T___________T___________T___________T___",
+    "====================================================",
+    "....................................................",
+    ".-...-...-...-...-...-...-...-...-...-...-...-...-..",
+    "....................................................",
+    "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+    "_____________________________________BBBB___________",
+    "________T_________T_________T_______________T_______",
+    "_______________o_________o________o_________________",
+    "||||||||||dd||||||||||||||||||||||||||||||||||||||||",
+    "gggggggggggggggggggggggggggggggggggggggggggggggggggg",
+    "gggggggggggggggggggggggggggggggggggggggggggggggggggg",
+    "###W######D#####W#####W#######W#########W######W####",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^",
+    "^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^"
+  ],
+  "overlay": [
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "    AAAAAAACCC        ACCCAAAAA    CCCAAAAAAAAACCC  ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "       CCC       CCC       CCC             CCC      ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    ",
+    "                                                    "
+  ],
+  "spawn": {
+    "x": 11,
+    "y": 13,
+    "facing": "up"
+  },
+  "entities": [
+    {
+      "id": "ravi-vehicle",
+      "kind": "prop",
+      "prop": "auto",
+      "x": 4,
+      "y": 8
+    },
+    {
+      "id": "ravi-auto",
+      "kind": "npc",
+      "speakerId": "ravi_auto",
+      "x": 7,
+      "y": 8,
+      "facing": "right",
+      "label": "Ravi",
+      "chapterId": "kn-day-01-airport",
+      "day": 1,
+      "idle": [
+        {
+          "native": "ಎಲ್ಲಿಗೆ ಸಾರ್?",
+          "translit": "ellige sār?",
+          "en": "Where to, boss?"
+        },
+        {
+          "native": "ಮೀಟರ್ ಹಾಕ್ತೀನಿ, ಬನ್ನಿ.",
+          "translit": "mīṭar hāktīni, banni.",
+          "en": "I will put the meter. Come."
+        }
+      ]
+    },
+    {
+      "id": "chai-anna",
+      "kind": "npc",
+      "speakerId": "chai_anna",
+      "x": 38,
+      "y": 12,
+      "facing": "down",
+      "label": "Anna",
+      "chapterId": "kn-day-03-chai",
+      "day": 3,
+      "idle": [
+        {
+          "native": "ಚಾ ಆಯ್ತಾ?",
+          "translit": "chā āytā?",
+          "en": "Had your chai?"
+        },
+        {
+          "native": "ಇವತ್ತು ಜನ ಕಮ್ಮಿ.",
+          "translit": "ivattu jana kammi.",
+          "en": "Fewer people today."
+        }
+      ]
+    },
+    {
+      "id": "lokesh-gate",
+      "kind": "npc",
+      "speakerId": "lokesh",
+      "x": 13,
+      "y": 13,
+      "facing": "left",
+      "label": "Lokesh",
+      "chapterId": "kn-day-08-moving-in",
+      "day": 8,
+      "idle": [
+        {
+          "native": "ಬಂದ್ರಾ ಸಾರ್?",
+          "translit": "bandrā sār?",
+          "en": "You are back, sir?"
+        },
+        {
+          "native": "ಎಲ್ಲಾ ಸರಿ ಇದೆ.",
+          "translit": "ellā sari ide.",
+          "en": "Everything is fine here."
+        }
+      ]
+    },
+    {
+      "id": "neighbour-walk",
+      "kind": "npc",
+      "speakerId": "neighbor",
+      "x": 21,
+      "y": 12,
+      "facing": "left",
+      "label": "Padma",
+      "chapterId": "kn-day-09-neighbour",
+      "day": 9,
+      "idle": [
+        {
+          "native": "ಮೇಲಿನ ಮನೆಯವರು ತಾನೇ?",
+          "translit": "mēlina maneyavaru tānē?",
+          "en": "You are the one from upstairs, no?"
+        }
+      ]
+    },
+    {
+      "id": "veg-cart",
+      "kind": "prop",
+      "prop": "cart",
+      "x": 31,
+      "y": 12
+    },
+    {
+      "id": "karthik-street",
+      "kind": "npc",
+      "speakerId": "karthik",
+      "x": 26,
+      "y": 5,
+      "facing": "down",
+      "label": "Karthik",
+      "chapterId": "kn-day-12-canteen",
+      "day": 12,
+      "idle": [
+        {
+          "en": "Machaa. You walked all the way here?"
+        },
+        {
+          "native": "ಊಟ ಆಯ್ತಾ?",
+          "translit": "ūṭa āytā?",
+          "en": "Have you eaten?"
+        }
+      ]
+    }
+  ]
+}
