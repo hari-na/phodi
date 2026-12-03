@@ -438,6 +438,19 @@ function Scorecard({
       : "Rough day. Tomorrow's a new one.";
 
   const netF = fluency + speechBonus - hintCost;
+  /**
+   * Show where the Fluency number came from.
+   *
+   * Speaking a reply is worth more than tapping it, which is the whole
+   * incentive to use the microphone - and the incentive does nothing if
+   * the player finishes the day two points up and cannot see why.
+   */
+  const fluencyNote = [
+    speechBonus > 0 ? `+${speechBonus} spoken` : null,
+    hintCost > 0 ? `−${hintCost} hints` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
   // Only picks where the player didn't take the best-scored option appear
   // in the debrief — everything else was already a clean read.
   const suboptimal = picks.filter((p) => p.pickedIdx !== p.bestIdx);
@@ -451,7 +464,11 @@ function Scorecard({
       <p className="serif italic text-cream-muted">{verdict}</p>
 
       <div className="my-6 grid w-full grid-cols-3 gap-3">
-        <Stat label="Fluency" value={String(netF)} sub={hintCost > 0 ? `−${hintCost} hints` : undefined} />
+        <Stat
+          label="Fluency"
+          value={String(netF)}
+          sub={fluencyNote || undefined}
+        />
         <Stat label="Vibes" value={String(vibes)} />
         <Stat label="Total run" value={`${netFluency(run)} + ${run.totalVibes}`} />
       </div>
