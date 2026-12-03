@@ -118,7 +118,7 @@ def synthesize_sarvam(
     locale: str,
     api_key: str,
 ) -> bytes:
-    """Synthesize one line through Sarvam Bulbul-v2 with intonation."""
+    """Synthesize one line through Sarvam Bulbul-v3 with intonation."""
     model = profile.get("model", TTS_MODEL)
     limits = PROSODY_LIMITS.get(model, PROSODY_LIMITS[TTS_MODEL])
     pace = clamp(profile.get("pace", 1.0) + emotion.get("paceDelta", 0), *limits["pace"])

@@ -1,6 +1,6 @@
 """Generate pronunciation audio for a Phodi lesson.
 
-Default provider: **Sarvam AI Bulbul-v2**. Sarvam is purpose-built for
+Default provider: **Sarvam AI Bulbul-v3**. Sarvam is purpose-built for
 Indian languages — the Kannada voices sound native, the API is one
 endpoint and one header, and it's an Indian company (which is itself a
 story for Indian consumer fintech audiences). Free credits on signup,
@@ -70,18 +70,26 @@ CONTENT_DIR = REPO_ROOT / "content"
 PUBLIC_AUDIO_DIR = REPO_ROOT / "public" / "audio"
 
 
-# --- Sarvam Bulbul-v2 -------------------------------------------------------
+# --- Sarvam Bulbul-v3 -------------------------------------------------------
 
+# Lesson audio is a model to imitate, not a character, so each language
+# gets the voice Sarvam itself recommends for it - clarity first. These
+# are v3 names; the old map pointed every language at manisha, who only
+# exists on the retired v2 and now 400s.
+#
+# kn reuses Anika's voice, which is deliberate: ishita is Tier 1 (0.13%
+# CER) and one of the two voices Sarvam recommends for Kannada, and the
+# lesson screen never shares a page with the story.
 SARVAM_VOICE_BY_LANG = {
-    "kn": "manisha",
-    "ta": "manisha",
-    "ml": "manisha",
-    "te": "manisha",
-    "hi": "manisha",
-    "mr": "manisha",
-    "bn": "manisha",
-    "gu": "manisha",
-    "pa": "manisha",
+    "kn": "ishita",
+    "ta": "ishita",
+    "ml": "shubh",
+    "te": "neha",
+    "hi": "priya",
+    "mr": "priya",
+    "bn": "roopa",
+    "gu": "priya",
+    "pa": "roopa",
 }
 
 SARVAM_LOCALE_BY_LANG = {
