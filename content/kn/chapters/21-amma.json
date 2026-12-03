@@ -33,7 +33,7 @@
         },
         {
           "native": "ನಮಸ್ಕಾರ ಆಂಟಿ. Anika ಜೊತೆ ಬಂದೆ.",
-          "translit": "namaskāra aunty. Anika joḍe bande.",
+          "translit": "namaskāra aunty. Anika jote bande.",
           "en": "Hello aunty. I came with Anika.",
           "effects": {
             "fluency": 2,
@@ -53,7 +53,7 @@
       "kind": "npc",
       "speakerId": "amma",
       "native": "Flowers — ಒಳ್ಳೆ choice ಸಾರ್. Sit, sit. Appa, ee Anika ಜೊತೆ ಬಂದಿರೋ engineer.",
-      "translit": "flowers — oḷḷe choice sār. sit, sit. Appa, ee Anika joḍe bandirō engineer.",
+      "translit": "flowers — oḷḷe choice sār. sit, sit. Appa, ee Anika jote bandirō engineer.",
       "en": "Flowers — good choice. Sit, sit. Appa, this is the engineer Anika brought.",
       "emotion": "warm",
       "beat": "takes the flowers, doesn't smell them. evaluation: passed.",
@@ -137,7 +137,7 @@
       "kind": "npc",
       "speakerId": "amma",
       "native": "Ee Anika, ಬಾ ಮಗಳೆ, ಊಟಕ್ಕೆ ready ಮಾಡೋಣ. ಸಾರ್, ನೀವು ಸ್ವಲ್ಪ ಮಾತಾಡಿ — Appa ಗೆ engineer ಗಳ ಜೊತೆ ಮಾತಾಡ್ಬೇಕು.",
-      "translit": "ee Anika, bā magaḷe, ūṭakke ready māḍōṇa. sār, nīvu svalpa mātāḍi — Appa-ge engineer-gaḷa joḍe mātāḍbēku.",
+      "translit": "ee Anika, bā magaḷe, ūṭakke ready māḍōṇa. sār, nīvu svalpa mātāḍi — Appa-ge engineer-gaḷa jote mātāḍbēku.",
       "en": "Anika, come, dear, let's get lunch ready. You two talk a bit — Appa likes talking to engineers.",
       "emotion": "warm",
       "beat": "the strategy is in motion. Anika is being removed from the room.",

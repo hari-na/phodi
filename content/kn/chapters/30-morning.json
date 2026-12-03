@@ -37,17 +37,23 @@
           "en": "Anika. I'm here. Bangalore. I'm not going anywhere. This city has become mine — little by little. You're not a variable. You're home.",
           "effects": {
             "fluency": 6,
-            "vibes": 6
+            "vibes": 6,
+            "affection": {
+              "anika": 5
+            }
           },
           "setFlag": "chose_stay_anika"
         },
         {
           "native": "Anika. ನಾನು ಸ್ವಲ್ಪ ಸಮಯ ಬೇಕು. ಇನ್ನು clear ಇಲ್ಲ — ಆದರೆ ನೀನು ಜೊತೆ ಇರಬೇಕು.",
-          "translit": "Anika. nānu svalpa samaya bēku. innu clear illa — ādare nīnu joḍe irabēku.",
+          "translit": "Anika. nānu svalpa samaya bēku. innu clear illa — ādare nīnu jote irabēku.",
           "en": "Anika. I need a little time. I'm not clear yet — but I want you with me.",
           "effects": {
             "fluency": 4,
-            "vibes": 3
+            "vibes": 3,
+            "affection": {
+              "anika": 1
+            }
           },
           "setFlag": "chose_unsure"
         },
@@ -55,7 +61,10 @@
           "en": "Anika. I'm taking the offer. I'm going home.",
           "effects": {
             "fluency": 0,
-            "vibes": -2
+            "vibes": -2,
+            "affection": {
+              "anika": -5
+            }
           },
           "setFlag": "chose_leave"
         }

@@ -12,6 +12,8 @@ import type {
   VoiceProfile,
 } from "@/lib/chapters/types";
 import { getAllChapters } from "@/lib/chapters/content";
+import { choiceOrder } from "@/lib/chapters/choiceOrder";
+import { glossFlags } from "@/lib/flags";
 import type { LanguageCode } from "@/lib/types";
 import {
   Phonetic,
@@ -191,7 +193,19 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
           </div>
         )}
 
-        <div className="min-h-[20rem]">
+        {/*
+         * The beat column sits on its own panel rather than straight on the
+         * painting. Cream-dim tops out at 5.69:1 against pure black, so over
+         * the backdrop's lit areas (measured around #38392F) the
+         * transliteration fell to 3.2:1 and the stage direction to 3.05:1 -
+         * both under AA, on all 140 npc beats and all 109 speakable replies.
+         * The scene's own vignette cannot fix it: it darkens the edges, and
+         * the text column is centred, which is the one part it leaves lit.
+         * The city has always drawn its dialogue on bg-ink/95 and measures
+         * 5.4:1 with the same colours and the same strings. This gives the
+         * reader the same floor without touching a palette token.
+         */}
+        <div className="min-h-[20rem] rounded-lg border border-cream/15 bg-ink/90 p-6 backdrop-blur-[2px]">
           {!done && beat?.kind === "npc" && (
             <NpcBeatView
               beat={beat}
@@ -207,6 +221,8 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
           {!done && beat?.kind === "choice" && (
             <ChoiceBeatView
               beat={beat}
+              beatIdx={beatIdx}
+              chapterId={chapter.id}
               onChoose={applyChoice}
               onSpeak={(index, accuracy, heard) =>
                 applyChoice(beat.choices[index], index, "spoken", {
@@ -309,16 +325,30 @@ function NpcBeatView({
 
 function ChoiceBeatView({
   beat,
+  beatIdx,
+  chapterId,
   onChoose,
   onSpeak,
   playerName,
 }: {
   beat: PlayerChoiceBeat;
+  beatIdx: number;
+  chapterId: string;
   onChoose: (c: PlayerChoice, choiceIdx: number) => void;
   onSpeak: (index: number, accuracy: number, heard: string) => void;
   playerName: string;
 }) {
   const [spokenIdx, setSpokenIdx] = useState<number | null>(null);
+
+  /**
+   * Render order only. `order[n]` is the real index of the nth button, so
+   * the number keys, the scoring and the pick records all stay in the
+   * authored order while the best answer stops always being on top.
+   */
+  const order = useMemo(
+    () => choiceOrder(chapterId, beatIdx, beat.choices.length),
+    [chapterId, beatIdx, beat.choices.length]
+  );
 
   /**
    * Show the reply landing on its row before it is applied.
@@ -338,6 +368,42 @@ function ChoiceBeatView({
 
   const target: SpeakTarget = { kind: "answer", choices: beat.choices };
 
+  /**
+   * The city front end has had number keys since it shipped; the reader
+   * had no keydown handler at all, so the whole painterly half of the
+   * game was mouse-only. Same mapping as the city: the digit matches the
+   * badge drawn on the button, which is its slot, not its real index.
+   */
+  /*
+   * Deliberately no autofocus on the first reply. Moving focus onto a
+   * button would make Space and Enter commit that reply, and the beat
+   * before this one is advanced with a button the player may well still
+   * be hammering - one stray keypress would answer for them. The number
+   * keys below are global, so the keyboard still works without putting a
+   * live control under the player's thumb.
+   */
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const el = document.activeElement;
+      if (
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLTextAreaElement ||
+        (el instanceof HTMLElement && el.isContentEditable)
+      ) {
+        return;
+      }
+      const n = Number(e.key);
+      if (!Number.isInteger(n) || n < 1 || n > order.length) return;
+      e.preventDefault();
+      if (spokenIdx !== null) return;
+      const real = order[n - 1];
+      onChoose(beat.choices[real], real);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [order, beat.choices, onChoose, spokenIdx]);
+
   return (
     <div className="flex flex-col gap-5">
       {beat.prompt && (
@@ -346,39 +412,56 @@ function ChoiceBeatView({
         </p>
       )}
       <div className="flex flex-col gap-3">
-        {beat.choices.map((c, i) => (
-          <button
-            key={i}
-            onClick={() => onChoose(c, i)}
-            className={cn(
-              "group rounded-md border px-5 py-4 text-left transition",
-              spokenIdx === i
-                ? "border-accent bg-accent/15"
-                : "border-cream/10 bg-ink-soft hover:border-accent/40 hover:bg-ink-muted",
-              spokenIdx !== null && spokenIdx !== i && "opacity-40"
-            )}
-          >
-            {c.native ? (
-              <p className="font-kn text-lg text-cream">
-                {withName(c.native, playerName)}
-              </p>
-            ) : null}
-            {c.translit && (
-              <p className="mt-0.5 text-xs italic text-cream-dim">
-                {c.translit}
-              </p>
-            )}
-            <p
+        {order.map((i, slot) => {
+          const c = beat.choices[i];
+          return (
+            <button
+              key={i}
+              onClick={() => onChoose(c, i)}
               className={cn(
-                "text-sm",
-                c.native ? "mt-2 text-cream-muted" : "text-cream"
+                "group rounded-md border px-5 py-4 text-left transition",
+                "focus:outline-none focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/50",
+                spokenIdx === i
+                  ? "border-accent bg-accent/15"
+                  : "border-cream/10 bg-ink-soft hover:border-accent/40 hover:bg-ink-muted",
+                spokenIdx !== null && spokenIdx !== i && "opacity-40"
               )}
             >
-              {withName(c.en, playerName)}
-            </p>
-          </button>
-        ))}
+              <span className="mb-1 flex items-center gap-2">
+                <span className="rounded border border-cream/20 px-1.5 text-[0.65rem] font-medium text-cream-dim">
+                  {slot + 1}
+                </span>
+                {c.native && (
+                  <span className="text-[0.65rem] uppercase tracking-[0.14em] text-cream-dim">
+                    can be spoken
+                  </span>
+                )}
+              </span>
+              {c.native ? (
+                <p className="font-kn text-lg text-cream">
+                  {withName(c.native, playerName)}
+                </p>
+              ) : null}
+              {c.translit && (
+                <p className="mt-0.5 text-xs italic text-cream-dim">
+                  {c.translit}
+                </p>
+              )}
+              <p
+                className={cn(
+                  "text-sm",
+                  c.native ? "mt-2 text-cream-muted" : "text-cream"
+                )}
+              >
+                {withName(c.en, playerName)}
+              </p>
+            </button>
+          );
+        })}
       </div>
+      <p className="text-[0.65rem] uppercase tracking-[0.14em] text-cream-dim">
+        Press 1-{order.length} to answer, or hold V to say it
+      </p>
 
       <SpeakRow target={target} onAnswer={applySpoken} />
     </div>
@@ -473,10 +556,19 @@ function Scorecard({
         <Stat label="Total run" value={`${netFluency(run)} + ${run.totalVibes}`} />
       </div>
 
-      {flags.length > 0 && (
-        <p className="max-w-md text-xs italic text-cream-dim">
-          Flags this chapter: {flags.join(", ")}
-        </p>
+      {glossFlags(flags).length > 0 && (
+        <div className="max-w-md">
+          <p className="text-[0.65rem] uppercase tracking-[0.18em] text-cream-dim">
+            What stuck
+          </p>
+          <ul className="mt-1.5 flex flex-col gap-0.5">
+            {glossFlags(flags).map((label) => (
+              <li key={label} className="text-xs text-cream-muted">
+                {label}
+              </li>
+            ))}
+          </ul>
+        </div>
       )}
 
       <ReflectionPanel

@@ -27,7 +27,10 @@
           "en": "You know this much about trees? What's your subject?",
           "effects": {
             "fluency": 3,
-            "vibes": 3
+            "vibes": 3,
+            "affection": {
+              "anika": 1
+            }
           }
         },
         {
@@ -69,7 +72,10 @@
           "en": "Software, boss— Anika. Not 'boss.' Sorry. Software. Small startup, Indiranagar.",
           "effects": {
             "fluency": 3,
-            "vibes": 4
+            "vibes": 4,
+            "affection": {
+              "anika": 2
+            }
           },
           "setFlag": "anika_remembers_slip"
         },
@@ -79,14 +85,20 @@
           "en": "Software. Small startup, Indiranagar.",
           "effects": {
             "fluency": 2,
-            "vibes": 2
+            "vibes": 2,
+            "affection": {
+              "anika": 1
+            }
           }
         },
         {
           "en": "Boring software stuff. Won't bore you with it.",
           "effects": {
             "fluency": 0,
-            "vibes": -1
+            "vibes": -1,
+            "affection": {
+              "anika": -1
+            }
           }
         }
       ]
@@ -121,7 +133,10 @@
           "en": "Are friends easy to find in Bangalore? Any recommendations?",
           "effects": {
             "fluency": 3,
-            "vibes": 4
+            "vibes": 4,
+            "affection": {
+              "anika": 1
+            }
           },
           "setFlag": "anika_called_out"
         },

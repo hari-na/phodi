@@ -68,7 +68,7 @@ const FLAG_STINGS: Record<string, string> = {
   paid_tourist_rate:
     "Paid five hundred for a three-hundred ride. He didn't even pretend to be sorry.",
   sounds_like_tourist:
-    "Sounded like a tourist again. Three months in.",
+    "Sounded like a tourist again. Every time, the same half-second where they decide which language to use on me.",
   amma_noticed_ninnu:
     "Called her 'ninnu' at the table. She didn't correct it. That's worse than if she had.",
   rejected_amma_food:
@@ -88,12 +88,27 @@ const FLAG_STINGS: Record<string, string> = {
 /* Openers — overall vibe of the day, picked by score band.                   */
 /* -------------------------------------------------------------------------- */
 
-function openerForScore(score: number): string {
-  // No "Day N" label — the scorecard header above already says that.
+/**
+ * Chapters pay out very differently - the best run of Day 23 is worth 10
+ * points and the best run of Day 29 is worth 25. Fixed cutoffs therefore
+ * read as "you did well" all through the short chapters and "you fumbled"
+ * all through the long ones. Band against the day's own ceiling instead,
+ * which the pick records already carry, and fall back to absolute numbers
+ * when there is no ceiling to divide by (no choices, or a legacy record).
+ */
+function openerForScore(score: number, ceiling: number): string {
+  // No "Day N" label - the scorecard header above already says that.
   // Starting cold with the feeling lands harder.
-  if (score >= 12) return "Walked back lighter than I came.";
-  if (score >= 6) return "Not great. Not embarrassing.";
-  if (score >= 0) return "Trying. I think they see it.";
+  if (ceiling <= 0) {
+    if (score >= 12) return "Walked back lighter than I came.";
+    if (score >= 6) return "Not great. Not embarrassing.";
+    if (score >= 0) return "Trying. I think they see it.";
+    return "I keep replaying it.";
+  }
+  const ratio = score / ceiling;
+  if (ratio >= 0.9) return "Walked back lighter than I came.";
+  if (ratio >= 0.6) return "Not great. Not embarrassing.";
+  if (ratio >= 0.25) return "Trying. I think they see it.";
   return "I keep replaying it.";
 }
 
@@ -120,8 +135,11 @@ function regretLine(chapter: Chapter, pick: ChoicePickRecord): {
       translit: better.translit,
       en: better.en,
     };
+    // Lines are authored with their own end punctuation, so quoting one
+    // mid-sentence otherwise prints "mīṭar hāki.." on the scorecard.
+    const said = better.native.replace(/[.!?]+$/, "");
     return {
-      line: `I keep going back to it. Should've said ${better.native}. What came out was "${yours.en}". Fine. Forgettable.`,
+      line: `I keep going back to it. Should've said ${said}. What came out was "${yours.en}". Fine. Forgettable.`,
       phrase,
     };
   }
@@ -153,7 +171,8 @@ export function generateReflection({
   const lines: string[] = [];
   const score = fluency + vibes - hintCost;
 
-  lines.push(openerForScore(score));
+  const ceiling = picks.reduce((sum, p) => sum + p.bestScore, 0);
+  lines.push(openerForScore(score, ceiling));
 
   let phraseToLearn: PhraseToLearn | undefined;
   const worst = worstPick(picks);

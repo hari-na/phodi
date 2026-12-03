@@ -104,12 +104,12 @@
     {
       "kind": "npc",
       "speakerId": "appa",
-      "native": "ಪತ್ತಿಯಾ Engineering ಒಳ್ಳೆ.",
-      "translit": "pattiyā engineering oḷḷe.",
+      "native": "Engineering ಒಳ್ಳೆಯದು.",
+      "translit": "engineering oḷḷeyadu.",
       "en": "Engineering's a good field.",
       "emotion": "neutral",
       "beat": "first words in twenty minutes. small approval.",
-      "audio": "/audio/kn/chapters/kn-day-22-misstep/appa-neutral-a469a2f6cc.wav"
+      "audio": "/audio/kn/chapters/kn-day-22-misstep/appa-neutral-c0ca4200f7.wav"
     }
   ]
 }

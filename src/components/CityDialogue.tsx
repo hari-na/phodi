@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import type { Chapter, PlayerChoice, VoiceProfile } from "@/lib/chapters/types";
 import { useChapterRun } from "@/lib/chapters/useChapterRun";
 import { withName } from "@/lib/chapters/text";
+import { choiceOrder } from "@/lib/chapters/choiceOrder";
 import { netFluency, type RunState } from "@/lib/player";
 import { HINTS, retireHint } from "@/lib/tutorial";
 import { AudioButton } from "./AudioButton";
@@ -45,7 +46,12 @@ export function CityDialogue({
     applyChoice,
   } = run;
 
-  /** Which reply the keyboard cursor is on. */
+  /**
+   * Which ROW the keyboard cursor is on, not which choice. The replies
+   * are drawn in a shuffled order (see `choiceOrder`), so the cursor has
+   * to move down the list the player can see; `order[cursor]` is the
+   * choice it is actually pointing at.
+   */
   const [cursor, setCursor] = useState(0);
   /** Reply a successful utterance landed on, highlighted before it applies. */
   const [matchedIdx, setMatchedIdx] = useState<number | null>(null);
@@ -65,6 +71,17 @@ export function CityDialogue({
 
   const choices = beat?.kind === "choice" ? beat.choices : null;
   const busy = micBusy;
+
+  /**
+   * Render order only. The content is authored best-answer-first, which
+   * makes every beat a quiz with the answer circled; the scoring, the
+   * pick records and the speech matcher all still work in the authored
+   * order. `order[slot]` is the real index of the row drawn at `slot`.
+   */
+  const order = useMemo(
+    () => choiceOrder(chapter.id, beatIdx, choices?.length ?? 0),
+    [chapter.id, beatIdx, choices?.length]
+  );
 
   /**
    * A spoken reply is shown landing on its row before it is applied.
@@ -95,15 +112,17 @@ export function CityDialogue({
   /* keyboard                                                            */
   /* ------------------------------------------------------------------ */
 
+  /** @param slot position in the drawn list, not the index in `choices`. */
   const pick = useCallback(
-    (index: number) => {
+    (slot: number) => {
       if (!choices || busy) return;
-      const choice = choices[index];
+      const index = order[slot];
+      const choice = index === undefined ? undefined : choices[index];
       if (!choice) return;
       retireHint(HINTS.choose);
       applyChoice(choice, index);
     },
-    [choices, busy, applyChoice]
+    [choices, order, busy, applyChoice]
   );
 
   useEffect(() => {
@@ -123,16 +142,16 @@ export function CityDialogue({
       if (choices) {
         if (e.key === "ArrowDown" || e.code === "KeyS") {
           e.preventDefault();
-          setCursor((c) => (c + 1) % choices.length);
+          setCursor((c) => (c + 1) % order.length);
           return;
         }
         if (e.key === "ArrowUp" || e.code === "KeyW") {
           e.preventDefault();
-          setCursor((c) => (c - 1 + choices.length) % choices.length);
+          setCursor((c) => (c - 1 + order.length) % order.length);
           return;
         }
         const n = Number(e.key);
-        if (Number.isInteger(n) && n >= 1 && n <= choices.length) {
+        if (Number.isInteger(n) && n >= 1 && n <= order.length) {
           e.preventDefault();
           pick(n - 1);
           return;
@@ -153,7 +172,7 @@ export function CityDialogue({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [done, choices, cursor, busy, advance, pick, onClose]);
+  }, [done, choices, order, cursor, busy, advance, pick, onClose]);
 
   /* ------------------------------------------------------------------ */
 
@@ -239,17 +258,17 @@ export function CityDialogue({
               </div>
 
               <div className="mt-2 flex flex-col gap-1.5">
-                {beat.choices.map((c, i) => (
+                {order.map((i, slot) => (
                   <ChoiceRow
                     key={i}
-                    choice={c}
-                    index={i}
+                    choice={beat.choices[i]}
+                    index={slot}
                     playerName={playerName}
-                    selected={cursor === i}
+                    selected={cursor === slot}
                     matched={matchedIdx === i}
                     dimmed={matchedIdx !== null && matchedIdx !== i}
-                    onHover={() => setCursor(i)}
-                    onPick={() => pick(i)}
+                    onHover={() => setCursor(slot)}
+                    onPick={() => pick(slot)}
                   />
                 ))}
               </div>

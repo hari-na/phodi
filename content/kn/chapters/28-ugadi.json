@@ -37,14 +37,20 @@
           "en": "Thank you, aunty. First time eating neem. Jaggery's always welcome.",
           "effects": {
             "fluency": 4,
-            "vibes": 4
+            "vibes": 4,
+            "affection": {
+              "amma": 2
+            }
           }
         },
         {
           "en": "Wow. That's bitter. Thanks aunty.",
           "effects": {
             "fluency": 0,
-            "vibes": 2
+            "vibes": 2,
+            "affection": {
+              "amma": 1
+            }
           }
         }
       ]
@@ -69,7 +75,12 @@
           "en": "Hello everybody. I came to Bangalore three months ago. Not knowing Kannada was a mistake on the day I arrived. After that, a chai uncle, a watchman, a vendor aunty — everyone taught me. Now even a small speech is possible. Thank you. May the new year be good for all of us.",
           "effects": {
             "fluency": 6,
-            "vibes": 6
+            "vibes": 6,
+            "affection": {
+              "anika": 3,
+              "amma": 2,
+              "appa": 2
+            }
           },
           "setFlag": "gave_the_speech"
         },
@@ -79,14 +90,21 @@
           "en": "Hello. Thank you, Amma, Appa, Anika. Good new year.",
           "effects": {
             "fluency": 3,
-            "vibes": 3
+            "vibes": 3,
+            "affection": {
+              "anika": 2,
+              "amma": 1
+            }
           }
         },
         {
           "en": "Hi everyone. Thanks for having me. Happy Ugadi.",
           "effects": {
             "fluency": 0,
-            "vibes": 1
+            "vibes": 1,
+            "affection": {
+              "anika": 1
+            }
           }
         }
       ]
@@ -96,9 +114,9 @@
       "speakerId": "appa",
       "native": "ಮೂರು ತಿಂಗಳಲ್ಲಿ ಇಷ್ಟು speech. ನನ್ನ ಸಹೋದರ ಇಪ್ಪತ್ತು ವರ್ಷ Bangalore ನಲ್ಲಿ — ಒಂದು sentence Kannada ಇಲ್ಲ. ನಿಮ್ಮ accent ಸ್ವಲ್ಪ heavy — ಆದರೆ ಧೈರ್ಯ ಒಳ್ಳೆಯದು. ಸ್ವಾಗತ ತಮ್ಮ.",
       "translit": "mūru tiṅgaḷalli iṣṭu speech. nanna sahōdara ippattu varṣa Bangalore-nalli — ondu sentence Kannada illa. nimma accent svalpa heavy — ādare dhairya oḷḷeyadu. svāgata tamma.",
-      "en": "This much speech in three months. My brother's been in Bangalore twenty years — not one sentence of Kannada. Your accent is a little heavy — but the bravery is good. Welcome, son.",
+      "en": "This much speech in three months. My brother's been in Bangalore twenty years — not one sentence of Kannada. Your accent is a little heavy — but the bravery is good. Welcome, tamma.",
       "emotion": "warm",
-      "beat": "tamma. son. the room hears it. amma's eyes are wet but she's pouring the next coffee.",
+      "beat": "tamma. younger brother, which from him is nearer than son. the room hears it. amma's eyes are wet but she's pouring the next coffee.",
       "audio": "/audio/kn/chapters/kn-day-28-ugadi/appa-warm-b5d57db6b4.wav"
     }
   ]

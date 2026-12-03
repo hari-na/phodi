@@ -84,12 +84,12 @@
     {
       "kind": "npc",
       "speakerId": "cook_aunty",
-      "native": "ಎಲ್ಲ ಮಾಡ್ತೀನಿ ಸಾರ್. ಆದರೆ ಈಡಿ-ಈಡಿ list ಬೇಕು ಭಾನುವಾರ. ತಿಂಗಳಿಗೆ ಒಂದು extra ತಿಂಗಳ paid leave — festival ಗೆ ಊರಿಗೆ ಹೋಗ್ತೀನಿ.",
-      "translit": "ella māḍtīni sār. ādare īḍi-īḍi list bēku bhānuvāra. tiṅgaḷige ondu extra tiṅgaḷa paid leave — festival-ge ūrige hōgtīni.",
+      "native": "ಎಲ್ಲ ಮಾಡ್ತೀನಿ ಸಾರ್. ಆದರೆ ಇಡೀ ವಾರದ list ಬೇಕು ಭಾನುವಾರ. ತಿಂಗಳಿಗೆ ಒಂದು extra ದಿನ paid leave — festival ಗೆ ಊರಿಗೆ ಹೋಗ್ತೀನಿ.",
+      "translit": "ella māḍtīni sār. ādare iḍī vārada list bēku bhānuvāra. tiṅgaḷige ondu extra dina paid leave — festival-ge ūrige hōgtīni.",
       "en": "I'll cook anything, boss. But I need a clear weekly list by Sunday. One paid leave a month — I go home for festivals.",
       "emotion": "stern",
       "beat": "the actual terms. she's been burned before.",
-      "audio": "/audio/kn/chapters/kn-day-13-hiring-cook/cook_aunty-stern-82414d776a.wav"
+      "audio": "/audio/kn/chapters/kn-day-13-hiring-cook/cook_aunty-stern-c6dac220e9.wav"
     },
     {
       "kind": "choice",

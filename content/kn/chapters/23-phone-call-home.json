@@ -25,7 +25,10 @@
           "en": "Yeah Amma, ate. Tired but okay. Got a new project at work today.",
           "effects": {
             "fluency": 0,
-            "vibes": 2
+            "vibes": 2,
+            "affection": {
+              "mom": 1
+            }
           }
         },
         {
@@ -39,7 +42,10 @@
           "en": "I was going to call you, I swear.",
           "effects": {
             "fluency": 0,
-            "vibes": 3
+            "vibes": 3,
+            "affection": {
+              "mom": 2
+            }
           },
           "setFlag": "warmth_with_mom"
         }
@@ -63,7 +69,10 @@
           "en": "Flat's great Amma, you'd like it. Cook is excellent. Met her daughter today — she's doing well in school.",
           "effects": {
             "fluency": 0,
-            "vibes": 3
+            "vibes": 3,
+            "affection": {
+              "mom": 2
+            }
           },
           "setFlag": "shared_about_cook"
         },
@@ -78,7 +87,10 @@
           "en": "Yeah. Yeah. All good.",
           "effects": {
             "fluency": 0,
-            "vibes": -1
+            "vibes": -1,
+            "affection": {
+              "mom": -1
+            }
           }
         }
       ]
@@ -101,7 +113,11 @@
           "en": "Maybe. Met someone last week. Anika. She's — she's good, Amma. I'll tell you more soon.",
           "effects": {
             "fluency": 0,
-            "vibes": 4
+            "vibes": 4,
+            "affection": {
+              "mom": 1,
+              "anika": 2
+            }
           },
           "setFlag": "told_mom_about_anika"
         },
@@ -116,7 +132,10 @@
           "en": "Amma. Stop.",
           "effects": {
             "fluency": 0,
-            "vibes": -2
+            "vibes": -2,
+            "affection": {
+              "mom": -2
+            }
           }
         }
       ]

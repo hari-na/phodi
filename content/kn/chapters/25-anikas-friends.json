@@ -27,7 +27,11 @@
           "en": "Divya, my accent isn't good. But I'm brave. Two months in — one chai uncle, one broker, one watchman, all friends now.",
           "effects": {
             "fluency": 4,
-            "vibes": 4
+            "vibes": 4,
+            "affection": {
+              "divya": 3,
+              "anika": 1
+            }
           },
           "setFlag": "won_divya"
         },
@@ -37,14 +41,21 @@
           "en": "Hello. One chai please.",
           "effects": {
             "fluency": 2,
-            "vibes": 2
+            "vibes": 2,
+            "affection": {
+              "divya": 1
+            }
           }
         },
         {
           "en": "Yeah, no, I'm not doing party tricks.",
           "effects": {
             "fluency": 0,
-            "vibes": -3
+            "vibes": -3,
+            "affection": {
+              "divya": -3,
+              "anika": -1
+            }
           },
           "setFlag": "divya_hostile"
         }
@@ -54,7 +65,7 @@
       "kind": "npc",
       "speakerId": "anika_friend",
       "native": "Wait wait — broker friend? ನೀನು Bangalore broker ಜೊತೆ friend ಆಗಿದ್ಯಾ? Anika, ee ಎಲ್ಲಿ ಸಿಕ್ಕಿತು ನಿನಗೆ?",
-      "translit": "wait wait — broker friend? nīnu Bangalore broker joḍe friend āgidyā? Anika, ee elli sikkitu ninage?",
+      "translit": "wait wait — broker friend? nīnu Bangalore broker jote friend āgidyā? Anika, ee elli sikkitu ninage?",
       "en": "Wait wait — broker friend? You're friends with a Bangalore broker? Anika, where did you find this one?",
       "emotion": "amused",
       "beat": "leans back, gives Anika an obvious look",
@@ -63,22 +74,22 @@
     {
       "kind": "npc",
       "speakerId": "anika",
-      "native": "Church Street, Blossom. Mispronouncing 'pustakha'.",
-      "translit": "Church Street, Blossom. mispronouncing 'pustakha'.",
-      "en": "Church Street, Blossom. Mispronouncing 'pustakha'.",
+      "native": "Church Street, Blossom. Swallowing the last 'a' in 'pustaka'.",
+      "translit": "Church Street, Blossom. swallowing the last 'a' in 'pustaka'.",
+      "en": "Church Street, Blossom. Swallowing the last 'a' in 'pustaka'.",
       "emotion": "amused",
       "beat": "doesn't look at you. small grin.",
-      "audio": "/audio/kn/chapters/kn-day-25-anikas-friends/anika-amused-0e41487a3a.wav"
+      "audio": "/audio/kn/chapters/kn-day-25-anikas-friends/anika-amused-e141151c5a.wav"
     },
     {
       "kind": "npc",
       "speakerId": "anika_friend",
-      "native": "Pustakha ಬಗ್ಗೆ ಮಾತಾಡ್ತಾ ಪ್ರೀತಿ ಆಯ್ತಾ? Ee Kannada literature classic ಅಲ್ಲ ಬಾಸ್, ee Anika ಒಂದು ಒಳ್ಳೆ rom-com.",
-      "translit": "pustakha baggē mātāḍtā prīti āytā? ee Kannada literature classic alla bās, ee Anika ondu oḷḷe rom-com.",
-      "en": "Fell in love over 'pustakha'? Boss, this is no Kannada literature classic, this Anika is a rom-com.",
+      "native": "ಒಂದು 'ಅ' ಬಗ್ಗೆ ಮಾತಾಡ್ತಾ ಪ್ರೀತಿ ಆಯ್ತಾ? Ee Kannada literature classic ಅಲ್ಲ ಬಾಸ್, ee Anika ಒಂದು ಒಳ್ಳೆ rom-com.",
+      "translit": "ondu 'a' baggē mātāḍtā prīti āytā? ee Kannada literature classic alla bās, ee Anika ondu oḷḷe rom-com.",
+      "en": "Fell in love over a single vowel? Boss, this is no Kannada literature classic, this Anika is a rom-com.",
       "emotion": "amused",
       "beat": "the table laughs. someone refills your glass without asking.",
-      "audio": "/audio/kn/chapters/kn-day-25-anikas-friends/anika_friend-amused-8a6a7a2843.wav"
+      "audio": "/audio/kn/chapters/kn-day-25-anikas-friends/anika_friend-amused-78c820dbdf.wav"
     },
     {
       "kind": "choice",
@@ -90,14 +101,21 @@
           "en": "Worst rom-com ever, Divya. One engineer, one architect, one chai stall. Who's reading this?",
           "effects": {
             "fluency": 3,
-            "vibes": 3
+            "vibes": 3,
+            "affection": {
+              "divya": 2,
+              "anika": 1
+            }
           }
         },
         {
           "en": "Look, the accent is bad but the timing was good.",
           "effects": {
             "fluency": 0,
-            "vibes": 2
+            "vibes": 2,
+            "affection": {
+              "divya": 1
+            }
           }
         }
       ]

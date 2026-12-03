@@ -11,7 +11,7 @@
       "kind": "npc",
       "speakerId": "anika",
       "native": "ನೀನು ನಿಜವಾಗಿ ಕಲಿಯ್ತಾ ಇದ್ಯಾ — ಅಥವಾ ಸ್ವಲ್ಪ perform ಮಾಡ್ತಾ ಇದ್ಯಾ? Tonight Divya ಜೊತೆ — ಒಂದು good performance ಆಗಿತ್ತು. Genuine ಆಗಿತ್ತಾ ಅಲ್ಲ ಗೊತ್ತಿಲ್ಲ.",
-      "translit": "nīnu nijavāgi kaliytā idyā — athavā svalpa perform māḍtā idyā? tonight Divya joḍe — ondu good performance āgittu. genuine āgittā alla gottilla.",
+      "translit": "nīnu nijavāgi kaliytā idyā — athavā svalpa perform māḍtā idyā? tonight Divya jote — ondu good performance āgittu. genuine āgittā alla gottilla.",
       "en": "Are you actually learning — or are you performing a little? Tonight with Divya — that was a good performance. Whether it was real, I don't know.",
       "emotion": "stern",
       "beat": "not raising her voice. that's the problem.",
@@ -27,7 +27,10 @@
           "en": "Anika. Some performance, some real. But not all for you — for me too. I'm staying here.",
           "effects": {
             "fluency": 4,
-            "vibes": 4
+            "vibes": 4,
+            "affection": {
+              "anika": 3
+            }
           },
           "setFlag": "named_the_truth"
         },
@@ -35,7 +38,10 @@
           "en": "Anika that's not fair. I've been trying so hard.",
           "effects": {
             "fluency": 0,
-            "vibes": -1
+            "vibes": -1,
+            "affection": {
+              "anika": -1
+            }
           },
           "setFlag": "got_defensive"
         },
@@ -45,7 +51,10 @@
           "en": "It's all real, Anika. Never a performance.",
           "effects": {
             "fluency": 2,
-            "vibes": -2
+            "vibes": -2,
+            "affection": {
+              "anika": -2
+            }
           },
           "setFlag": "lied"
         }
@@ -71,7 +80,10 @@
           "en": "Anika. I don't know where home is anymore. Let's talk. Sunday. We — both of us — talk.",
           "effects": {
             "fluency": 4,
-            "vibes": 4
+            "vibes": 4,
+            "affection": {
+              "anika": 3
+            }
           },
           "setFlag": "asked_for_real_talk"
         },
@@ -79,7 +91,10 @@
           "en": "I don't know yet. That's the honest answer.",
           "effects": {
             "fluency": 0,
-            "vibes": 2
+            "vibes": 2,
+            "affection": {
+              "anika": 2
+            }
           },
           "setFlag": "honest_at_least"
         },
@@ -87,7 +102,10 @@
           "en": "Why are we talking about this now?",
           "effects": {
             "fluency": 0,
-            "vibes": -4
+            "vibes": -4,
+            "affection": {
+              "anika": -3
+            }
           },
           "setFlag": "ducked_the_question"
         }
@@ -113,7 +131,10 @@
           "en": "I remember. One coffee, one tree. Sunday.",
           "effects": {
             "fluency": 3,
-            "vibes": 3
+            "vibes": 3,
+            "affection": {
+              "anika": 2
+            }
           },
           "setFlag": "remembered_pongamia"
         },
@@ -121,7 +142,10 @@
           "en": "Yeah. Sunday.",
           "effects": {
             "fluency": 0,
-            "vibes": 1
+            "vibes": 1,
+            "affection": {
+              "anika": 1
+            }
           }
         }
       ]
