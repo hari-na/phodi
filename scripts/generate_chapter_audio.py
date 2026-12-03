@@ -81,10 +81,53 @@ NEWLINE = chr(10)
 # went from +/-0.75 to +/-0.5 and loudness from 0.3..3.0 to 0.1..2.5.
 # Clamping to the wrong set does not warn, it just 400s on whichever
 # line first exceeds it, so the ranges live here beside the model.
+#
+# The v3 pace bound was carried over from v2 and was wrong: Sarvam
+# documents 0.5..2.0 for both models, not 0.3..3.0. Nothing had failed
+# yet only because the slowest character in the cast lands at 0.60 after
+# its emotion delta. One more slow speaker and the run would have 400d
+# on a line with no explanation.
 PROSODY_LIMITS = {
-    "bulbul:v2": {"pace": (0.3, 3.0), "pitch": (-0.75, 0.75), "loudness": (0.3, 3.0)},
-    "bulbul:v3": {"pace": (0.3, 3.0), "pitch": (-0.5, 0.5), "loudness": (0.1, 2.5)},
+    "bulbul:v2": {
+        "pace": (0.5, 2.0),
+        "pitch": (-0.75, 0.75),
+        "loudness": (0.3, 3.0),
+        "temperature": (0.01, 1.0),
+    },
+    "bulbul:v3": {
+        "pace": (0.5, 2.0),
+        "pitch": (-0.5, 0.5),
+        "loudness": (0.1, 2.5),
+        "temperature": (0.01, 1.0),
+    },
 }
+
+# Temperature is v3's only expressiveness control: there is no emotion
+# field and no SSML, so this is the single dial between "reads the words"
+# and "performs the line". The type declared it and nobody ever sent it,
+# which is most of why the cast sounds deadpan. Sarvam's default is 0.6;
+# above about 0.85 the docs warn about artifacts, and our own transcribe
+# -back check already caught v3 saying the wrong word at 0.6, so the
+# ceiling here is deliberate rather than cautious.
+TEMPERATURE_BASE = 0.68
+TEMPERATURE_CEILING = 0.85
+
+# v3 renders measurably quieter than v2 did: across the 152 clips that
+# exist in both casts, v3 averages 2.9 dB down with a 4.2 dB lower peak.
+# Some of v2's extra loudness was clipping (39% of its clips hit 0 dBFS)
+# so this does not chase the whole gap, only the headroom v3 leaves on
+# the table.
+LOUDNESS_TRIM = 0.25
+
+# The same comparison found v3 running 21.8% slower, and the divergence
+# is concentrated below pace 1.0 - the slow, heavy characters, which is
+# exactly where characterisation lives. amma went from 6.1s to 11.2s on
+# the same line. The per-character pace values in voices.json were tuned
+# by ear against the v2 actors and then carried onto a completely
+# different v3 cast untouched, so the slow end is corrected here rather
+# than by rewriting 19 numbers that were right for the voices they were
+# written for.
+SLOW_PACE_TRIM = 1.15
 
 
 def explain_tts_failure(response) -> str:
@@ -121,13 +164,22 @@ def synthesize_sarvam(
     """Synthesize one line through Sarvam Bulbul-v3 with intonation."""
     model = profile.get("model", TTS_MODEL)
     limits = PROSODY_LIMITS.get(model, PROSODY_LIMITS[TTS_MODEL])
-    pace = clamp(profile.get("pace", 1.0) + emotion.get("paceDelta", 0), *limits["pace"])
+    base_pace = profile.get("pace", 1.0)
+    if base_pace < 1.0:
+        base_pace *= SLOW_PACE_TRIM
+    pace = clamp(base_pace + emotion.get("paceDelta", 0), *limits["pace"])
     pitch = clamp(
         profile.get("pitch", 0.0) + emotion.get("pitchDelta", 0), *limits["pitch"]
     )
     loudness = clamp(
-        profile.get("loudness", 1.0) + emotion.get("loudnessDelta", 0),
+        profile.get("loudness", 1.0) + LOUDNESS_TRIM + emotion.get("loudnessDelta", 0),
         *limits["loudness"],
+    )
+    temperature = clamp(
+        profile.get("temperature", TEMPERATURE_BASE)
+        + emotion.get("temperatureDelta", 0),
+        limits["temperature"][0],
+        min(limits["temperature"][1], TEMPERATURE_CEILING),
     )
 
     payload = {
@@ -135,12 +187,13 @@ def synthesize_sarvam(
         "target_language_code": locale,
         "speaker": profile["speaker"],
         "model": model,
-        "speech_sample_rate": "22050",
+        "speech_sample_rate": "44100",
         "output_audio_codec": "wav",
         "enable_preprocessing": True,
         "pace": pace,
         "pitch": pitch,
         "loudness": loudness,
+        "temperature": temperature,
     }
     headers = {
         "api-subscription-key": api_key,

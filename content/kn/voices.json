@@ -26,7 +26,7 @@
     {
       "id": "amma",
       "name": "Amma",
-      "role": "Your Kannadiga roommate's mother. Visiting from Mysuru. Speaks slow formal Kannada. Will absolutely catch you if you use અਉ instead of અఈಋಁ.",
+      "role": "Your Kannadiga roommate's mother. Visiting from Mysuru. Speaks slow formal Kannada. Will absolutely catch you if you use ನೀನು instead of ನೀವು.",
       "model": "bulbul:v3",
       "speaker": "neha",
       "pace": 0.85,
@@ -213,49 +213,58 @@
   ],
   "emotionModifiers": {
     "neutral": {
-      "paceDelta": 0,
-      "pitchDelta": 0,
-      "loudnessDelta": 0
+      "paceDelta": 0.0,
+      "pitchDelta": 0.0,
+      "loudnessDelta": 0.0,
+      "temperatureDelta": 0.0
     },
     "pushy": {
-      "paceDelta": 0.15,
-      "pitchDelta": -0.1,
-      "loudnessDelta": 0.3
+      "paceDelta": 0.18,
+      "pitchDelta": -0.2,
+      "loudnessDelta": 0.35,
+      "temperatureDelta": 0.17
     },
     "warm": {
-      "paceDelta": -0.05,
-      "pitchDelta": 0.05,
-      "loudnessDelta": -0.1
+      "paceDelta": -0.06,
+      "pitchDelta": 0.12,
+      "loudnessDelta": -0.05,
+      "temperatureDelta": 0.08
     },
     "stern": {
-      "paceDelta": -0.05,
-      "pitchDelta": -0.05,
-      "loudnessDelta": 0.15
+      "paceDelta": -0.08,
+      "pitchDelta": -0.16,
+      "loudnessDelta": 0.2,
+      "temperatureDelta": -0.04
     },
     "annoyed": {
-      "paceDelta": 0.1,
-      "pitchDelta": -0.05,
-      "loudnessDelta": 0.2
+      "paceDelta": 0.14,
+      "pitchDelta": -0.14,
+      "loudnessDelta": 0.25,
+      "temperatureDelta": 0.17
     },
     "pleading": {
-      "paceDelta": -0.1,
-      "pitchDelta": 0.15,
-      "loudnessDelta": -0.05
+      "paceDelta": -0.12,
+      "pitchDelta": 0.28,
+      "loudnessDelta": -0.05,
+      "temperatureDelta": 0.17
     },
     "amused": {
-      "paceDelta": 0.05,
-      "pitchDelta": 0.1,
-      "loudnessDelta": 0
+      "paceDelta": 0.08,
+      "pitchDelta": 0.22,
+      "loudnessDelta": 0.05,
+      "temperatureDelta": 0.14
     },
     "hushed": {
-      "paceDelta": -0.15,
-      "pitchDelta": -0.05,
-      "loudnessDelta": -0.4
+      "paceDelta": -0.16,
+      "pitchDelta": -0.1,
+      "loudnessDelta": -0.35,
+      "temperatureDelta": -0.1
     },
     "tired": {
-      "paceDelta": -0.15,
-      "pitchDelta": -0.1,
-      "loudnessDelta": -0.2
+      "paceDelta": -0.18,
+      "pitchDelta": -0.18,
+      "loudnessDelta": -0.15,
+      "temperatureDelta": -0.06
     }
   }
 }

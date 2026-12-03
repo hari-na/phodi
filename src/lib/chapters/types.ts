@@ -48,10 +48,17 @@ export interface VoiceProfile {
   model: "bulbul:v2" | "bulbul:v3";
   speaker: string;
   /** Speaker names do not carry across models; a v2 name 400s on v3. */
-  pace: number;          // 0.3 .. 3.0
+  pace: number;          // 0.5 .. 2.0 on both models
   pitch?: number;        // v2: -0.75 .. 0.75,  v3: -0.5 .. 0.5
   loudness?: number;     // v2: 0.3 .. 3.0,     v3: 0.1 .. 2.5
-  temperature?: number;  // v3 only, up to 1.0
+  /**
+   * How freely the model performs the line, 0.01 .. 1.0. This is the
+   * only expressiveness control Bulbul has - there is no emotion field
+   * and no SSML - and for most of this project it was declared here and
+   * never sent, which is most of the reason the cast read flat. Left
+   * unset the generator uses its own base and adds the emotion's delta.
+   */
+  temperature?: number;
   /** Why this character got this voice. Author note, never shown. */
   casting?: string;
 }
