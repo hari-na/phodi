@@ -47,6 +47,9 @@ export function AmbientPlayer({ chapterId }: Props) {
   const baseVol = sfx ? (sfx.volume ?? 0.35) * AMBIENT_GAIN : 0;
   const targetVol = ducked ? baseVol * DUCK_FACTOR : baseVol;
 
+  /** False until the first ramp has run, so it can start from silence. */
+  const rampedRef = useRef(false);
+
   // Restore mute preference from localStorage (one toggle for the whole game)
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -82,6 +85,14 @@ export function AmbientPlayer({ chapterId }: Props) {
     a.play().catch(() => {
       /* autoplay blocked — silent until user interacts */
     });
+    /*
+     * Ramp from wherever the last ramp left off - but a fresh <audio>
+     * element reports volume 1, and the mix target is a fifth of that,
+     * so reading it on the first pass started every chapter with half a
+     * second of street at five times its intended level.
+     */
+    if (!rampedRef.current) a.volume = 0;
+    rampedRef.current = true;
     const startVol = a.volume;
     const dur = 600; // ms — fast enough to feel responsive, slow enough to be smooth
     const t0 = performance.now();

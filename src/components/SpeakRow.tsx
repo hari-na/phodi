@@ -61,6 +61,8 @@ type MicState =
 
 /** Stop listening on our own after this, so a stuck key cannot hang. */
 const MAX_UTTERANCE_MS = 15000;
+/** Below this, the press was a tap and no recording worth sending exists. */
+const MIN_UTTERANCE_MS = 350;
 /** Push-to-talk key. Never Space: Space already advances the dialogue. */
 const TALK_KEY = "KeyV";
 
@@ -77,6 +79,8 @@ function failureMessage(err: unknown): string {
   switch (reason) {
     case "unconfigured":
       return "Speaking is switched off on this server. Pick a reply instead.";
+    case "no_quota":
+      return "Speaking is unavailable right now - nothing to do with your pronunciation. Pick a reply.";
     case "rejected":
       return "That clip did not come through clearly. Hold the key, speak, then let go.";
     case "busy":
@@ -94,6 +98,8 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
   // flight, so focus is not dumped to <body> mid-interaction. That means it
   // still receives events, so the guard has to live here.
   const thinkingRef = useRef(false);
+  /** When the current press started, so a tap can be told from a hold. */
+  const heldSinceRef = useRef(0);
   thinkingRef.current = mic.kind === "thinking";
   const [level, setLevel] = useState(0);
 
@@ -169,9 +175,30 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
   }, [onAnswer]);
 
   const finishListening = useCallback(async () => {
+    const heldMs = heldSinceRef.current
+      ? performance.now() - heldSinceRef.current
+      : 0;
+    heldSinceRef.current = 0;
     const blob = await stopListening();
     if (!blob || blob.size === 0) {
-      setMic({ kind: "idle" });
+      /*
+       * Clicking is the natural first thing to try on any button, and a
+       * click used to land here and reset to idle - no label change, no
+       * error, nothing. Worse, on a blocked microphone this reset raced
+       * beginListening's own catch and erased the one message that
+       * explained what was wrong. So: never overwrite a real error, and
+       * say what a hold is when the press was plainly a tap.
+       */
+      setMic((cur) => {
+        if (cur.kind === "error") return cur;
+        if (heldMs > 0 && heldMs < MIN_UTTERANCE_MS) {
+          return {
+            kind: "error",
+            message: "Hold it down while you speak, then let go.",
+          };
+        }
+        return { kind: "idle" };
+      });
       return;
     }
     setMic({ kind: "thinking" });
@@ -181,6 +208,13 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
       heard = (await transcribe(blob)).transcript.trim();
     } catch (err) {
       setMic({ kind: "error", message: failureMessage(err) });
+      // Out of credits is not a per-clip problem, so stop offering the
+      // mic for the rest of the session instead of asking again.
+      if (err instanceof TranscribeError && err.reason === "no_quota") {
+        setSupport((s) =>
+          s ? { ...s, transcription: false, outOfQuota: true } : s
+        );
+      }
       return;
     }
     if (!heard) {
@@ -236,6 +270,7 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
       noteHintShown(HINTS.micPermission);
     }
     setMic({ kind: "starting" });
+    heldSinceRef.current = performance.now();
     try {
       const u = new Utterance();
       utteranceRef.current = u;
@@ -317,6 +352,8 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
       >
         {!support.recording
           ? "This browser will not record audio. Replies are tap-only here."
+          : support.outOfQuota
+          ? "Speaking is unavailable right now, and it is not your pronunciation. Replies are tap-only today."
           : "Speaking needs a Sarvam key on the server. Replies are tap-only here."}
       </p>
     );

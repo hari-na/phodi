@@ -22,7 +22,26 @@ export interface SpeechSupport {
   recording: boolean;
   /** The server has a key and will transcribe. */
   transcription: boolean;
+  /**
+   * The server has a key, but the service refused it on billing.
+   *
+   * Separate from `transcription` because the player needs to be told a
+   * different thing: not "speaking is off here" and certainly not "say
+   * it again", but "this is not you".
+   */
+  outOfQuota: boolean;
 }
+
+/**
+ * Latched once the service answers "no credits".
+ *
+ * A real health check on every page load would spend a credit to find
+ * out whether there are credits, so the probe cannot ask. Instead the
+ * first refusal is remembered for the rest of the session and the mic
+ * row retires itself, rather than inviting the player into a path that
+ * will fail identically every time.
+ */
+let quotaExhausted = false;
 
 export async function probeSpeechSupport(): Promise<SpeechSupport> {
   const recording =
@@ -41,7 +60,8 @@ export async function probeSpeechSupport(): Promise<SpeechSupport> {
     transcription = false;
   }
 
-  return { recording, transcription };
+  if (quotaExhausted) return { recording, transcription: false, outOfQuota: true };
+  return { recording, transcription, outOfQuota: false };
 }
 
 /** Pick a container the browser will actually produce. */
@@ -271,6 +291,7 @@ export function encodeWav(samples: Float32Array, rate: number): Blob {
 /** Why a transcription attempt failed, in terms the UI can speak. */
 export type TranscribeFailure =
   | "unconfigured"
+  | "no_quota"
   | "rejected"
   | "busy"
   | "network";
@@ -329,11 +350,25 @@ export async function transcribe(blob: Blob): Promise<TranscribeResult> {
   }
 
   if (!res.ok) {
-    const detail = (await res.json().catch(() => ({}))) as { error?: string };
+    const detail = (await res.json().catch(() => ({}))) as {
+      error?: string;
+      status?: number;
+    };
     if (res.status === 503 || detail.error === "unconfigured") {
       throw new TranscribeError("unconfigured");
     }
     if (res.status === 429) throw new TranscribeError("busy");
+    /*
+     * The route collapses every upstream failure to 502 and forwards the
+     * real status in the body. Read it: a 402 is the account out of
+     * credits and a 403 is the key refused, and telling the player
+     * either of those was a bad clip teaches them their Kannada is the
+     * problem. It is not, and retrying will fail the same way forever.
+     */
+    if (detail.status === 402 || detail.status === 403) {
+      quotaExhausted = true;
+      throw new TranscribeError("no_quota");
+    }
     if (res.status === 502 || res.status === 400) {
       throw new TranscribeError("rejected");
     }
