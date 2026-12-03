@@ -47,10 +47,13 @@ export interface VoiceProfile {
   role: string;
   model: "bulbul:v2" | "bulbul:v3";
   speaker: string;
-  pace: number;
-  pitch?: number;        // v2 only, -0.75 .. 0.75
-  loudness?: number;     // v2 only, 0.3 .. 3.0
-  temperature?: number;  // v3 only, 0.01 .. 2.0
+  /** Speaker names do not carry across models; a v2 name 400s on v3. */
+  pace: number;          // 0.3 .. 3.0
+  pitch?: number;        // v2: -0.75 .. 0.75,  v3: -0.5 .. 0.5
+  loudness?: number;     // v2: 0.3 .. 3.0,     v3: 0.1 .. 2.5
+  temperature?: number;  // v3 only, up to 1.0
+  /** Why this character got this voice. Author note, never shown. */
+  casting?: string;
 }
 
 /* -------------------------------------------------------------------------- */

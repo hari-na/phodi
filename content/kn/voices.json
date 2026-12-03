@@ -5,202 +5,257 @@
       "id": "ravi_auto",
       "name": "Ravi",
       "role": "Auto driver. Late shift, KIA airport. Built like a wire. Has been doing this for 14 years and you are not the first foreigner he's met.",
-      "model": "bulbul:v2",
-      "speaker": "hitesh",
+      "model": "bulbul:v3",
+      "speaker": "sunny",
       "pace": 1.1,
       "pitch": -0.15,
-      "loudness": 1.2
+      "loudness": 1.2,
+      "casting": "Tier 2"
     },
     {
       "id": "chai_anna",
       "name": "Anna",
       "role": "Chai stall owner near Indiranagar metro. Friendly, asks everyone where they're from. Used to be in IT, quit, never looked back.",
-      "model": "bulbul:v2",
-      "speaker": "karun",
+      "model": "bulbul:v3",
+      "speaker": "amit",
       "pace": 0.95,
       "pitch": 0.05,
-      "loudness": 0.95
+      "loudness": 0.95,
+      "casting": "Tier 2"
     },
     {
       "id": "amma",
       "name": "Amma",
       "role": "Your Kannadiga roommate's mother. Visiting from Mysuru. Speaks slow formal Kannada. Will absolutely catch you if you use અਉ instead of અఈಋಁ.",
-      "model": "bulbul:v2",
-      "speaker": "vidya",
+      "model": "bulbul:v3",
+      "speaker": "neha",
       "pace": 0.85,
       "pitch": -0.05,
-      "loudness": 0.9
+      "loudness": 0.9,
+      "casting": "the other Kannada-recommended female; pace carries her age"
     },
     {
       "id": "narrator",
       "name": "Narrator",
       "role": "Diegetic stage directions in English. Used sparingly.",
-      "model": "bulbul:v2",
-      "speaker": "anushka",
+      "model": "bulbul:v3",
+      "speaker": "rupali",
       "pace": 0.95,
       "pitch": 0,
-      "loudness": 1.0
+      "loudness": 1.0,
+      "casting": "Tier 3; distinct from every character it narrates over"
     },
     {
       "id": "hotel_clerk",
       "name": "Receptionist",
       "role": "Hotel front desk. Late 30s, has seen a thousand of you this month. Polite, slightly tired, very formal Kannada. Doesn't make jokes after midnight.",
-      "model": "bulbul:v2",
-      "speaker": "manisha",
+      "model": "bulbul:v3",
+      "speaker": "pooja",
       "pace": 0.92,
       "pitch": 0.0,
-      "loudness": 0.9
+      "loudness": 0.9,
+      "casting": "Tier 2"
     },
     {
       "id": "rangaswamy",
       "name": "Rangaswamy",
       "role": "Broker. Late 20s. Talks fast, switches to English when cornered, sells you a flat he hasn't seen. Wears a Bluetooth even when not on a call.",
-      "model": "bulbul:v2",
-      "speaker": "abhilash",
+      "model": "bulbul:v3",
+      "speaker": "shubh",
       "pace": 1.2,
       "pitch": 0.05,
-      "loudness": 1.05
+      "loudness": 1.05,
+      "casting": "the other Kannada-recommended male; shares scenes with the uncle"
     },
     {
       "id": "mysuru_uncle",
       "name": "Krishnamurthy uncle",
       "role": "Owner of the second flat. Late 60s. Mysuru pronunciation, careful with money. Tests you politely. Has owned three flats since 1989.",
-      "model": "bulbul:v2",
-      "speaker": "karun",
+      "model": "bulbul:v3",
+      "speaker": "rahul",
       "pace": 0.78,
       "pitch": -0.18,
-      "loudness": 0.85
+      "loudness": 0.85,
+      "casting": "Tier 2; must differ from Rangaswamy"
     },
     {
       "id": "lokesh",
       "name": "Lokesh",
       "role": "Your apartment building's watchman. Mid-50s, North Karnataka cadence. Knows everyone's schedule, every visitor, every delivery. Friendly, but he's watching.",
-      "model": "bulbul:v2",
-      "speaker": "hitesh",
+      "model": "bulbul:v3",
+      "speaker": "ashutosh",
       "pace": 0.95,
       "pitch": -0.08,
-      "loudness": 0.95
+      "loudness": 0.95,
+      "casting": "Tier 2"
     },
     {
       "id": "vendor_aunty",
       "name": "Vendor aunty",
       "role": "Sunday-morning vegetable vendor at the BTM market. 50s. Direct, no-nonsense, prices things by glancing at your shoes. Her bored granddaughter rings up the bill.",
-      "model": "bulbul:v2",
-      "speaker": "arya",
+      "model": "bulbul:v3",
+      "speaker": "ritu",
       "pace": 1.05,
       "pitch": 0.0,
-      "loudness": 1.1
+      "loudness": 1.1,
+      "casting": "Tier 3"
     },
     {
       "id": "neighbour",
       "name": "Padma",
       "role": "Your floor neighbour. Late 30s. Working mother. Genuinely curious about anyone new in the building. Not gossipy, just observant.",
-      "model": "bulbul:v2",
-      "speaker": "manisha",
+      "model": "bulbul:v3",
+      "speaker": "roopa",
       "pace": 1.0,
       "pitch": 0.08,
-      "loudness": 1.0
+      "loudness": 1.0,
+      "casting": "Tier 2"
     },
     {
       "id": "karthik",
       "name": "Karthik",
       "role": "Office friend, late 20s. Code-switches between Kannada, Hindi and English mid-sentence. Always knows a place. Will introduce you to the city.",
-      "model": "bulbul:v2",
-      "speaker": "abhilash",
+      "model": "bulbul:v3",
+      "speaker": "ratan",
       "pace": 1.1,
       "pitch": 0.1,
-      "loudness": 1.0
+      "loudness": 1.0,
+      "casting": "15 lines and code-switches; recommended for Kannada and English"
     },
     {
       "id": "anika",
       "name": "Anika",
       "role": "Bookstore meet-cute. Late 20s, Kannadiga from Jayanagar, fast native speech, formal when she wants to be. Amused at your accent — at first.",
-      "model": "bulbul:v2",
-      "speaker": "anushka",
+      "model": "bulbul:v3",
+      "speaker": "ishita",
       "pace": 1.05,
       "pitch": 0.12,
-      "loudness": 1.0
+      "loudness": 1.0,
+      "casting": "lead, 24 lines; Tier 1 and recommended for Kannada and English"
     },
     {
       "id": "cook_aunty",
       "name": "Saraswati",
       "role": "The cook you hire. 40s. Brisk, professional, watching what you ask for and how. Has worked in five flats on this street.",
-      "model": "bulbul:v2",
-      "speaker": "vidya",
+      "model": "bulbul:v3",
+      "speaker": "priya",
       "pace": 1.0,
       "pitch": 0.0,
-      "loudness": 1.05
+      "loudness": 1.05,
+      "casting": "Tier 1"
     },
     {
       "id": "gas_uncle",
       "name": "Gas Supplier",
       "role": "Phone-only. Late 50s. Tired voice — he's the last call before he closes the depot. Don't waste it.",
-      "model": "bulbul:v2",
-      "speaker": "karun",
+      "model": "bulbul:v3",
+      "speaker": "dev",
       "pace": 0.9,
       "pitch": -0.2,
-      "loudness": 0.85
+      "loudness": 0.85,
+      "casting": "Tier 3"
     },
     {
       "id": "pharmacist",
       "name": "Pharmacist",
       "role": "Counter at a chemist's in Indiranagar. Early 30s. Quick, helpful if you can describe your symptom. Won't sell you cough syrup unless you sound miserable.",
-      "model": "bulbul:v2",
-      "speaker": "hitesh",
+      "model": "bulbul:v3",
+      "speaker": "aditya",
       "pace": 1.05,
       "pitch": 0.0,
-      "loudness": 1.0
+      "loudness": 1.0,
+      "casting": "Tier 3"
     },
     {
       "id": "appa",
       "name": "Appa",
       "role": "Anika's father. Mid-60s. Mostly silent. When he speaks, listen — slow deliberate Kannada, every word costs him something.",
-      "model": "bulbul:v2",
-      "speaker": "karun",
+      "model": "bulbul:v3",
+      "speaker": "rehan",
       "pace": 0.75,
       "pitch": -0.25,
-      "loudness": 0.8
+      "loudness": 0.8,
+      "casting": "Tier 2; pace 0.75 and pitch -0.25 carry the weight, not the voice"
     },
     {
       "id": "temple_auntie",
       "name": "Temple auntie",
       "role": "Bustling 60s, in the queue at a temple. Warm, presumptuous, marries you off to her niece in three sentences. The walking embodiment of Indian aunty energy.",
-      "model": "bulbul:v2",
-      "speaker": "vidya",
+      "model": "bulbul:v3",
+      "speaker": "suhani",
       "pace": 1.1,
       "pitch": 0.15,
-      "loudness": 1.15
+      "loudness": 1.15,
+      "casting": "Tier 3"
     },
     {
       "id": "anika_friend",
       "name": "Divya",
       "role": "Anika's school friend. Late 20s. Sharper-tongued than Anika, tests your sense of humour before she decides if she likes you.",
-      "model": "bulbul:v2",
-      "speaker": "arya",
+      "model": "bulbul:v3",
+      "speaker": "simran",
       "pace": 1.15,
       "pitch": 0.08,
-      "loudness": 1.0
+      "loudness": 1.0,
+      "casting": "Tier 3; shares scenes with Anika, so must not match her"
     },
     {
       "id": "mom",
       "name": "Amma (mum)",
       "role": "Your mother. Phone call in English on Day 23 — diegetic stand-in for whatever mother tongue the player picked at onboarding. Warm, just-checking-in.",
-      "model": "bulbul:v2",
-      "speaker": "vidya",
+      "model": "bulbul:v3",
+      "speaker": "shreya",
       "pace": 0.92,
       "pitch": 0.05,
-      "loudness": 0.95
+      "loudness": 0.95,
+      "casting": "Tier 3; English phone call, kept apart from the narrator"
     }
   ],
   "emotionModifiers": {
-    "neutral":  { "paceDelta": 0,     "pitchDelta": 0,     "loudnessDelta": 0 },
-    "pushy":    { "paceDelta": 0.15,  "pitchDelta": -0.1,  "loudnessDelta": 0.3 },
-    "warm":     { "paceDelta": -0.05, "pitchDelta": 0.05,  "loudnessDelta": -0.1 },
-    "stern":    { "paceDelta": -0.05, "pitchDelta": -0.05, "loudnessDelta": 0.15 },
-    "annoyed":  { "paceDelta": 0.1,   "pitchDelta": -0.05, "loudnessDelta": 0.2 },
-    "pleading": { "paceDelta": -0.1,  "pitchDelta": 0.15,  "loudnessDelta": -0.05 },
-    "amused":   { "paceDelta": 0.05,  "pitchDelta": 0.1,   "loudnessDelta": 0 },
-    "hushed":   { "paceDelta": -0.15, "pitchDelta": -0.05, "loudnessDelta": -0.4 },
-    "tired":    { "paceDelta": -0.15, "pitchDelta": -0.1,  "loudnessDelta": -0.2 }
+    "neutral": {
+      "paceDelta": 0,
+      "pitchDelta": 0,
+      "loudnessDelta": 0
+    },
+    "pushy": {
+      "paceDelta": 0.15,
+      "pitchDelta": -0.1,
+      "loudnessDelta": 0.3
+    },
+    "warm": {
+      "paceDelta": -0.05,
+      "pitchDelta": 0.05,
+      "loudnessDelta": -0.1
+    },
+    "stern": {
+      "paceDelta": -0.05,
+      "pitchDelta": -0.05,
+      "loudnessDelta": 0.15
+    },
+    "annoyed": {
+      "paceDelta": 0.1,
+      "pitchDelta": -0.05,
+      "loudnessDelta": 0.2
+    },
+    "pleading": {
+      "paceDelta": -0.1,
+      "pitchDelta": 0.15,
+      "loudnessDelta": -0.05
+    },
+    "amused": {
+      "paceDelta": 0.05,
+      "pitchDelta": 0.1,
+      "loudnessDelta": 0
+    },
+    "hushed": {
+      "paceDelta": -0.15,
+      "pitchDelta": -0.05,
+      "loudnessDelta": -0.4
+    },
+    "tired": {
+      "paceDelta": -0.15,
+      "pitchDelta": -0.1,
+      "loudnessDelta": -0.2
+    }
   }
 }

@@ -97,14 +97,41 @@ SARVAM_LOCALE_BY_LANG = {
 }
 
 
+# Sarvam retires TTS models, and the only warning is a 400 on the next
+# run. Keeping the current model in one named place here means a future
+# bump is one edit, and `explain_tts_failure` turns the refusal into
+# something that says what to do about it.
+TTS_MODEL = "bulbul:v3"
+
+
+def explain_tts_failure(response) -> str:
+    """Turn a Sarvam 400 into a sentence worth reading."""
+    try:
+        message = response.json()["error"]["message"]
+    except Exception:
+        message = response.text[:300]
+    if "deprecated" in message.lower():
+        return (
+            f"Sarvam has retired {TTS_MODEL}. Set TTS_MODEL to the model it "
+            f"names and re-cast content/kn/voices.json: speakers do not "
+            f"carry across models. Sarvam said: {message}"
+        )
+    if "not compatible" in message.lower() or "not recognized" in message.lower():
+        return (
+            f"A speaker in voices.json is not available on {TTS_MODEL}. "
+            f"Sarvam said: {message}"
+        )
+    return message
+
+
 def synthesize_sarvam(text: str, voice: str, locale: str, key: str) -> bytes:
-    """Returns WAV bytes from Sarvam Bulbul-v2."""
+    """Returns WAV bytes from Sarvam Bulbul."""
     url = "https://api.sarvam.ai/text-to-speech"
     payload = {
         "text": text,
         "target_language_code": locale,
         "speaker": voice,
-        "model": "bulbul:v2",
+        "model": TTS_MODEL,
         # Sarvam expects sample rate as a string, not an int.
         "speech_sample_rate": "22050",
         "output_audio_codec": "wav",
@@ -126,7 +153,7 @@ def synthesize_sarvam(text: str, voice: str, locale: str, key: str) -> bytes:
         if r.status_code in (429, 500, 502, 503, 504):
             time.sleep(2**attempt)
             continue
-        raise RuntimeError(f"Sarvam TTS {r.status_code}: {r.text}")
+        raise RuntimeError(f"Sarvam TTS {r.status_code}: {explain_tts_failure(r)}")
     raise RuntimeError("Sarvam TTS failed after retries")
 
 

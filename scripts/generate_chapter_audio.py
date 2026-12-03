@@ -69,6 +69,44 @@ LANG_LOCALE = {
 }
 
 
+# Sarvam retires TTS models, and the only warning is a 400 on the next
+# run. Keeping the current model in one named place here means a future
+# bump is one edit, and `explain_tts_failure` turns the refusal into
+# something that says what to do about it.
+TTS_MODEL = "bulbul:v3"
+
+NEWLINE = chr(10)
+
+# Prosody limits are per model, and v3's are tighter than v2's: pitch
+# went from +/-0.75 to +/-0.5 and loudness from 0.3..3.0 to 0.1..2.5.
+# Clamping to the wrong set does not warn, it just 400s on whichever
+# line first exceeds it, so the ranges live here beside the model.
+PROSODY_LIMITS = {
+    "bulbul:v2": {"pace": (0.3, 3.0), "pitch": (-0.75, 0.75), "loudness": (0.3, 3.0)},
+    "bulbul:v3": {"pace": (0.3, 3.0), "pitch": (-0.5, 0.5), "loudness": (0.1, 2.5)},
+}
+
+
+def explain_tts_failure(response) -> str:
+    """Turn a Sarvam 400 into a sentence worth reading."""
+    try:
+        message = response.json()["error"]["message"]
+    except Exception:
+        message = response.text[:300]
+    if "deprecated" in message.lower():
+        return (
+            f"Sarvam has retired {TTS_MODEL}. Set TTS_MODEL to the model it "
+            f"names and re-cast content/kn/voices.json: speakers do not "
+            f"carry across models. Sarvam said: {message}"
+        )
+    if "not compatible" in message.lower() or "not recognized" in message.lower():
+        return (
+            f"A speaker in voices.json is not available on {TTS_MODEL}. "
+            f"Sarvam said: {message}"
+        )
+    return message
+
+
 def clamp(x: float, lo: float, hi: float) -> float:
     return max(lo, min(hi, x))
 
@@ -81,17 +119,22 @@ def synthesize_sarvam(
     api_key: str,
 ) -> bytes:
     """Synthesize one line through Sarvam Bulbul-v2 with intonation."""
-    pace = clamp(profile.get("pace", 1.0) + emotion.get("paceDelta", 0), 0.3, 3.0)
-    pitch = clamp(profile.get("pitch", 0.0) + emotion.get("pitchDelta", 0), -0.75, 0.75)
+    model = profile.get("model", TTS_MODEL)
+    limits = PROSODY_LIMITS.get(model, PROSODY_LIMITS[TTS_MODEL])
+    pace = clamp(profile.get("pace", 1.0) + emotion.get("paceDelta", 0), *limits["pace"])
+    pitch = clamp(
+        profile.get("pitch", 0.0) + emotion.get("pitchDelta", 0), *limits["pitch"]
+    )
     loudness = clamp(
-        profile.get("loudness", 1.0) + emotion.get("loudnessDelta", 0), 0.3, 3.0
+        profile.get("loudness", 1.0) + emotion.get("loudnessDelta", 0),
+        *limits["loudness"],
     )
 
     payload = {
         "text": text,
         "target_language_code": locale,
         "speaker": profile["speaker"],
-        "model": profile.get("model", "bulbul:v2"),
+        "model": model,
         "speech_sample_rate": "22050",
         "output_audio_codec": "wav",
         "enable_preprocessing": True,
@@ -119,7 +162,7 @@ def synthesize_sarvam(
         if r.status_code in (429, 500, 502, 503, 504):
             time.sleep(2**attempt)
             continue
-        raise RuntimeError(f"Sarvam TTS {r.status_code}: {r.text}")
+        raise RuntimeError(f"Sarvam TTS {r.status_code}: {explain_tts_failure(r)}")
     raise RuntimeError("Sarvam TTS failed after retries")
 
 
@@ -213,8 +256,10 @@ def main() -> None:
 
         beat["audio"] = public_url
 
+    # Trailing newline: without it every regenerated chapter shows up in
+    # a diff as "\ No newline at end of file" on top of its real change.
     chapter_path.write_text(
-        json.dumps(chapter, ensure_ascii=False, indent=2), encoding="utf-8"
+        json.dumps(chapter, ensure_ascii=False, indent=2) + NEWLINE, encoding="utf-8"
     )
     print(f"\nDone. Audio in {out_dir}.")
     print(f"Updated {chapter_path}.")
