@@ -5,6 +5,7 @@ import { cn } from "@/lib/utils";
 import type { PlayerChoice } from "@/lib/chapters/types";
 import { HINTS, noteHintShown, retireHint, shouldShowHint } from "@/lib/tutorial";
 import { Key } from "./ui/Key";
+import { toLatin, hasKannada as isKannada } from "@/lib/translit";
 import {
   matchUtterance,
   missedWords,
@@ -332,7 +333,7 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
       ? "Working out what you said..."
       : answering
       ? "Hold to say it in Kannada"
-      : "Hold to practice this line";
+      : "Hold to say this line in Kannada";
 
   return (
     <div
@@ -356,12 +357,14 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
           : mic.kind === "thinking"
           ? "Working out what you said."
           : mic.kind === "scored"
-          ? `Heard ${mic.heard}.${
-              mic.missed.length > 0 ? ` Lost ${mic.missed.join(", ")}.` : ""
+          ? `Heard ${toLatin(mic.heard)}.${
+              mic.missed.length > 0
+                ? ` Lost ${mic.missed.map(toLatin).join(", ")}.`
+                : ""
             }`
           : mic.kind === "missed"
           ? mic.heard
-            ? `Heard ${mic.heard}. That is not one of these replies.`
+            ? `Heard ${toLatin(mic.heard)}. That is not one of these replies.`
             : "Nothing was recorded. Hold the key a little longer."
           : mic.kind === "error"
           ? mic.message
@@ -441,7 +444,7 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
         <p className="mt-2 text-[10px] text-cream-dim">
           {mic.heard ? (
             <>
-              Heard <span className="font-kn text-cream-muted">{mic.heard}</span>
+              Heard <Said text={mic.heard} />
               {answering
                 ? " - that is not any of these. Try again, or tap a reply."
                 : " - not quite this line yet."}
@@ -470,13 +473,16 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
           {mic.missed.length > 0 && (
             <>
               Lost{" "}
-              <span className="font-kn text-cream-muted">
-                {mic.missed.join(", ")}
-              </span>
+              {mic.missed.map((w, i) => (
+                <span key={w + i}>
+                  {i > 0 && ", "}
+                  <Said text={w} />
+                </span>
+              ))}
               .{" "}
             </>
           )}
-          Heard <span className="font-kn text-cream-muted">{mic.heard}</span>
+          Heard <Said text={mic.heard} />
         </p>
       )}
 
@@ -484,6 +490,26 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
         <p className="mt-2 text-[10px] text-cream-dim">{mic.message}</p>
       )}
     </div>
+  );
+}
+
+/**
+ * Kannada with its reading attached.
+ *
+ * Everything the microphone says back used to be printed in Kannada
+ * script and nothing else. The player this app is written for is still
+ * learning to read that script, so "Heard ನಮಸ್ಕಾರ ಗುರು, ಉಂಗುಚೆ" told
+ * them nothing they could check against what they had just said. The
+ * reading goes in parentheses rather than under the line, because this
+ * row is a status strip, not a dialogue box.
+ */
+function Said({ text }: { text: string }) {
+  const latin = isKannada(text) ? toLatin(text) : null;
+  return (
+    <>
+      <span className="font-kn text-cream-muted">{text}</span>
+      {latin && <span className="text-cream-dim italic"> ({latin})</span>}
+    </>
   );
 }
 

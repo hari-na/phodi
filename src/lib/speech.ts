@@ -572,24 +572,32 @@ export function missedWords(heard: string, target: string, limit = 2): string[] 
   const heardTokens = tokens(heard);
   if (!heardFlat) return [];
 
-  let targetTokens = tokens(target);
+  // Carry the surface word alongside its normalised form. The comparison
+  // has to run on the normalised one, but the player has to be shown the
+  // word as it is actually written: normalising folds numerals, so a
+  // target of "ಒಂದು ಚಹಾ" used to come back as the missing word "1".
+  let words = target
+    .split(/\s+/)
+    .map((raw) => ({ raw: raw.replace(/^[^\p{Letter}\p{Number}]+|[^\p{Letter}\p{Number}]+$/gu, ""), norm: normalize(raw) }))
+    .filter((w) => w.norm && w.raw);
+
   if (!LATIN.test(heardFlat)) {
-    const withoutLatin = targetTokens.filter((t) => !LATIN.test(t));
-    if (withoutLatin.length > 0) targetTokens = withoutLatin;
+    const withoutLatin = words.filter((w) => !LATIN.test(w.norm));
+    if (withoutLatin.length > 0) words = withoutLatin;
   }
 
-  return targetTokens
-    .map((t) => ({
-      token: t,
-      score: heardFlat.includes(t)
+  return words
+    .map((w) => ({
+      raw: w.raw,
+      score: heardFlat.includes(w.norm)
         ? 1
-        : Math.max(0, ...heardTokens.map((h) => similarity(t, h))),
+        : Math.max(0, ...heardTokens.map((h) => similarity(w.norm, h))),
     }))
     // Below this a token is not a pronunciation wobble, it is absent.
     .filter((x) => x.score < 0.6)
     .sort((a, b) => a.score - b.score)
     .slice(0, limit)
-    .map((x) => x.token);
+    .map((x) => x.raw);
 }
 
 /**

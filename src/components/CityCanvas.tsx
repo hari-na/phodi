@@ -12,6 +12,7 @@ import { HINTS, noteHintShown, retireHint, shouldShowHint } from "@/lib/tutorial
 import type { Chapter, VoiceProfile } from "@/lib/chapters/types";
 import type { LanguageCode } from "@/lib/types";
 import { CityDialogue } from "./CityDialogue";
+import { ThemeMusic } from "./ThemeMusic";
 import { Key } from "./ui/Key";
 
 interface Props {
@@ -261,6 +262,7 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
 
   return (
     <div className="flex min-h-screen flex-col bg-[#070706]">
+      <ThemeMusic />
       {/* Top bar ---------------------------------------------------- */}
       <header className="flex items-center justify-between gap-3 px-4 py-3">
         <Link

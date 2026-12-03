@@ -25,6 +25,7 @@ import { AudioButton } from "./AudioButton";
 import { SpeakRow, type SpeakTarget } from "./SpeakRow";
 import { SceneBackground } from "./SceneBackground";
 import { AmbientPlayer } from "./AmbientPlayer";
+import { ThemeMusic } from "./ThemeMusic";
 import { CharacterPortrait } from "./CharacterPortrait";
 import { StyleToggle } from "./StyleToggle";
 import {
@@ -143,6 +144,7 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
     <PhoneticProvider dict={dict}>
       <SceneBackground chapterId={chapter.id} layout="full" />
       <AmbientPlayer chapterId={chapter.id} />
+      <ThemeMusic />
       <main className="relative z-10 mx-auto max-w-2xl px-6 py-10">
         <div className="mb-6 flex items-center justify-between gap-3">
           <Link
