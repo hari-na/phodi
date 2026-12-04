@@ -12,7 +12,7 @@
       "speakerId": "neighbour",
       "native": "ನಮಸ್ಕಾರ! ನಾನು ಪದ್ಮ — 2B. ಬಂದಿದ್ದು ಸಂತೋಷ.",
       "translit": "namaskāra! nānu Padma — 2B. bandiddu santōṣa.",
-      "en": "Hello! I'm Padma — 2B. Welcome, boss.",
+      "en": "Hello! I'm Padma — 2B. Good to have you here.",
       "emotion": "warm",
       "beat": "holds out the steel container — something is warm inside",
       "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-warm-09f3ad389b.wav"
@@ -62,7 +62,7 @@
       "speakerId": "neighbour",
       "native": "ನೀವು ಯಾವ ಊರಿನವರು ಸಾರ್? Accent ಸ್ವಲ್ಪ ಬೇರೆ ಇದೆ.",
       "translit": "nīvu yāva ūrinavaru sār? accent svalpa bēre ide.",
-      "en": "Where are you from, boss? Your accent is a little different.",
+      "en": "Where are you from, sir? Your accent is a little different.",
       "emotion": "neutral",
       "beat": "not pushy — Indiranagar's too small not to ask",
       "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-neutral-8f1ac826aa.wav"
@@ -104,7 +104,7 @@
       "speakerId": "neighbour",
       "native": "ಆಯ್ತು. ಯಾವುದೇ ಸಮಸ್ಯೆ ಇದ್ದರೆ, knock ಮಾಡಿ ಸಾರ್. ನಾನು ಬೆಳಿಗ್ಗೆ ಎಂಟು ಗಂಟೆ ಹೊತ್ತಿಗೆ office ಗೆ ಹೋಗ್ತೀನಿ — ಮೊದಲು ಸಿಗ್ತೀನಿ.",
       "translit": "āytu. yāvudē samasye iddare, knock māḍi sār. nānu beḷigge eṇṭu gaṇṭe hottige office-ge hōgtīni — modalu sigtīni.",
-      "en": "Okay. Any trouble, just knock, boss. I leave for the office around eight — you'll find me before then.",
+      "en": "Okay. Any trouble, just knock, sir. I leave for the office around eight — you'll find me before then.",
       "emotion": "neutral",
       "beat": "already turning to go. neighbourly without being nosy.",
       "audio": "/audio/kn/chapters/kn-day-09-neighbour/neighbour-neutral-d9b15ec8ed.wav"

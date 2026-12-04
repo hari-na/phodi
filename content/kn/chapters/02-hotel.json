@@ -4,7 +4,7 @@
   "language": "kn",
   "title": "The Lobby",
   "titleNative": "ಲಾಬಿ",
-  "setting": "Three-fifty later, you're standing under a low awning. The door says LAKSHMI INN. The lobby is dim, the AC hums, the receptionist barely looks up from the register.",
+  "setting": "The ride is behind you and you're standing under a low awning. The door says LAKSHMI INN. The lobby is dim, the AC hums, the receptionist barely looks up from the register.",
   "recommendedLesson": "kn-001-greetings",
   "beats": [
     {
@@ -12,7 +12,7 @@
       "speakerId": "hotel_clerk",
       "native": "ನಮಸ್ಕಾರ ಸಾರ್. ನೀವು ಬುಕ್ ಮಾಡಿದ್ದೀರಾ?",
       "translit": "namaskāra sār. nīvu buk māḍiddīrā?",
-      "en": "Hello boss. Have you booked?",
+      "en": "Hello sir. Have you booked?",
       "emotion": "tired",
       "beat": "barely glances up from the register",
       "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-tired-101130d062.wav"
@@ -53,7 +53,7 @@
       "speakerId": "hotel_clerk",
       "native": "ID ಕೊಡಿ ಸಾರ್.",
       "translit": "ID koḍi sār.",
-      "en": "ID please, boss.",
+      "en": "ID please, sir.",
       "emotion": "neutral",
       "beat": "already turning the page",
       "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-neutral-abf3eea04e.wav"
@@ -63,7 +63,7 @@
       "speakerId": "hotel_clerk",
       "native": "ಕ್ಷಮಿಸಿ ಸಾರ್. ನಿಮ್ಮ booking ನಲ್ಲಿ ಒಂದು ಸಣ್ಣ problem ಇದೆ. Breakfast ಸೇರಿಲ್ಲ.",
       "translit": "kṣamisi sār. nimma booking-nalli ondu saṇṇa problem ide. breakfast sērilla.",
-      "en": "Sorry boss. There's a small problem with your booking. Breakfast isn't included.",
+      "en": "Sorry sir. There's a small problem with your booking. Breakfast isn't included.",
       "emotion": "hushed",
       "beat": "as if she's apologising for the receipt printer",
       "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-hushed-16efd3c47d.wav"
@@ -106,7 +106,7 @@
       "speakerId": "hotel_clerk",
       "native": "ಒಂದು ನಿಮಿಷ ಸಾರ್. ನಾನು manager ಗೆ ಕೇಳ್ತೀನಿ.",
       "translit": "ondu nimiṣa sār. nānu manager-ge kēḷtīni.",
-      "en": "One minute boss. I'll ask the manager.",
+      "en": "One minute sir. I'll ask the manager.",
       "emotion": "warm",
       "beat": "picks up the desk phone with one hand, still smiling",
       "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-warm-ee594a04c2.wav"
@@ -116,7 +116,7 @@
       "speakerId": "hotel_clerk",
       "native": "ಸರಿ ಆಯ್ತು ಸಾರ್. ನಾಳೆ breakfast ಕೊಡ್ತಾರೆ. Room three-oh-four. Wi-Fi password ಇಲ್ಲಿದೆ.",
       "translit": "sari āytu sār. nāḷe breakfast koḍtāre. room three-oh-four. Wi-Fi password illide.",
-      "en": "Sorted, boss. They'll give you breakfast tomorrow. Room three-oh-four. The Wi-Fi password is here.",
+      "en": "Sorted, sir. They'll give you breakfast tomorrow. Room three-oh-four. The Wi-Fi password is here.",
       "emotion": "neutral",
       "beat": "slides the key card and a printed slip across the desk",
       "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-neutral-9b4aec024d.wav"
@@ -149,7 +149,7 @@
       "speakerId": "hotel_clerk",
       "native": "ಗುಡ್ ನೈಟ್ ಸಾರ್. ಆರಾಮಾಗಿ ಇರಿ.",
       "translit": "guḍ naiṭ sār. ārāmāgi iri.",
-      "en": "Good night, boss. Welcome.",
+      "en": "Good night, sir. Rest well.",
       "emotion": "warm",
       "beat": "the smile reaches her eyes this time",
       "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-warm-3f4a4d1077.wav"

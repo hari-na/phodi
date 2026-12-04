@@ -60,7 +60,7 @@ export const ENDINGS: Ending[] = [
     id: "bangalore-belongs-to-you",
     name: "Bangalore Belongs to You",
     tagline: "The city stopped checking your accent.",
-    body: "{name}. Anna pours your chai without asking. Lokesh wrote your full name in the logbook months ago. Amma calls you before she calls her own daughter. Appa said \"good\" exactly once. That was enough. You think in Kannada now and forget you weren't always doing that. ನಮಸ್ಕಾರ, {name}. ಸ್ವಾಗತ.",
+    body: "{name}. Anna pours your chai without asking. Lokesh wrote your full name in the logbook months ago. Amma calls you before she calls her own daughter. Appa said \"good\" exactly once. That was enough. You think in Kannada now and forget you weren't always doing that. ನಮಸ್ಕಾರ, {name}. ಇದು ನಿಮ್ಮ ರ್ಊರು.",
     tone: "good",
     qualifies: (run) =>
       totalScore(run) >= 320 &&
@@ -72,7 +72,7 @@ export const ENDINGS: Ending[] = [
     id: "learned-her-language",
     name: "Learned Her Language",
     tagline: "Not the whole city. Her.",
-    body: "{name}. Anika corrects your vowels over coffee and you let her. Her Amma packs you food you didn't ask for. Divya has stopped testing you. The watchman still calls you sir and the vendor aunty still rounds up. You didn't win Bangalore. You got the part of it that answers when you call.",
+    body: "{name}. Anika corrects your vowels over coffee and you let her. Her Amma packs you food you didn't ask for. Divya has stopped testing you. Lokesh still calls you sir and the vendor aunty still rounds up. You didn't win Bangalore. You got the part of it that answers when you call.",
     tone: "good",
     qualifies: (run) =>
       affectionFor(run, "anika") >= 16 && netFluency(run) >= 100,
@@ -81,7 +81,7 @@ export const ENDINGS: Ending[] = [
     id: "quiet-integration",
     name: "Quiet Integration",
     tagline: "Not in love. Not lonely. Home.",
-    body: "{name}. No big romance to report. Padma waves from 2B every morning. Saraswati's bisi bele bath is in your fridge. Lokesh saves you the good auto. Somewhere around Day 22 you stopped translating from English in your head. The Kannada is uneven. The life is yours.",
+    body: "{name}. No big romance to report. Padma waves from 2B every morning. Saraswati's bisi bele bath is in your fridge. Lokesh saves you the good auto. Somewhere in the third week you stopped translating from English in your head. The Kannada is uneven. The life is yours.",
     tone: "good",
     qualifies: (run) =>
       run.totalVibes >= 130 &&
@@ -109,7 +109,7 @@ export const ENDINGS: Ending[] = [
     id: "outsider-still",
     name: "Outsider Still",
     tagline: "Thirty days. Still a guest.",
-    body: "{name}. The job pays. The flat is yours on paper. Lokesh logs every visitor. The cook left after the gas cylinder thing. Anika hasn't replied since Day 26. You can read the auto's meter now. That isn't the same as being from here.",
+    body: "{name}. The job pays. The flat is yours on paper. Lokesh logs every visitor. Saraswati cooks and goes, and you have never asked her a question she didn't have to answer. Anika hasn't replied since the fight. You can read the auto's meter now. That isn't the same as being from here.",
     tone: "bad",
     qualifies: (run) => totalScore(run) < 100,
   },
@@ -118,7 +118,7 @@ export const ENDINGS: Ending[] = [
     id: "just-tenant",
     name: "Just a Tenant",
     tagline: "Bangalore. Day thirty. Neutral.",
-    body: "{name}. You stayed. The Kannada is functional. Anika smiles when she sees you. Neither of you has said anything big. Lokesh knows your name. Padma doesn't. There are a hundred more days ahead. You know which ones will be easier now.",
+    body: "{name}. You stayed. The Kannada is functional. Anika smiles when she sees you. Neither of you has said anything big. Lokesh knows your name. Padma doesn't. A hundred days in, and you have finally worked out which of the next ones will be easier.",
     tone: "bittersweet",
     qualifies: () => true,
   },
