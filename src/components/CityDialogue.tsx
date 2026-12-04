@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { cn } from "@/lib/utils";
 import type { Chapter, PlayerChoice, VoiceProfile } from "@/lib/chapters/types";
 import { useChapterRun } from "@/lib/chapters/useChapterRun";
-import { withName } from "@/lib/chapters/text";
+import { stageDirection, withName } from "@/lib/chapters/text";
 import { choiceOrder } from "@/lib/chapters/choiceOrder";
 import {
   netFluency,
@@ -234,9 +234,9 @@ export function CityDialogue({
                   </p>
                   <AudioButton src={beat.audio} autoPlay size="sm" />
                 </div>
-                {beat.beat && (
+                {stageDirection(beat, run.flags) && (
                   <p className="mt-1 text-[10px] italic text-cream-dim">
-                    {withName(beat.beat, playerName)}
+                    {withName(stageDirection(beat, run.flags)!, playerName)}
                   </p>
                 )}
                 <p lang="kn" className="font-kn mt-2 text-xl leading-snug text-cream">

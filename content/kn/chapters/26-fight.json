@@ -121,7 +121,13 @@
       "en": "Okay. Sunday. Cubbon Park. Our first tree — Pongamia. Remember?",
       "emotion": "hushed",
       "beat": "the smallest small smile. the fight isn't over but it's softened.",
-      "audio": "/audio/kn/chapters/kn-day-26-fight/anika-hushed-6e9378e0cd.wav"
+      "audio": "/audio/kn/chapters/kn-day-26-fight/anika-hushed-6e9378e0cd.wav",
+      "beatIf": [
+        {
+          "flag": "ducked_the_question",
+          "text": "she puts the phone face down on the table. the fight is not over."
+        }
+      ]
     },
     {
       "kind": "choice",

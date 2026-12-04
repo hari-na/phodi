@@ -79,7 +79,17 @@
       "en": "Ee — ee — okay. Right. I need a sip now.",
       "emotion": "hushed",
       "beat": "she takes the sip. her eyes are wet. she's laughing.",
-      "audio": "/audio/kn/chapters/kn-day-30-morning/anika-hushed-efffab081b.wav"
+      "audio": "/audio/kn/chapters/kn-day-30-morning/anika-hushed-efffab081b.wav",
+      "beatIf": [
+        {
+          "flag": "chose_leave",
+          "text": "she takes the sip. she sets the cup down without finishing it."
+        },
+        {
+          "flag": "chose_unsure",
+          "text": "she takes the sip. she does not say anything for a while."
+        }
+      ]
     },
     {
       "kind": "npc",

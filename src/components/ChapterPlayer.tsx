@@ -40,7 +40,7 @@ import {
   type RunState,
 } from "@/lib/player";
 import { HINT_COST, useChapterRun } from "@/lib/chapters/useChapterRun";
-import { withName } from "@/lib/chapters/text";
+import { stageDirection, withName } from "@/lib/chapters/text";
 import { resolveEnding, renderEndingBody, type Ending } from "@/lib/endings";
 import { ScoreRow, TeachingPanels } from "./DayTeaching";
 
@@ -365,6 +365,7 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
               profile={profilesById[beat.speakerId]}
               tier={tier}
               revealed={isRevealed(beatIdx)}
+              flags={flags}
               onReveal={() => reveal(beatIdx)}
               onAdvance={advance}
               playerName={playerName}
@@ -423,6 +424,7 @@ function NpcBeatView({
   profile,
   tier,
   revealed,
+  flags,
   onReveal,
   onAdvance,
   playerName,
@@ -432,12 +434,15 @@ function NpcBeatView({
   profile?: VoiceProfile;
   tier: 1 | 2 | 3;
   revealed: boolean;
+  /** Flags set so far today, so a stage direction can react to them. */
+  flags: string[];
   onReveal: () => void;
   onAdvance: () => void;
   playerName: string;
   artStyle: ArtStylePreference;
 }) {
   const showEnglish = tier === 1 || revealed;
+  const direction = stageDirection(beat, flags);
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-3">
@@ -448,8 +453,8 @@ function NpcBeatView({
           </p>
         )}
       </div>
-      {beat.beat && (
-        <p className="text-xs italic text-cream-dim">— {withName(beat.beat, playerName)}</p>
+      {direction && (
+        <p className="text-xs italic text-cream-dim">— {withName(direction, playerName)}</p>
       )}
 
       <div className="flex items-start gap-4">

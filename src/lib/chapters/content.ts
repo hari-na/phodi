@@ -19,7 +19,7 @@ import knDay15 from "@content/kn/chapters/15-pharmacy.json";
 import knDay16 from "@content/kn/chapters/16-bookstore.json";
 import knDay17 from "@content/kn/chapters/17-cubbon-park.json";
 import knDay18 from "@content/kn/chapters/18-lokesh-knows.json";
-import knDay19 from "@content/kn/chapters/19-karaga.json";
+import knDay19 from "@content/kn/chapters/19-ugadi.json";
 import knDay20 from "@content/kn/chapters/20-cooks-favor.json";
 import knDay21 from "@content/kn/chapters/21-amma.json";
 import knDay22 from "@content/kn/chapters/22-misstep.json";
@@ -28,7 +28,7 @@ import knDay24 from "@content/kn/chapters/24-temple-auntie.json";
 import knDay25 from "@content/kn/chapters/25-anikas-friends.json";
 import knDay26 from "@content/kn/chapters/26-fight.json";
 import knDay27 from "@content/kn/chapters/27-apology.json";
-import knDay28 from "@content/kn/chapters/28-ugadi.json";
+import knDay28 from "@content/kn/chapters/28-karaga.json";
 import knDay29 from "@content/kn/chapters/29-eve.json";
 import knDay30 from "@content/kn/chapters/30-morning.json";
 

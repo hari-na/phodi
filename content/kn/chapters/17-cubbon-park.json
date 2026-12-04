@@ -101,7 +101,8 @@
             "affection": {
               "anika": -1
             }
-          }
+          },
+          "setFlag": "brushed_off_anika"
         }
       ]
     },
@@ -113,7 +114,13 @@
       "en": "Not 'sir.' You're being too formal. In Bangalore, just Anika is fine.",
       "emotion": "amused",
       "beat": "tucking a strand of hair. trying not to laugh.",
-      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-amused-7196316d0c.wav"
+      "audio": "/audio/kn/chapters/kn-day-17-cubbon-park/anika-amused-7196316d0c.wav",
+      "beatIf": [
+        {
+          "flag": "brushed_off_anika",
+          "text": "tucking a strand of hair. she lets it go."
+        }
+      ]
     },
     {
       "kind": "npc",

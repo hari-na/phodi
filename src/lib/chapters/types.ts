@@ -79,6 +79,17 @@ export interface NpcLine {
   /** Stage direction shown as a tiny italic line under the text. */
   beat?: string;                // e.g. "leaning over the steering wheel"
   /**
+   * Stage directions that depend on what the player just did.
+   *
+   * `beat` is unconditional, which meant Day 2 could answer the weakest
+   * closing line in the chapter ("Thanks.") with "the smile reaches her
+   * eyes this time" - the direction describing a reaction the player had
+   * not earned. The first entry whose flag the run is carrying wins;
+   * with no match the plain `beat` is used, so every existing chapter is
+   * unaffected.
+   */
+  beatIf?: { flag: string; text: string }[];
+  /**
    * Where to go after this beat when the player clicks Continue.
    * Same semantics as PlayerChoice.next:
    *   - "end"          → finish the chapter immediately

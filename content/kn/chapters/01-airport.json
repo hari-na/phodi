@@ -112,7 +112,13 @@
       "emotion": "amused",
       "beat": "half-impressed you knew the word for meter",
       "audio": "/audio/kn/chapters/kn-day-01-airport/ravi_auto-amused-7ef77f1211.wav",
-      "next": "end"
+      "next": "end",
+      "beatIf": [
+        {
+          "flag": "paid_tourist_rate",
+          "text": "already pulling out. he did not have to say it twice."
+        }
+      ]
     },
     {
       "kind": "npc",

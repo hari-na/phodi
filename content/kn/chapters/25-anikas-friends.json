@@ -80,7 +80,13 @@
       "en": "Church Street, Blossom. Swallowing the last 'a' in 'pustaka'.",
       "emotion": "amused",
       "beat": "doesn't look at you. small grin.",
-      "audio": "/audio/kn/chapters/kn-day-25-anikas-friends/anika-amused-6d18cf8e49.wav"
+      "audio": "/audio/kn/chapters/kn-day-25-anikas-friends/anika-amused-6d18cf8e49.wav",
+      "beatIf": [
+        {
+          "flag": "divya_hostile",
+          "text": "does not look at you. does not grin either."
+        }
+      ]
     },
     {
       "kind": "npc",
@@ -90,7 +96,13 @@
       "en": "Fell in love over a single vowel? Boss, this is no Kannada literature classic, this Anika is a rom-com.",
       "emotion": "amused",
       "beat": "the table laughs. someone refills your glass without asking.",
-      "audio": "/audio/kn/chapters/kn-day-25-anikas-friends/anika_friend-amused-5a2ad50a72.wav"
+      "audio": "/audio/kn/chapters/kn-day-25-anikas-friends/anika_friend-amused-5a2ad50a72.wav",
+      "beatIf": [
+        {
+          "flag": "divya_hostile",
+          "text": "the table moves on. your glass stays where it is."
+        }
+      ]
     },
     {
       "kind": "choice",

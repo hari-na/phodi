@@ -124,7 +124,13 @@
       "en": "Hmm. Okay boss. Tomorrow I'll show another. There's one in Indiranagar — Krishnamurthy uncle is the owner. A bit smaller, but clean.",
       "emotion": "warm",
       "beat": "the hustle softens — he's reading the room now",
-      "audio": "/audio/kn/chapters/kn-day-05-first-flat/rangaswamy-warm-e1a52bdf4f.wav"
+      "audio": "/audio/kn/chapters/kn-day-05-first-flat/rangaswamy-warm-e1a52bdf4f.wav",
+      "beatIf": [
+        {
+          "flag": "stuck_with_bad_flat",
+          "text": "the hustle stops. he has what he came for."
+        }
+      ]
     }
   ]
 }

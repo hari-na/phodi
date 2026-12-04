@@ -98,7 +98,8 @@
           "effects": {
             "fluency": 0,
             "vibes": -1
-          }
+          },
+          "setFlag": "vague_with_anna"
         }
       ]
     },
@@ -110,7 +111,13 @@
       "en": "Oh, engineering! Everyone in Bangalore is an engineer. Same job for me once. This is better.",
       "emotion": "amused",
       "beat": "laughs, taps the side of the kettle",
-      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-amused-88627169fa.wav"
+      "audio": "/audio/kn/chapters/kn-day-03-chai/chai_anna-amused-88627169fa.wav",
+      "beatIf": [
+        {
+          "flag": "vague_with_anna",
+          "text": "taps the side of the kettle. does not ask again."
+        }
+      ]
     },
     {
       "kind": "npc",

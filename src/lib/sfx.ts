@@ -36,7 +36,7 @@ const SFX: Record<string, ChapterSfx> = {
   "kn-day-16-bookstore":       { src: "/sfx/bookstore.mp3",       volume: 0.25 },
   "kn-day-17-cubbon-park":     { src: "/sfx/park-morning.mp3",    volume: 0.4 },
   "kn-day-18-lokesh-knows":    { src: "/sfx/street-day.mp3",      volume: 0.35 },
-  "kn-day-19-karaga":          { src: "/sfx/karaga-drums.mp3",    volume: 0.55 },
+  "kn-day-19-ugadi":           { src: "/sfx/family-home.mp3",     volume: 0.35 },
   "kn-day-20-cooks-favor":     { src: "/sfx/kitchen.mp3",         volume: 0.3 },
   "kn-day-21-amma":            { src: "/sfx/family-home.mp3",     volume: 0.3 },
   "kn-day-22-misstep":         { src: "/sfx/family-home.mp3",     volume: 0.3 },
@@ -45,7 +45,7 @@ const SFX: Record<string, ChapterSfx> = {
   "kn-day-25-anikas-friends":  { src: "/sfx/pub.mp3",             volume: 0.4 },
   "kn-day-26-fight":           { src: "/sfx/quiet-room.mp3",      volume: 0.2 },
   "kn-day-27-apology":         { src: "/sfx/family-home.mp3",     volume: 0.25 },
-  "kn-day-28-ugadi":           { src: "/sfx/family-home.mp3",     volume: 0.35 },
+  "kn-day-28-karaga":          { src: "/sfx/karaga-drums.mp3",    volume: 0.55 },
   "kn-day-29-eve":             { src: "/sfx/balcony-night.mp3",   volume: 0.35 },
   "kn-day-30-morning":         { src: "/sfx/park-morning.mp3",    volume: 0.4 },
 };

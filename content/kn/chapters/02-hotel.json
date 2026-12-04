@@ -109,7 +109,13 @@
       "en": "One minute sir. I'll ask the manager.",
       "emotion": "warm",
       "beat": "picks up the desk phone with one hand, still smiling",
-      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-warm-ee594a04c2.wav"
+      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-warm-ee594a04c2.wav",
+      "beatIf": [
+        {
+          "flag": "rude_to_clerk",
+          "text": "picks up the desk phone. the smile is gone and the voice is very polite."
+        }
+      ]
     },
     {
       "kind": "npc",
@@ -140,7 +146,8 @@
           "effects": {
             "fluency": 0,
             "vibes": 1
-          }
+          },
+          "setFlag": "flat_goodnight"
         }
       ]
     },
@@ -152,7 +159,17 @@
       "en": "Good night, sir. Rest well.",
       "emotion": "warm",
       "beat": "the smile reaches her eyes this time",
-      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-warm-3f4a4d1077.wav"
+      "audio": "/audio/kn/chapters/kn-day-02-hotel/hotel_clerk-warm-3f4a4d1077.wav",
+      "beatIf": [
+        {
+          "flag": "rude_to_clerk",
+          "text": "the counter smile. the one that comes with the key card."
+        },
+        {
+          "flag": "flat_goodnight",
+          "text": "already looking past you at the lift."
+        }
+      ]
     }
   ]
 }

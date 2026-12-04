@@ -170,12 +170,12 @@ const SCENES: Record<string, ScenePalette> = {
     glowAt: "60% 55%",
     note: "Bangalore apartment compound gate Monday 9am, watchman's plastic chair with open logbook on lap, hard side-sunlight on gatepost, bougainvillea on compound wall, yellow auto rickshaw passing on street beyond",
   },
-  "kn-day-19-karaga": {
-    top: "#1a0808",
-    bottom: "#2c0e08",
-    glow: "rgba(255, 100, 40, 0.45)",
-    glowAt: "50% 70%",
-    note: "Karaga procession Bangalore Thigalarpet at night, towering jasmine and rose flower hoist carried by priest, fire torches, drummers in white dhotis, stone temple gopuram silhouetted, dense crowd of South Indian families",
+  "kn-day-19-ugadi": {
+    top: "#1a1004",
+    bottom: "#2e1e08",
+    glow: "rgba(255, 200, 80, 0.38)",
+    glowAt: "50% 50%",
+    note: "Indian family Ugadi celebration Bangalore home morning, mango leaf toran across doorway, rangoli colorful chalk pattern on doorstep, bevu-bella plate of neem and jaggery on wooden table, brass bell, family members seated on sofa and floor, golden natural light from open balcony",
   },
   "kn-day-20-cooks-favor": {
     top: "#181410",
@@ -233,12 +233,12 @@ const SCENES: Record<string, ScenePalette> = {
     glowAt: "50% 55%",
     note: "Jayanagar Bangalore flat verandah at 5pm, late golden hour through window grille, wooden chair, steel coffee davara on low wooden table, potted plant on windowsill, pale yellow walls",
   },
-  "kn-day-28-ugadi": {
-    top: "#1a1004",
-    bottom: "#2e1e08",
-    glow: "rgba(255, 200, 80, 0.38)",
-    glowAt: "50% 50%",
-    note: "Indian family Ugadi celebration Bangalore home morning, mango leaf toran across doorway, rangoli colorful chalk pattern on doorstep, bevu-bella plate of neem and jaggery on wooden table, brass bell, family members seated on sofa and floor, golden natural light from open balcony",
+  "kn-day-28-karaga": {
+    top: "#1a0808",
+    bottom: "#2c0e08",
+    glow: "rgba(255, 100, 40, 0.45)",
+    glowAt: "50% 70%",
+    note: "Karaga procession Bangalore Thigalarpet at night, towering jasmine and rose flower hoist carried by priest, fire torches, drummers in white dhotis, stone temple gopuram silhouetted, dense crowd of South Indian families",
   },
   "kn-day-29-eve": {
     top: "#0a0c14",

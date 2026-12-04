@@ -1,10 +1,10 @@
 {
-  "id": "kn-day-19-karaga",
-  "day": 19,
+  "id": "kn-day-28-karaga",
+  "day": 28,
   "language": "kn",
   "title": "The Karaga",
   "titleNative": "ಕರಗ",
-  "setting": "Saturday night. Dharmaraya Swamy temple, Thigalarpet. The street is packed shoulder-to-shoulder. Karthik has one hand on your forearm so you don't lose him. The procession is coming.",
+  "setting": "Past midnight. Dharmaraya Swamy temple, Thigalarpet. The street is packed shoulder-to-shoulder and has been since evening. Karthik has one hand on your forearm so you don't lose him. The procession is coming.",
   "recommendedLesson": "kn-001-greetings",
   "beats": [
     {
@@ -15,7 +15,7 @@
       "en": "Boss, look. That man — carrying the Karaga. Dancing for an hour now. The flowers alone weigh twenty kilos.",
       "emotion": "pushy",
       "beat": "the drums get closer, the crowd presses forward",
-      "audio": "/audio/kn/chapters/kn-day-19-karaga/karthik-pushy-91069e17b1.wav"
+      "audio": "/audio/kn/chapters/kn-day-28-karaga/karthik-pushy-91069e17b1.wav"
     },
     {
       "kind": "npc",
@@ -25,7 +25,7 @@
       "en": "This festival's been going for centuries. Original to Bangalore. Tigala community — historically farmers, gardeners.",
       "emotion": "amused",
       "beat": "he tells you this every Karaga, but you wouldn't know that",
-      "audio": "/audio/kn/chapters/kn-day-19-karaga/karthik-amused-5b6adf9233.wav"
+      "audio": "/audio/kn/chapters/kn-day-28-karaga/karthik-amused-5b6adf9233.wav"
     },
     {
       "kind": "choice",
@@ -67,7 +67,7 @@
       "en": "Years, boss. One per family. Training from a young age. My grandfather once told me — when someone's chosen to carry the Karaga, the whole town celebrates.",
       "emotion": "hushed",
       "beat": "the noise around you somehow drops for just this one line",
-      "audio": "/audio/kn/chapters/kn-day-19-karaga/karthik-hushed-b8290bbce2.wav"
+      "audio": "/audio/kn/chapters/kn-day-28-karaga/karthik-hushed-b8290bbce2.wav"
     },
     {
       "kind": "npc",
@@ -77,7 +77,7 @@
       "en": "Bangalore isn't just tech, boss. This — this is also Bangalore.",
       "emotion": "hushed",
       "beat": "doesn't look at you. watches the procession turn the corner.",
-      "audio": "/audio/kn/chapters/kn-day-19-karaga/karthik-hushed-36d9aca274.wav"
+      "audio": "/audio/kn/chapters/kn-day-28-karaga/karthik-hushed-36d9aca274.wav"
     },
     {
       "kind": "choice",
@@ -111,7 +111,7 @@
       "en": "Welcome. Now a dosa — there's a place, open every Karaga night. Come.",
       "emotion": "amused",
       "beat": "already turning, already feeding you",
-      "audio": "/audio/kn/chapters/kn-day-19-karaga/karthik-amused-cbf574f18a.wav"
+      "audio": "/audio/kn/chapters/kn-day-28-karaga/karthik-amused-cbf574f18a.wav"
     }
   ]
 }

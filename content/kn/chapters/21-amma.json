@@ -75,9 +75,9 @@
       "prompt": "You sit on the edge of the sofa. You say:",
       "choices": [
         {
-          "native": "ಇಲ್ಲ ಸಾರ್. ಬೆಳಿಗ್ಗೆ coffee ಮಾತ್ರ. Aunty ಊಟ make ಮಾಡಿದ್ದಾರೆ ಅಂದು Anika ಹೇಳಿದ್ರು.",
-          "translit": "illa sār. beḷigge coffee mātra. aunty ūṭa make māḍiddāre andu Anika hēḷidru.",
-          "en": "No. Just coffee in the morning. Anika said aunty made lunch.",
+          "native": "ಇಲ್ಲ ಅಂಕಲ್. ಬೆಳಿಗ್ಗೆ coffee ಮಾತ್ರ. ಆಂಟಿ ಊಟ make ಮಾಡಿದ್ದಾರೆ ಅಂದು Anika ಹೇಳಿದ್ರು.",
+          "translit": "illa ankal. beḷigge coffee mātra. āṇṭi ūṭa make māḍiddāre andu Anika hēḷidru.",
+          "en": "No, uncle. Just coffee in the morning. Anika said aunty had made lunch.",
           "effects": {
             "fluency": 3,
             "vibes": 3
@@ -118,9 +118,9 @@
       "prompt": "You say:",
       "choices": [
         {
-          "native": "ಒಂದು small startup ಸಾರ್. Indiranagar ನಲ್ಲಿ. ಈಗ ಎರಡು ತಿಂಗಳ ಆಯ್ತು. Probation ಮುಗಿದ ನಂತರ confirm.",
-          "translit": "ondu small startup sār. Indiranagar-nalli. īga eraḍu tiṅgaḷa āytu. probation mugida nantara confirm.",
-          "en": "A small startup. In Indiranagar. Two months in. Confirm after probation.",
+          "native": "ಒಂದು small startup ಅಂಕಲ್. Indiranagar ನಲ್ಲಿ. ಈಗ ಎರಡು ತಿಂಗಳ ಆಯ್ತು. Probation ಮುಗಿದ ನಂತರ confirm.",
+          "translit": "ondu small startup ankal. Indiranagar-nalli. īga eraḍu tiṅgaḷa āytu. probation mugida nantara confirm.",
+          "en": "A small startup, uncle. In Indiranagar. Two months in. They confirm me after probation.",
           "effects": {
             "fluency": 3,
             "vibes": 3
