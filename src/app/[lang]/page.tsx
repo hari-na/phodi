@@ -4,6 +4,21 @@ import { getCourse } from "@/lib/content";
 import { getAllChapters } from "@/lib/chapters/content";
 import type { LanguageCode } from "@/lib/types";
 import { CourseClient } from "@/components/CourseClient";
+import indiranagar from "@content/kn/maps/indiranagar.json";
+
+/**
+ * Which days the street actually has someone standing on it.
+ *
+ * The map carries givers for five of the thirty days, and the course
+ * page used to offer "Walk Indiranagar instead" as a peer of "Enter the
+ * day" on all thirty - so a player who preferred the city met a dead
+ * end on Day 2, then 4, 5, 6, 7, 10, 11 and so on, each time only after
+ * walking there. Read it off the map rather than hard-coding it, so
+ * adding a giver fixes the card for free.
+ */
+const CITY_DAYS: number[] = (indiranagar.entities ?? [])
+  .map((e) => (e as { day?: number }).day)
+  .filter((d): d is number => typeof d === "number");
 
 const VALID: LanguageCode[] = ["kn"];
 
@@ -41,7 +56,11 @@ export default async function CoursePage({
         <p className="mt-4 max-w-md text-cream-muted">{course.description}</p>
       </div>
 
-      <CourseClient course={course} chapters={chapters} />
+      <CourseClient
+        course={course}
+        chapters={chapters}
+        cityDays={CITY_DAYS}
+      />
     </main>
   );
 }

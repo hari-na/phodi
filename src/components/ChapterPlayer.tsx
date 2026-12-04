@@ -43,7 +43,7 @@ import {
 import { HINT_COST, useChapterRun } from "@/lib/chapters/useChapterRun";
 import { withName } from "@/lib/chapters/text";
 import { resolveEnding, renderEndingBody, type Ending } from "@/lib/endings";
-import { TeachingPanels } from "./DayTeaching";
+import { ScoreRow, TeachingPanels } from "./DayTeaching";
 
 interface Props {
   chapter: Chapter;
@@ -139,19 +139,112 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
 
   const playerName = profile?.name ?? "You";
 
+  /* Exiting mid-day asks first; on beat 0 or the scorecard it does not. */
+  const [leaving, setLeaving] = useState(false);
+  const midDay = !done && beatIdx > 0;
+  useEffect(() => {
+    setLeaving(false);
+  }, [beatIdx, done]);
+
+  /*
+   * Space or Enter advances a line.
+   *
+   * The reader had no key for this at all: the only global handler was
+   * the digits, and only on choice beats, so every NPC line had to be
+   * clicked or reached with Tab. Choice beats are deliberately left
+   * out - Space there would commit whichever reply held focus, which is
+   * the reason the first reply is not autofocused in the first place.
+   */
+  useEffect(() => {
+    if (done || beat?.kind !== "npc") return;
+    function onKey(e: KeyboardEvent) {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.code !== "Space" && e.key !== "Enter") return;
+      const el = document.activeElement;
+      // A focused control handles its own Space and Enter.
+      if (
+        el instanceof HTMLButtonElement ||
+        el instanceof HTMLAnchorElement ||
+        el instanceof HTMLInputElement ||
+        el instanceof HTMLTextAreaElement ||
+        (el instanceof HTMLElement && el.isContentEditable)
+      ) {
+        return;
+      }
+      e.preventDefault();
+      advance();
+    }
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [done, beat?.kind, advance]);
+
+  /*
+   * What a screen reader is told when the page changes under it.
+   *
+   * Advancing a beat, a reply landing and the scorecard appearing all
+   * rewrote the column silently: the only live region on the page was
+   * the mic row's. Nothing moves focus, so without this the player
+   * presses Continue and hears nothing at all.
+   */
+  const announcement = done
+    ? `Day ${chapter.day} complete. ${chapter.title}.`
+    : beat?.kind === "npc"
+    ? `${profilesById[beat.speakerId]?.name ?? "They"} says: ${beat.translit}. ${
+        beat.en
+      }`
+    : beat?.kind === "choice"
+    ? `Your turn. ${beat.choices.length} replies.`
+    : "";
+
   return (
     <PhoneticProvider dict={dict}>
       <SceneBackground chapterId={chapter.id} layout="full" />
       <AmbientPlayer chapterId={chapter.id} />
       <ThemeMusic />
+      <p aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
       <main className="relative z-10 mx-auto max-w-2xl px-6 py-10">
         <div className="mb-6 flex items-center justify-between gap-3">
-          <Link
-            href={`/${langCode}`}
-            className="text-xs uppercase tracking-[0.2em] text-cream-dim hover:text-accent"
-          >
-            ← Exit
-          </Link>
+          {/*
+            * Leaving mid-day throws the day away: `useChapterRun` keeps
+            * beatIdx in state with no persistence and only records the
+            * run on the last beat. This used to be a plain link whose
+            * only warning was a title tooltip, which is invisible on
+            * touch and to the keyboard. Ask once, in place.
+            */}
+          {leaving ? (
+            <p className="flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-cream-dim">
+              <span className="normal-case tracking-normal text-cream-muted">
+                Leave? Today&apos;s progress is lost.
+              </span>
+              <Link href={`/${langCode}`} className="text-bad hover:underline">
+                Leave
+              </Link>
+              <button
+                type="button"
+                onClick={() => setLeaving(false)}
+                className="text-accent hover:underline"
+              >
+                Stay
+              </button>
+            </p>
+          ) : midDay ? (
+            <button
+              type="button"
+              onClick={() => setLeaving(true)}
+              className="text-xs uppercase tracking-[0.2em] text-cream-dim hover:text-accent"
+            >
+              ← Exit
+            </button>
+          ) : (
+            <Link
+              href={`/${langCode}`}
+              className="text-xs uppercase tracking-[0.2em] text-cream-dim hover:text-accent"
+            >
+              ← Exit
+            </Link>
+          )}
           <div className="flex items-center gap-3">
             <StyleToggle />
             <p className="text-xs text-cream-dim">Day {chapter.day}</p>
@@ -172,7 +265,7 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
             </p>
             <h1 className="serif mt-2 text-4xl text-cream">{chapter.title}</h1>
             {chapter.titleNative && (
-              <p className="font-kn mt-2 text-base text-accent">
+              <p lang="kn" className="font-kn mt-2 text-base text-accent">
                 {chapter.titleNative}
               </p>
             )}
@@ -314,12 +407,17 @@ function NpcBeatView({
 
       <SpeakRow target={{ kind: "practice", line: beat }} />
 
-      <button
-        onClick={onAdvance}
-        className="mt-4 self-start rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-accent-deep"
-      >
-        Continue →
-      </button>
+      <div className="mt-4 flex items-center gap-3">
+        <button
+          onClick={onAdvance}
+          className="self-start rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-accent-deep"
+        >
+          Continue →
+        </button>
+        <span className="text-[0.65rem] uppercase tracking-[0.14em] text-cream-dim">
+          or press space
+        </span>
+      </div>
     </div>
   );
 }
@@ -439,7 +537,7 @@ function ChoiceBeatView({
                 )}
               </span>
               {c.native ? (
-                <p className="font-kn text-lg text-cream">
+                <p lang="kn" className="font-kn text-lg text-cream">
                   {withName(c.native, playerName)}
                 </p>
               ) : null}
@@ -514,27 +612,27 @@ function Scorecard({
   }
 
   const score = fluency + speechBonus - hintCost + vibes;
+  /*
+   * Banded against what the day was worth, not against a fixed number.
+   * Chapters pay out very differently - Day 23 tops out at 10 points and
+   * Day 29 at 25 - so fixed cutoffs read as praise all through the short
+   * chapters and as a scolding all through the long ones. Same reasoning
+   * as `openerForScore` in lib/reflection.
+   */
+  const ceiling = picks.reduce((sum, p) => sum + p.bestScore, 0);
+  const ratio = ceiling > 0 ? score / ceiling : null;
   const verdict =
-    score >= 12
+    ratio !== null
+      ? ratio >= 0.9
+        ? "Clean. They'll remember the right things about you."
+        : ratio >= 0.6
+        ? "You stayed in it."
+        : "Rough day. Tomorrow's a new one."
+      : score >= 12
       ? "Clean. They'll remember the right things about you."
       : score >= 6
       ? "You stayed in it."
       : "Rough day. Tomorrow's a new one.";
-
-  const netF = fluency + speechBonus - hintCost;
-  /**
-   * Show where the Fluency number came from.
-   *
-   * Speaking a reply is worth more than tapping it, which is the whole
-   * incentive to use the microphone - and the incentive does nothing if
-   * the player finishes the day two points up and cannot see why.
-   */
-  const fluencyNote = [
-    speechBonus > 0 ? `+${speechBonus} spoken` : null,
-    hintCost > 0 ? `−${hintCost} hints` : null,
-  ]
-    .filter(Boolean)
-    .join(" · ");
 
   return (
     <div className="flex flex-col items-center gap-6 py-10 text-center">
@@ -544,15 +642,15 @@ function Scorecard({
       <h2 className="serif text-4xl text-cream">{chapter.title}</h2>
       <p className="serif italic text-cream-muted">{verdict}</p>
 
-      <div className="my-6 grid w-full grid-cols-3 gap-3">
-        <Stat
-          label="Fluency"
-          value={String(netF)}
-          sub={fluencyNote || undefined}
-        />
-        <Stat label="Vibes" value={String(vibes)} />
-        <Stat label="Total run" value={`${netFluency(run)} + ${run.totalVibes}`} />
-      </div>
+      <ScoreRow
+        fluency={fluency}
+        vibes={vibes}
+        hintCost={hintCost}
+        speechBonus={speechBonus}
+        picks={picks}
+        runFluency={netFluency(run)}
+        runVibes={run.totalVibes}
+      />
 
       <TeachingPanels
         chapter={chapter}

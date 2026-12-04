@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import type { Lesson, VocabItem } from "@/lib/types";
@@ -14,6 +14,7 @@ import {
   Phonetic,
 } from "./Phonetic";
 import { completeLesson } from "@/lib/progress";
+import { loadProfile, type KnownLanguage } from "@/lib/player";
 
 type Phase = "intro" | "vocab" | "exercise" | "done";
 
@@ -23,6 +24,30 @@ interface Props {
 }
 
 export function LessonPlayer({ lesson, langCode }: Props) {
+  /*
+   * Onboarding asks what you already speak, writes it to the profile,
+   * and nothing read it: the greetings lesson showed the Tamil *and*
+   * Malayalam panels whatever you picked, so the question was for
+   * decoration. Read it. Someone who said Telugu only does not need to
+   * be shown two scripts they cannot read either.
+   *
+   * Empty or English-only means show everything, because a bridge from
+   * a language you do not speak is still interesting and the
+   * alternative is an empty panel.
+   */
+  const [known, setKnown] = useState<KnownLanguage[] | null>(null);
+  useEffect(() => {
+    setKnown(loadProfile()?.knownLanguages ?? []);
+  }, []);
+  const bridgesFor = useCallback(
+    (code: KnownLanguage) => {
+      if (!known) return true;
+      const relevant: KnownLanguage[] = known.filter((l) => l !== "en");
+      return relevant.length === 0 || relevant.includes(code);
+    },
+    [known]
+  );
+
   const [phase, setPhase] = useState<Phase>("intro");
   const [vocabIdx, setVocabIdx] = useState(0);
   const [exIdx, setExIdx] = useState(0);
@@ -98,6 +123,7 @@ export function LessonPlayer({ lesson, langCode }: Props) {
       {phase === "vocab" && (
         <VocabCard
           item={lesson.vocabulary[vocabIdx]}
+          showBridge={bridgesFor}
           onNext={nextVocab}
           onPrev={prevVocab}
           canPrev={vocabIdx > 0}
@@ -140,7 +166,7 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-0.5">
-        <p className="font-kn text-sm text-accent">{lesson.titleNative}</p>
+        <p lang="kn" className="font-kn text-sm text-accent">{lesson.titleNative}</p>
         {lesson.titleNativeTranslit && (
           <p className="text-xs italic text-cream-dim">
             {lesson.titleNativeTranslit}
@@ -170,17 +196,21 @@ function Intro({ lesson, onStart }: { lesson: Lesson; onStart: () => void }) {
 
 function VocabCard({
   item,
+  showBridge,
   onNext,
   onPrev,
   canPrev,
   isLast,
 }: {
   item: VocabItem;
+  showBridge: (code: KnownLanguage) => boolean;
   onNext: () => void;
   onPrev: () => void;
   canPrev: boolean;
   isLast: boolean;
 }) {
+  const ta = showBridge("ta") ? item.bridges?.ta : undefined;
+  const ml = showBridge("ml") ? item.bridges?.ml : undefined;
   return (
     <div className="flex flex-col gap-6">
       <p className="text-xs uppercase tracking-[0.2em] text-cream-dim">
@@ -189,7 +219,7 @@ function VocabCard({
 
       <div>
         <div className="flex items-center gap-4">
-          <p className="font-kn text-5xl text-cream">{item.native}</p>
+          <p lang="kn" className="font-kn text-5xl text-cream">{item.native}</p>
           <AudioButton src={item.audio} autoPlay />
         </div>
         <p className="mt-2 text-sm italic text-cream-dim">{item.translit}</p>
@@ -202,25 +232,27 @@ function VocabCard({
         </p>
       )}
 
-      {item.bridges && (item.bridges.ta || item.bridges.ml) && (
+      {(ta || ml) && (
         <div className="space-y-3 rounded-md border border-cream/10 bg-ink-soft p-5">
           <p className="text-xs uppercase tracking-[0.2em] text-cream-dim">
             If you know
           </p>
-          {item.bridges.ta && (
+          {ta && (
             <Bridge
               lang="Tamil"
-              word={item.bridges.ta.word}
-              translit={item.bridges.ta.translit}
-              note={item.bridges.ta.note}
+              tag="ta"
+              word={ta.word}
+              translit={ta.translit}
+              note={ta.note}
             />
           )}
-          {item.bridges.ml && (
+          {ml && (
             <Bridge
               lang="Malayalam"
-              word={item.bridges.ml.word}
-              translit={item.bridges.ml.translit}
-              note={item.bridges.ml.note}
+              tag="ml"
+              word={ml.word}
+              translit={ml.translit}
+              note={ml.note}
             />
           )}
         </div>
@@ -253,11 +285,14 @@ function Bridge({
   word,
   translit,
   note,
+  tag,
 }: {
   lang: string;
   word: string;
   translit: string;
   note: string;
+  /** BCP 47 tag for the cognate, so it is not announced in English. */
+  tag: string;
 }) {
   return (
     <div>
@@ -265,7 +300,7 @@ function Bridge({
         {lang}
       </p>
       <p className="mt-1 text-xl text-cream">
-        {word}
+        <span lang={tag}>{word}</span>
         <span className="ml-3 text-sm italic text-cream-dim">{translit}</span>
       </p>
       <p className="mt-1 text-sm leading-relaxed text-cream-muted">{note}</p>
@@ -296,7 +331,7 @@ function Done({
       </p>
       <h2 className="serif text-5xl text-cream">{lesson.title}</h2>
       <div className="flex flex-col items-center gap-0.5">
-        <p className="font-kn text-2xl text-accent">{lesson.titleNative}</p>
+        <p lang="kn" className="font-kn text-2xl text-accent">{lesson.titleNative}</p>
         {lesson.titleNativeTranslit && (
           <p className="text-xs italic text-cream-dim">
             {lesson.titleNativeTranslit}

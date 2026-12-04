@@ -15,6 +15,8 @@ import type { Course } from "@/lib/types";
 interface Props {
   course: Course;
   chapters: Chapter[];
+  /** The days the pixel street has a giver for. */
+  cityDays: number[];
 }
 
 /**
@@ -29,7 +31,7 @@ interface Props {
  * Source of truth for "where you are": run.runs (which days are completed) →
  * `currentDayFor(run)` returns the next un-played day in 1..30.
  */
-export function CourseClient({ course, chapters }: Props) {
+export function CourseClient({ course, chapters, cityDays }: Props) {
   const sorted = useMemo(
     () => [...chapters].sort((a, b) => a.day - b.day),
     [chapters]
@@ -90,7 +92,7 @@ export function CourseClient({ course, chapters }: Props) {
               </span>
             </div>
             {currentChapter.titleNative && (
-              <p className="font-kn mt-2 text-sm text-cream-muted">
+              <p lang="kn" className="font-kn mt-2 text-sm text-cream-muted">
                 {currentChapter.titleNative}
               </p>
             )}
@@ -121,18 +123,23 @@ export function CourseClient({ course, chapters }: Props) {
           </Link>
         )}
 
-        {!finished && currentChapter && (
+        {/*
+          * Only offered on the days the street can actually deliver.
+          * Five of thirty, and the card used to promise all of them.
+          */}
+        {!finished && currentChapter && cityDays.includes(currentChapter.day) && (
           <Link
             href={`/${course.language}/city`}
             className="mt-3 flex items-center justify-between rounded-lg border border-cream/10 bg-ink-soft px-6 py-4 transition hover:border-accent/40 hover:bg-ink-muted"
           >
             <div>
               <p className="text-xs uppercase tracking-[0.2em] text-cream-dim">
-                New
+                On foot
               </p>
               <p className="mt-1 text-cream">Walk Indiranagar instead</p>
               <p className="mt-1 text-xs text-cream-muted">
-                Find the person holding today&apos;s day, on foot.
+                Day {currentChapter.day} is out on the street. Go and find
+                them.
               </p>
             </div>
             <span className="text-cream-dim">&rarr;</span>
@@ -143,6 +150,7 @@ export function CourseClient({ course, chapters }: Props) {
           <div className="mt-6">
             <button
               onClick={() => setHistoryOpen((v) => !v)}
+              aria-expanded={historyOpen}
               className="text-xs uppercase tracking-[0.2em] text-cream-dim transition hover:text-cream"
             >
               {historyOpen ? "Hide" : "Show"} history ·{" "}
@@ -193,7 +201,7 @@ export function CourseClient({ course, chapters }: Props) {
                 <h2 className="serif mt-1 text-2xl text-cream">{unit.title}</h2>
               </div>
               {unit.titleNative && (
-                <p className="font-kn text-cream-muted">{unit.titleNative}</p>
+                <p lang="kn" className="font-kn text-cream-muted">{unit.titleNative}</p>
               )}
             </div>
             <p className="mb-6 text-sm text-cream-muted">{unit.description}</p>
@@ -215,7 +223,7 @@ export function CourseClient({ course, chapters }: Props) {
                         <span className="font-medium text-cream">
                           {lesson.title}
                         </span>
-                        <span className="font-kn text-sm text-cream-muted">
+                        <span lang="kn" className="font-kn text-sm text-cream-muted">
                           {lesson.titleNative}
                         </span>
                         {lesson.titleNativeTranslit && (

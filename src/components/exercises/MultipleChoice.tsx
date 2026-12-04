@@ -18,6 +18,9 @@ export function MultipleChoice({ exercise, onComplete }: Props) {
 
   const knLike = /[ಀ-೿]/;
 
+  const promptIsNative =
+    knLike.test(exercise.prompt) && !/[A-Za-z]/.test(exercise.prompt);
+
   return (
     <div className="flex flex-col gap-6">
       <div>
@@ -28,11 +31,12 @@ export function MultipleChoice({ exercise, onComplete }: Props) {
           <AudioButton src={exercise.audio} autoPlay size="sm" />
         </div>
         <p
+          // A screen reader needs the same test the font does, or it
+          // reads Kannada aloud in an English voice.
+          lang={promptIsNative ? "kn" : undefined}
           className={cn(
             "mt-3 text-2xl text-cream leading-relaxed",
-            knLike.test(exercise.prompt) && !/[A-Za-z]/.test(exercise.prompt)
-              ? "font-kn"
-              : "serif"
+            promptIsNative ? "font-kn" : "serif"
           )}
         >
           <PhoneticText text={exercise.prompt} />

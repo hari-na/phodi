@@ -37,6 +37,10 @@ export function StyleToggle({ className, onChange }: Props) {
 
   return (
     <div
+      role="group"
+      // Two unlabelled buttons with no indication of what they control:
+      // the selected one was marked only by a background tint.
+      aria-label="Art style"
       className={cn(
         "inline-flex items-center gap-0 overflow-hidden rounded-full border border-cream/15 bg-ink-soft/80 p-0.5 text-[10px] uppercase tracking-[0.18em] backdrop-blur",
         className
@@ -45,6 +49,7 @@ export function StyleToggle({ className, onChange }: Props) {
       <button
         type="button"
         onClick={() => switchTo("painterly")}
+        aria-pressed={style === "painterly"}
         className={cn(
           "px-3 py-1 transition",
           style === "painterly"
@@ -57,6 +62,7 @@ export function StyleToggle({ className, onChange }: Props) {
       <button
         type="button"
         onClick={() => switchTo("comic")}
+        aria-pressed={style === "comic"}
         className={cn(
           "px-3 py-1 transition",
           style === "comic"

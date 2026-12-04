@@ -544,7 +544,7 @@ function Said({ text }: { text: string }) {
   const latin = isKannada(text) ? toLatin(text) : null;
   return (
     <>
-      <span className="font-kn text-cream-muted">{text}</span>
+      <span lang="kn" className="font-kn text-cream-muted">{text}</span>
       {latin && <span className="text-cream-dim italic"> ({latin})</span>}
     </>
   );

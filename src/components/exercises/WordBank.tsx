@@ -117,7 +117,7 @@ export function WordBank({ exercise, onComplete }: Props) {
                 {isCorrect ? "Correct" : "Not quite"}
               </p>
               <div className="mt-2 flex items-center gap-3">
-                <p className="font-kn text-lg text-cream">{exercise.target}</p>
+                <p lang="kn" className="font-kn text-lg text-cream">{exercise.target}</p>
                 <AudioButton src={exercise.targetAudio} autoPlay size="sm" />
               </div>
               <p className="mt-1 text-xs italic text-cream-dim">

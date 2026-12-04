@@ -91,7 +91,7 @@ export function Phonetic({
 
   return (
     <span className={cn("inline-flex flex-col leading-tight", className)}>
-      <span className={cn("font-kn", nativeCls)}>{native}</span>
+      <span lang="kn" className={cn("font-kn", nativeCls)}>{native}</span>
       {resolved && (
         <span
           className={cn(
@@ -131,7 +131,7 @@ export function PhoneticText({
         const translit =
           dict[p.text] ?? dict[p.text.trim()] ?? dict[stripEdgePunct(p.text)];
         return (
-          <ruby key={i} className="font-kn">
+          <ruby key={i} lang="kn" className="font-kn">
             {p.text}
             {translit && <rt>{translit}</rt>}
           </ruby>

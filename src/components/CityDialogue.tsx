@@ -16,7 +16,7 @@ import { AudioButton } from "./AudioButton";
 import { PixelPortrait } from "./PixelPortrait";
 import { AdvanceCaret, Key } from "./ui/Key";
 import { SpeakRow, type SpeakTarget } from "./SpeakRow";
-import { TeachingPanels } from "./DayTeaching";
+import { ScoreRow, TeachingPanels } from "./DayTeaching";
 
 interface Props {
   chapter: Chapter;
@@ -34,6 +34,8 @@ export function CityDialogue({
   onClose,
 }: Props) {
   const run = useChapterRun(chapter, { onComplete: onFinish });
+  /** True once the player has asked to leave and not yet confirmed. */
+  const [confirmLeave, setConfirmLeave] = useState(false);
   const {
     beat,
     beatIdx,
@@ -136,9 +138,18 @@ export function CityDialogue({
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") {
         e.preventDefault();
-        onClose();
+        /*
+         * Escape used to abandon the day on the first press, warned
+         * only by a title tooltip on the button beside it. The run
+         * lives in component state and is recorded on the last beat,
+         * so this is destructive and reflexive at the same time. Ask,
+         * then let the second press through.
+         */
+        if (confirmLeave) onClose();
+        else setConfirmLeave(true);
         return;
       }
+      if (confirmLeave && e.key !== "Escape") setConfirmLeave(false);
       // While the microphone is live every other key is the player
       // fumbling, not answering: swallow it rather than advancing the
       // conversation out from under them.
@@ -177,7 +188,7 @@ export function CityDialogue({
 
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [done, choices, order, cursor, busy, advance, pick, onClose]);
+  }, [done, choices, order, cursor, busy, advance, pick, onClose, confirmLeave]);
 
   /* ------------------------------------------------------------------ */
 
@@ -228,7 +239,7 @@ export function CityDialogue({
                     {withName(beat.beat, playerName)}
                   </p>
                 )}
-                <p className="font-kn mt-2 text-xl leading-snug text-cream">
+                <p lang="kn" className="font-kn mt-2 text-xl leading-snug text-cream">
                   {beat.native}
                 </p>
                 <p className="mt-0.5 text-xs italic text-cream-dim">
@@ -312,14 +323,33 @@ export function CityDialogue({
                 Choose a reply
               </span>
             )}
-            <button
-              onClick={onClose}
-              title="Leaves the conversation. The day is only recorded when you finish it."
-              className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] text-cream-dim transition hover:text-cream"
-            >
-              <Key>Esc</Key>
-              <span>Walk away</span>
-            </button>
+            {confirmLeave ? (
+              <span className="flex items-center gap-2 text-[10px] uppercase tracking-[0.15em]">
+                <span className="normal-case tracking-normal text-cream-muted">
+                  Leave? Today is lost.
+                </span>
+                <button
+                  onClick={onClose}
+                  className="uppercase tracking-[0.15em] text-bad hover:underline"
+                >
+                  Leave
+                </button>
+                <button
+                  onClick={() => setConfirmLeave(false)}
+                  className="uppercase tracking-[0.15em] text-accent hover:underline"
+                >
+                  Stay
+                </button>
+              </span>
+            ) : (
+              <button
+                onClick={() => setConfirmLeave(true)}
+                className="flex items-center gap-1.5 text-[10px] uppercase tracking-[0.15em] text-cream-dim transition hover:text-cream"
+              >
+                <Key>Esc</Key>
+                <span>Walk away</span>
+              </button>
+            )}
           </div>
           {beat.kind === "npc" && <AdvanceCaret />}
         </div>
@@ -386,7 +416,7 @@ function ChoiceRow({
       </Key>
       <span className="min-w-0 flex-1">
         {choice.native && (
-          <span className="font-kn block text-base leading-snug text-cream">
+          <span lang="kn" className="font-kn block text-base leading-snug text-cream">
             {withName(choice.native, playerName)}
           </span>
         )}
@@ -406,7 +436,7 @@ function ChoiceRow({
       </span>
       {choice.native && (
         <span className="mt-0.5 shrink-0 text-[9px] uppercase tracking-[0.12em] text-cream-dim">
-          sayable
+          can be spoken
         </span>
       )}
     </button>
@@ -460,17 +490,27 @@ function DayCard({
     function onKey(e: KeyboardEvent) {
       if (e.key === "Enter" || e.code === "Space" || e.key === "Escape") {
         e.preventDefault();
+        // Stop it reaching the city's own handler, which would read the
+        // same press as "talk to the NPC you are standing next to".
+        e.stopPropagation();
         onClose();
       }
     }
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
   }, [armed, onClose]);
 
-  const netF = fluency + speechBonus - hintCost;
-  const score = netF + vibes;
+  const score = fluency + speechBonus - hintCost + vibes;
+  const ceiling = picks.reduce((sum, p) => sum + p.bestScore, 0);
+  const ratio = ceiling > 0 ? score / ceiling : null;
   const verdict =
-    score >= 12
+    ratio !== null
+      ? ratio >= 0.9
+        ? "Clean. They'll remember the right things about you."
+        : ratio >= 0.6
+        ? "You stayed in it."
+        : "Rough day. Tomorrow's a new one."
+      : score >= 12
       ? "Clean. They'll remember the right things about you."
       : score >= 6
       ? "You stayed in it."
@@ -485,21 +525,22 @@ function DayCard({
         <p className="serif mt-1 text-2xl text-cream">{chapter.title}</p>
         <p className="serif mt-1 text-sm italic text-cream-muted">{verdict}</p>
 
-        <div className="mt-3 flex flex-wrap gap-5">
-          <Stat
-            label="Fluency"
-            value={netF}
-            note={hintCost > 0 ? `-${hintCost} hints` : undefined}
+        {/*
+         * The same numbers, in the same format, as the reader. These two
+         * read the same run state and used to print it two different
+         * ways: "TOTAL RUN 13 + 11" against "RUN 15", neither labelled.
+         */}
+        <div className="mt-3">
+          <ScoreRow
+            fluency={fluency}
+            vibes={vibes}
+            hintCost={hintCost}
+            speechBonus={speechBonus}
+            spokenCount={spokenCount}
+            picks={picks}
+            runFluency={run ? netFluency(run) : null}
+            runVibes={run ? run.totalVibes : null}
           />
-          <Stat label="Vibes" value={vibes} />
-          {spokenCount > 0 && (
-            <Stat
-              label="Spoken"
-              value={spokenCount}
-              note={speechBonus > 0 ? `+${speechBonus} fluency` : undefined}
-            />
-          )}
-          {run && <Stat label="Run" value={netFluency(run) + run.totalVibes} />}
         </div>
 
         {/*
@@ -526,26 +567,6 @@ function DayCard({
           <Key className="border-ink/30 bg-ink/20 text-ink">Enter</Key>
         </button>
       </div>
-    </div>
-  );
-}
-
-function Stat({
-  label,
-  value,
-  note,
-}: {
-  label: string;
-  value: number;
-  note?: string;
-}) {
-  return (
-    <div>
-      <p className="text-[10px] uppercase tracking-[0.18em] text-cream-dim">
-        {label}
-      </p>
-      <p className="serif text-xl text-cream">{value}</p>
-      {note && <p className="text-[9px] italic text-cream-dim">{note}</p>}
     </div>
   );
 }

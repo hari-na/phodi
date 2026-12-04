@@ -285,22 +285,45 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
           className="relative w-full max-w-[1120px]"
           style={{ aspectRatio: `${VIEW_W} / ${VIEW_H}` }}
         >
+          {/*
+            * The canvas had no role, no name and empty fallback
+            * content, which left the whole street with no text
+            * equivalent: where you are, who is near you, and whether
+            * anyone is holding today's chapter were all pixels only.
+            * The objective line below is the same information in
+            * words, so point at it rather than duplicating it.
+            */}
           <canvas
             ref={canvasRef}
             width={VIEW_W}
             height={VIEW_H}
+            role="img"
+            aria-label="Indiranagar street, seen from above. The line below says who you are looking for."
             className="h-full w-full rounded-sm border border-cream/10"
             style={{ imageRendering: "pixelated" }}
           />
 
-          {/* Objective, with a compass so "find" is answerable ------- */}
+          {/*
+            * Objective, with a compass so "find" is answerable.
+            *
+            * The street has givers for five of the thirty days, so on
+            * the other twenty-five this line is the whole response: it
+            * used to say "is not on this street yet" and stop, leaving
+            * the small < EXIT in the corner as the only way on. Since
+            * the day is perfectly playable in the reader, say so and
+            * link it. The container cannot stay pointer-events-none
+            * once there is something here to click.
+            */}
           <div
             className={cn(
-              "pointer-events-none absolute left-0 right-0 top-0 flex justify-center p-2",
+              "absolute left-0 right-0 top-0 flex justify-center p-2",
+              !todayGiver && todayChapter
+                ? "pointer-events-auto"
+                : "pointer-events-none",
               (playing || dialogue) && "opacity-0"
             )}
           >
-            <p className="flex items-center gap-2 rounded-sm bg-ink/85 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-cream-dim">
+            <p className="flex max-w-full flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-sm bg-ink/85 px-3 py-1 text-[10px] uppercase tracking-[0.18em] text-cream-dim">
               {todayGiver ? (
                 <>
                   <span>
@@ -314,9 +337,17 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
                   )}
                 </>
               ) : todayChapter ? (
-                <span>
-                  Day {currentDay}: {todayChapter.title} is not on this street yet
-                </span>
+                <>
+                  <span>
+                    Day {currentDay} happens elsewhere: {todayChapter.title}
+                  </span>
+                  <Link
+                    href={`/${langCode}/chapter/${todayChapter.id}`}
+                    className="rounded-sm border border-accent/50 bg-accent/15 px-2 py-0.5 text-accent transition hover:bg-accent/25"
+                  >
+                    Play it →
+                  </Link>
+                </>
               ) : (
                 <span>Nothing waiting on this street</span>
               )}
@@ -402,7 +433,7 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
                 {dialogue.line && (
                   <div className="mt-2">
                     {dialogue.line.native && (
-                      <p className="font-kn text-lg leading-snug text-cream">
+                      <p lang="kn" className="font-kn text-lg leading-snug text-cream">
                         {dialogue.line.native}
                       </p>
                     )}

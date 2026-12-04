@@ -28,8 +28,24 @@ export const VIEW_H = 180;
 const SPEED = 58;
 /** Walk cycle frames per second. */
 const ANIM_FPS = 8;
-/** How far in front of the player we look for someone to talk to. */
-const REACH = 13;
+/**
+ * How close someone has to be to talk to, measured from the player.
+ *
+ * This used to be a single probe point 13px in front of the player, and
+ * an NPC had to land within 12px of that point: a circle roughly one
+ * tile across, floating a tile ahead. Standing beside someone and
+ * facing them was routinely not enough, because the sprites sit on a
+ * 16px grid and half a tile of vertical offset put them outside it.
+ * Walking up to a person and being told nothing is the worst failure
+ * this street can have, since finding a person is the entire objective.
+ *
+ * Measure from the player instead, over a forward-facing half-disc, so
+ * being next to someone is sufficient and being pressed against them
+ * certainly is.
+ */
+const TALK_RADIUS = 22;
+/** How far behind the player someone may be and still count. */
+const BEHIND_SLACK = 2;
 
 const FOOT_X = 3;
 const FOOT_Y = 9;
@@ -290,17 +306,20 @@ export class CityGame {
         : this.facing === "up"
         ? [0, -1]
         : [0, 1];
-    const tx = cx + dir[0] * REACH;
-    const ty = cy + dir[1] * REACH;
-
     let found: Actor | null = null;
     let bestDist = Infinity;
     for (const a of this.actors) {
       if (a.entity.kind !== "npc") continue;
       const ex = a.x + TILE / 2;
       const ey = a.y + FOOT_Y + FOOT_H / 2;
-      const d = Math.hypot(ex - tx, ey - ty);
-      if (d < 12 && d < bestDist) {
+      const dx = ex - cx;
+      const dy = ey - cy;
+      const d = Math.hypot(dx, dy);
+      if (d > TALK_RADIUS) continue;
+      // In front of you, give or take. NPCs are solid, so someone you
+      // have walked into is right here and should be talkable.
+      if (dx * dir[0] + dy * dir[1] < -BEHIND_SLACK) continue;
+      if (d < bestDist) {
         bestDist = d;
         found = a;
       }

@@ -27,6 +27,7 @@ export function FillBlank({ exercise, onComplete }: Props) {
         <p className="mt-3 text-2xl text-cream leading-relaxed">
           <PhoneticText text={before} className="font-kn" />
           <span
+            lang="kn"
             className={cn(
               "mx-1 inline-block min-w-[6ch] border-b-2 px-2 align-baseline transition font-kn",
               locked

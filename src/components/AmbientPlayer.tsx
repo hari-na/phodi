@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { getChapterSfx } from "@/lib/sfx";
+import { useMuted } from "@/lib/audioPrefs";
 
 interface Props {
   chapterId: string;
@@ -33,12 +34,14 @@ const DUCK_FACTOR = 0.25;
  * counts) unlocks it. If autoplay is denied, we silently stay quiet
  * rather than nag the user.
  *
- * Renders the mute toggle (bottom-right). The audio element is hidden.
+ * The mute preference is shared (lib/audioPrefs) and the control for it
+ * lives in the app-wide audio panel, so it can be reached from the
+ * course page and from onboarding too.
  */
 export function AmbientPlayer({ chapterId }: Props) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const sfx = getChapterSfx(chapterId);
-  const [muted, setMuted] = useState(false);
+  const muted = useMuted("ambient");
   // True while a dialogue TTS clip is playing — drops the ambient volume.
   const [ducked, setDucked] = useState(false);
 
@@ -50,16 +53,8 @@ export function AmbientPlayer({ chapterId }: Props) {
   /** False until the first ramp has run, so it can start from silence. */
   const rampedRef = useRef(false);
 
-  // Restore mute preference from localStorage (one toggle for the whole game)
+  // Apply the shared preference to the element.
   useEffect(() => {
-    if (typeof window === "undefined") return;
-    setMuted(window.localStorage.getItem("phodi.ambient.muted") === "1");
-  }, []);
-
-  // Persist mute preference + apply to the element
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    window.localStorage.setItem("phodi.ambient.muted", muted ? "1" : "0");
     const a = audioRef.current;
     if (a) a.muted = muted;
   }, [muted]);
@@ -135,15 +130,6 @@ export function AmbientPlayer({ chapterId }: Props) {
         // Errors are silent — if the loop file is missing the game still works
         onError={() => {}}
       />
-      <button
-        type="button"
-        onClick={() => setMuted((m) => !m)}
-        aria-label={muted ? "Unmute ambient sound" : "Mute ambient sound"}
-        title={muted ? "Unmute ambient" : "Mute ambient"}
-        className="fixed bottom-4 right-4 z-30 rounded-full border border-cream/20 bg-ink-soft/80 px-3 py-2 text-xs text-cream-dim backdrop-blur transition hover:border-accent/40 hover:text-cream"
-      >
-        {muted ? "🔇" : "🔊"}
-      </button>
     </>
   );
 }

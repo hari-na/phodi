@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
+import { useMuted } from "@/lib/audioPrefs";
 
 interface Props {
   src: string | undefined;
@@ -11,8 +12,13 @@ interface Props {
 }
 
 /**
- * Play button for a single audio clip — the chapter dialogue TTS lives
- * behind this. Visible even if a previous src failed to load (we just
+ * Play button for a single audio clip - the chapter dialogue TTS lives
+ * behind this. Autoplay respects the player's Dialogue preference, which
+ * until recently did not exist: every beat in both front ends spoke
+ * aloud on arrival and muting the ambience and the theme still left the
+ * cast talking. Muting only suppresses autoplay; pressing the button
+ * always plays, so turning it off means "stop talking at me", not
+ * "never let me hear this line". Visible even if a previous src failed to load (we just
  * dim it) so one transient hiccup doesn't nuke audio for the rest of
  * the chapter. Resets the failure state whenever the src changes so
  * each new line gets a clean attempt.
@@ -26,6 +32,7 @@ export function AudioButton({
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [failed, setFailed] = useState(false);
+  const mutedVoices = useMuted("voices");
 
   // Reset the failure flag and stop the old clip whenever the src
   // changes. Without this, one bad load would hide the button for the
@@ -45,13 +52,13 @@ export function AudioButton({
   }, [src]);
 
   useEffect(() => {
-    if (!src || !autoPlay || failed) return;
+    if (!src || !autoPlay || failed || mutedVoices) return;
     const a = audioRef.current;
     if (!a) return;
     // Browsers block autoplay until the user has interacted with the
     // page. Catch silently so the button is still clickable.
     a.play().catch(() => {});
-  }, [src, autoPlay, failed]);
+  }, [src, autoPlay, failed, mutedVoices]);
 
   // No src = nothing to render. We render even when failed so the
   // user sees the button (dimmed) instead of audio quietly vanishing.

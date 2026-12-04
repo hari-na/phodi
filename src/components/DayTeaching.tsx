@@ -171,6 +171,109 @@ function Panel({
 
 /* -------------------------------------------------------------------------- */
 
+function Stat({
+  label,
+  value,
+  sub,
+}: {
+  label: string;
+  value: string;
+  sub?: string;
+}) {
+  return (
+    <div className="rounded-md border border-cream/10 bg-ink-soft px-4 py-4">
+      <p className="text-[10px] uppercase tracking-[0.18em] text-cream-dim">
+        {label}
+      </p>
+      <p className="serif mt-1.5 text-2xl text-cream">{value}</p>
+      {sub && <p className="mt-0.5 text-[10px] italic text-cream-dim">{sub}</p>}
+    </div>
+  );
+}
+
+/**
+ * The day's numbers, the same way on both surfaces, with the words that
+ * say what they are.
+ *
+ * The reader printed "FLUENCY 5 · VIBES 5 · TOTAL RUN 13 + 11" and the
+ * city printed "FLUENCY 3 · VIBES 4 · RUN 15" from the same run state:
+ * two formats, no legend saying which half of "13 + 11" was which, and
+ * nothing anywhere defining a Vibe. Day 1 ended on a bare "5" with no
+ * denominator, so a player who had in fact picked perfectly had no way
+ * to know it.
+ *
+ * The ceiling comes from the pick records, which already carry the
+ * best-scoring option of every beat the player answered. That is the
+ * day's own maximum rather than a fixed cutoff, which matters: the best
+ * run of Day 23 is worth 10 points and the best run of Day 29 is worth
+ * 25.
+ */
+export function ScoreRow({
+  fluency,
+  vibes,
+  hintCost,
+  speechBonus,
+  spokenCount,
+  picks,
+  runFluency,
+  runVibes,
+}: {
+  fluency: number;
+  vibes: number;
+  hintCost: number;
+  speechBonus: number;
+  spokenCount?: number;
+  picks: ChoicePickRecord[];
+  runFluency: number | null;
+  runVibes: number | null;
+}) {
+  const netF = fluency + speechBonus - hintCost;
+  const today = netF + vibes;
+  const ceiling = picks.reduce((sum, p) => sum + p.bestScore, 0);
+
+  const fluencyNote = [
+    speechBonus > 0 ? `+${speechBonus} spoken` : null,
+    hintCost > 0 ? `-${hintCost} hints` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
+
+  return (
+    <div className="w-full">
+      <div className="grid grid-cols-3 gap-3">
+        <Stat
+          label="Fluency"
+          value={String(netF)}
+          sub={fluencyNote || "Right words"}
+        />
+        <Stat label="Vibes" value={String(vibes)} sub="Right way to say them" />
+        <Stat
+          label="Today"
+          value={ceiling > 0 ? `${today} / ${ceiling}` : String(today)}
+          sub={ceiling > 0 ? "of what today was worth" : undefined}
+        />
+      </div>
+      {runFluency !== null && runVibes !== null && (
+        <p className="mt-2 text-center text-[10px] uppercase tracking-[0.14em] text-cream-dim">
+          Run so far: {runFluency + runVibes}
+          <span className="normal-case tracking-normal">
+            {" "}
+            ({runFluency} fluency, {runVibes} vibes)
+          </span>
+          {spokenCount ? (
+            <span className="normal-case tracking-normal">
+              {" · "}
+              {spokenCount} line{spokenCount === 1 ? "" : "s"} spoken aloud
+            </span>
+          ) : null}
+        </p>
+      )}
+    </div>
+  );
+}
+
+/* -------------------------------------------------------------------------- */
+
 function WhatStuck({ flags }: { flags: string[] }) {
   const labels = glossFlags(flags);
   if (labels.length === 0) return null;
