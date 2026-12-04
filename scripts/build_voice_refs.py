@@ -17,11 +17,11 @@ transcript sitting next to it in the chapter JSON.
 
 What it picks
 -------------
-One clip per speaker, 2.5-12s (the window F5-style models want), scored to
-prefer a code-switched line, then the longest text, because the reference
-is what teaches the clone both halves of this cast's register. Clips are
-copied whole: trimming would break the transcript/audio match the model
-depends on.
+One clip per speaker, scored to prefer a duration the model actually asks
+for, then a code-switched line, then the longest text, because the
+reference is what teaches the clone both halves of this cast's register.
+Clips are copied whole: trimming would break the transcript/audio match
+the model depends on.
 
 Output: build/voice-refs/<speaker_id>.wav plus manifest.json, which is the
 only thing the GPU box needs besides the chapter content.
@@ -43,9 +43,14 @@ CHAPTERS = os.path.join(ROOT, "content", "kn", "chapters", "*.json")
 VOICES = os.path.join(ROOT, "content", "kn", "voices.json")
 OUT = os.path.join(ROOT, "build", "voice-refs")
 
-# The window F5-TTS and IndicF5 ask for. Below it the clone has too little
-# to go on; above it, quality drops and inference slows.
-MIN_S, MAX_S = 2.5, 12.0
+# IndicF5's own card asks for 3-10s: below it the clone has too little to
+# go on, above it quality drops and inference slows. Two speakers have no
+# clip in that range at all (narrator has 3 lines, ravi_auto 4), so rather
+# than leave them with no voice we fall back to a wider window and let the
+# scoring prefer anything inside the good one. Measured: 17 of 19 land in
+# PREFER, the other two in FALLBACK.
+PREFER_S = (3.0, 10.0)
+FALLBACK_S = (2.5, 12.0)
 
 KANNADA = re.compile(r"[\u0C80-\u0CFF]")
 LATIN = re.compile(r"[A-Za-z]")
@@ -76,10 +81,11 @@ def main() -> None:
             if not os.path.exists(src):
                 continue
             dur = duration(src)
-            if dur is None or not (MIN_S <= dur <= MAX_S):
+            if dur is None or not (FALLBACK_S[0] <= dur <= FALLBACK_S[1]):
                 continue
+            ideal = PREFER_S[0] <= dur <= PREFER_S[1]
             mixed = bool(KANNADA.search(native) and LATIN.search(native))
-            score = (mixed, len(native))
+            score = (ideal, mixed, len(native))
             sid = beat["speakerId"]
             if sid not in best or score > best[sid]["score"]:
                 best[sid] = {
@@ -93,6 +99,7 @@ def main() -> None:
                     "ref_text": native,
                     "ref_translit": beat.get("translit"),
                     "seconds": round(dur, 2),
+                    "ideal_length": ideal,
                     "code_switched": mixed,
                     "source": audio,
                     "chapter": os.path.basename(f),
@@ -114,7 +121,8 @@ def main() -> None:
             "Reference clips for zero-shot voice cloning. ref_text matches "
             "its clip word for word; keep them together."
         ),
-        "window_seconds": [MIN_S, MAX_S],
+        "preferred_window_seconds": list(PREFER_S),
+        "fallback_window_seconds": list(FALLBACK_S),
         "speakers": entries,
     }
     with open(os.path.join(OUT, "manifest.json"), "w", encoding="utf-8", newline="\n") as fh:
@@ -122,8 +130,13 @@ def main() -> None:
         fh.write("\n")
 
     mixed = sum(1 for e in entries if e["code_switched"])
+    ideal = sum(1 for e in entries if e["ideal_length"])
     print(f"wrote {len(entries)} references to {os.path.relpath(OUT, ROOT)}")
     print(f"  code-switched references: {mixed}/{len(entries)}")
+    print(f"  inside {PREFER_S[0]}-{PREFER_S[1]}s: {ideal}/{len(entries)}")
+    for e in entries:
+        if not e["ideal_length"]:
+            print(f"    outside it: {e['speakerId']} at {e['seconds']}s")
     if missing:
         print(f"  NO reference in window: {', '.join(missing)}", file=sys.stderr)
         sys.exit(1)
