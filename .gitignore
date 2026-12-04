@@ -17,3 +17,6 @@ __pycache__/
 public/audio/
 tsconfig.tsbuildinfo
 models/
+
+# generated voice-cloning reference pack (audio, large)
+build/
