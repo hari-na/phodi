@@ -413,15 +413,28 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
           type="button"
           aria-keyshortcuts="V"
           aria-describedby={statusId}
+          /*
+           * Capture the pointer for the whole hold. Without it a finger
+           * that drifts a few pixels off a 10px-tall button fires
+           * pointerleave, which ended the recording mid-word - on the one
+           * control in the app that a phone user has to hold down. With
+           * capture, pointerup lands here wherever the finger has got to,
+           * and pointerleave is not needed at all.
+           */
           onPointerDown={(e) => {
             e.preventDefault();
+            try {
+              e.currentTarget.setPointerCapture(e.pointerId);
+            } catch {
+              /* Safari refuses capture on some synthetic events. */
+            }
             void beginListening();
           }}
           onPointerUp={(e) => {
             e.preventDefault();
             if (utteranceRef.current) void finishRef.current();
           }}
-          onPointerLeave={() => {
+          onPointerCancel={() => {
             if (utteranceRef.current) void finishRef.current();
           }}
           /*
@@ -447,14 +460,19 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
           }}
           aria-disabled={mic.kind === "thinking"}
           className={cn(
-            "flex items-center gap-2 rounded-sm border px-3 py-2 text-[10px] uppercase tracking-[0.12em] transition",
+            // touch-none and select-none: a hold on a phone was also a
+            // scroll gesture and a text selection.
+            "flex min-h-[2.75rem] touch-none select-none items-center gap-2 rounded-sm border px-4 py-2 text-[11px] uppercase tracking-[0.12em] transition",
             listening
               ? "border-accent bg-accent/20 text-accent"
               : "border-cream/25 bg-ink-soft text-cream-muted hover:border-accent/50 hover:text-accent",
             mic.kind === "thinking" && "opacity-60"
           )}
         >
-          <Key tone={listening ? "accent" : "default"}>V</Key>
+          {/* No point advertising a keyboard shortcut on a phone. */}
+          <span className="hidden sm:inline-flex">
+            <Key tone={listening ? "accent" : "default"}>V</Key>
+          </span>
           <span className={cn(mic.kind === "listening" && "mic-pulse")}>
             {label}
           </span>

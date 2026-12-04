@@ -44,12 +44,42 @@ const ARROWS = {
  *
  * Owns everything the engine deliberately does not: which chapter is live
  * today, what the dialogue box says, the first-run coaching, and the
- * on-screen pad for phones. The canvas is a fixed 320x180 backing store
- * stretched by CSS, so the pixel grid stays honest at any window size.
+ * on-screen pad for phones. The canvas backing store is a whole number of
+ * world pixels stretched by CSS, so the pixel grid stays honest at any
+ * window size - but which number depends on the shape of the window, see
+ * PORTRAIT_VIEW.
  */
+
+/**
+ * The camera window, in world pixels.
+ *
+ * The landscape pair is 16:9 and that is right on a laptop. On a 375x812
+ * phone held upright it rendered 359x202 CSS px starting 228px down the
+ * page: a quarter of the viewport was the game, the rest black above and
+ * buttons below, and the dead-end banner wrapped to two lines across the
+ * strip. Portrait gets a taller window of the same street instead. The
+ * tile grid is 16px, so both pairs are exact multiples and the art still
+ * lands on whole pixels.
+ */
+const PORTRAIT_VIEW = { w: 224, h: 288 } as const;
+const LANDSCAPE_VIEW = { w: VIEW_W, h: VIEW_H } as const;
 export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const gameRef = useRef<CityGame | null>(null);
+
+  /*
+   * Decided on the client, after mount, because the server has no window
+   * to measure. Landscape until then, which is what every desktop gets
+   * and what the first paint of a phone shows for one frame.
+   */
+  const [view, setView] = useState<{ w: number; h: number }>(LANDSCAPE_VIEW);
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px) and (orientation: portrait)");
+    const apply = () => setView(mq.matches ? PORTRAIT_VIEW : LANDSCAPE_VIEW);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
 
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [dialogue, setDialogue] = useState<OpenDialogue | null>(null);
@@ -160,10 +190,15 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const game = new CityGame(canvas, map, {
-      onPrompt: setPrompt,
-      onInteract: (entity) => interactRef.current(entity),
-    });
+    const game = new CityGame(
+      canvas,
+      map,
+      {
+        onPrompt: setPrompt,
+        onInteract: (entity) => interactRef.current(entity),
+      },
+      view
+    );
     gameRef.current = game;
     game.start();
     if (process.env.NODE_ENV !== "production") {
@@ -173,7 +208,7 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
       game.stop();
       gameRef.current = null;
     };
-  }, [map]);
+  }, [map, view]);
 
   /* Light up whoever is holding today's chapter. --------------------- */
   useEffect(() => {
@@ -260,9 +295,34 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
   const pad = (x: number, y: number) => () =>
     gameRef.current?.getInput().setTouchAxis(x, y);
 
+  /*
+   * The street said nothing to a screen reader. The canvas has a name and
+   * a role now, but a name is static: who you are standing next to, what
+   * they just said and whether the day is over all happen inside a
+   * bitmap. Say them here, once each, as they change.
+   */
+  const announcement = dialogue
+    ? [
+        dialogue.entity.label,
+        dialogue.chapterTitle
+          ? `wants to talk. Day ${dialogue.chapterDay}: ${dialogue.chapterTitle}.`
+          : "says:",
+        dialogue.line?.en ?? "",
+      ]
+        .filter(Boolean)
+        .join(" ")
+    : prompt
+    ? `${prompt.label} is within reach. Press space to talk.`
+    : todayGiver
+    ? `Walking Indiranagar. Looking for ${todayGiver.label}.`
+    : "Walking Indiranagar.";
+
   return (
     <div className="flex min-h-screen flex-col bg-[#070706]">
       <ThemeMusic />
+      <p aria-live="polite" className="sr-only">
+        {announcement}
+      </p>
       {/* Top bar ---------------------------------------------------- */}
       <header className="flex items-center justify-between gap-3 px-4 py-3">
         <Link
@@ -283,7 +343,7 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
       <div className="relative flex flex-1 items-center justify-center px-2 pb-4">
         <div
           className="relative w-full max-w-[1120px]"
-          style={{ aspectRatio: `${VIEW_W} / ${VIEW_H}` }}
+          style={{ aspectRatio: `${view.w} / ${view.h}` }}
         >
           {/*
             * The canvas had no role, no name and empty fallback
@@ -295,8 +355,8 @@ export function CityCanvas({ doc, langCode, voiceProfiles }: Props) {
             */}
           <canvas
             ref={canvasRef}
-            width={VIEW_W}
-            height={VIEW_H}
+            width={view.w}
+            height={view.h}
             role="img"
             aria-label="Indiranagar street, seen from above. The line below says who you are looking for."
             className="h-full w-full rounded-sm border border-cream/10"

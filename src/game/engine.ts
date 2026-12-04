@@ -99,6 +99,16 @@ export class CityGame {
   private camX = 0;
   private camY = 0;
 
+  /**
+   * Camera viewport in world pixels. A 16:9 letterbox rendered 359x202
+   * on a 375x812 phone held upright: a quarter of the screen was the
+   * game and the rest was black above and buttons below. The caller
+   * hands us a taller window in portrait instead, so these are no
+   * longer the module constants.
+   */
+  private vw = VIEW_W;
+  private vh = VIEW_H;
+
   private actors: Actor[] = [];
   private prompt: Prompt | null = null;
   /** Entity ids whose chapter is currently available. */
@@ -108,10 +118,13 @@ export class CityGame {
   constructor(
     private canvas: HTMLCanvasElement,
     private map: LoadedMap,
-    private cb: GameCallbacks
+    private cb: GameCallbacks,
+    view: { w: number; h: number } = { w: VIEW_W, h: VIEW_H }
   ) {
-    canvas.width = VIEW_W;
-    canvas.height = VIEW_H;
+    this.vw = Math.max(1, Math.round(view.w));
+    this.vh = Math.max(1, Math.round(view.h));
+    canvas.width = this.vw;
+    canvas.height = this.vh;
     const ctx = canvas.getContext("2d");
     if (!ctx) throw new Error("2d context unavailable");
     ctx.imageSmoothingEnabled = false;
@@ -345,13 +358,13 @@ export class CityGame {
   /* ---------------------------------------------------------------- */
 
   private targetCamera(): [number, number] {
-    const cx = this.px + TILE / 2 - VIEW_W / 2;
-    const cy = this.py + TILE / 2 - VIEW_H / 2;
-    const maxX = Math.max(0, this.map.pixelWidth - VIEW_W);
-    const maxY = Math.max(0, this.map.pixelHeight - VIEW_H);
+    const cx = this.px + TILE / 2 - this.vw / 2;
+    const cy = this.py + TILE / 2 - this.vh / 2;
+    const maxX = Math.max(0, this.map.pixelWidth - this.vw);
+    const maxY = Math.max(0, this.map.pixelHeight - this.vh);
     return [
-      this.map.pixelWidth <= VIEW_W ? (this.map.pixelWidth - VIEW_W) / 2 : Math.max(0, Math.min(maxX, cx)),
-      this.map.pixelHeight <= VIEW_H ? (this.map.pixelHeight - VIEW_H) / 2 : Math.max(0, Math.min(maxY, cy)),
+      this.map.pixelWidth <= this.vw ? (this.map.pixelWidth - this.vw) / 2 : Math.max(0, Math.min(maxX, cx)),
+      this.map.pixelHeight <= this.vh ? (this.map.pixelHeight - this.vh) / 2 : Math.max(0, Math.min(maxY, cy)),
     ];
   }
 
@@ -382,12 +395,12 @@ export class CityGame {
     const oy = Math.round(this.camY);
 
     c.fillStyle = P.void;
-    c.fillRect(0, 0, VIEW_W, VIEW_H);
+    c.fillRect(0, 0, this.vw, this.vh);
 
     const x0 = Math.max(0, Math.floor(ox / TILE));
     const y0 = Math.max(0, Math.floor(oy / TILE));
-    const x1 = Math.min(this.map.width - 1, Math.floor((ox + VIEW_W) / TILE));
-    const y1 = Math.min(this.map.height - 1, Math.floor((oy + VIEW_H) / TILE));
+    const x1 = Math.min(this.map.width - 1, Math.floor((ox + this.vw) / TILE));
+    const y1 = Math.min(this.map.height - 1, Math.floor((oy + this.vh) / TILE));
 
     /* ground ------------------------------------------------------- */
     for (let ty = y0; ty <= y1; ty++) {
@@ -467,7 +480,7 @@ export class CityGame {
     if (tint && tint.alpha > 0) {
       c.globalAlpha = tint.alpha;
       c.fillStyle = tint.color;
-      c.fillRect(0, 0, VIEW_W, VIEW_H);
+      c.fillRect(0, 0, this.vw, this.vh);
       c.globalAlpha = 1;
     }
 
@@ -482,10 +495,10 @@ export class CityGame {
     for (let band = 0; band < 3; band++) {
       c.globalAlpha = 0.22 - band * 0.06;
       const inset = band * 2;
-      c.fillRect(0, inset, VIEW_W, 2);
-      c.fillRect(0, VIEW_H - inset - 2, VIEW_W, 2);
-      c.fillRect(inset, 0, 2, VIEW_H);
-      c.fillRect(VIEW_W - inset - 2, 0, 2, VIEW_H);
+      c.fillRect(0, inset, this.vw, 2);
+      c.fillRect(0, this.vh - inset - 2, this.vw, 2);
+      c.fillRect(inset, 0, 2, this.vh);
+      c.fillRect(this.vw - inset - 2, 0, 2, this.vh);
     }
     c.globalAlpha = 1;
   }

@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { cn } from "@/lib/utils";
 import type {
   Chapter,
@@ -52,10 +51,11 @@ interface Props {
 }
 
 export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
-  const router = useRouter();
   const [profile, setProfile] = useState<PlayerProfile | null>(null);
   const [runBeforeChapter, setRunBeforeChapter] = useState<RunState | null>(null);
   const [artStyle, setArtStyle] = useState<ArtStylePreference>("painterly");
+  /** Set when this day is ahead of where the run actually is. */
+  const [blockedAt, setBlockedAt] = useState<number | null>(null);
 
   // Scoring, branching and completion all live in the shared hook, so this
   // page and the in-world dialogue box in the city play a chapter the same
@@ -89,9 +89,15 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
     // URL (bookmark, share link, manual edit), bounce them back to the
     // chapter they're actually allowed to enter. Replays of past days are
     // fine — they're reading their own history.
+    /*
+     * This used to be a silent router.replace to /kn. A bookmark or a
+     * shared link to a later day bounced the player to the course page
+     * with no explanation of what had happened or why, which reads as a
+     * broken link rather than a locked door. Say it instead.
+     */
     const allowedDay = currentDayFor(r);
     if (chapter.day > allowedDay) {
-      router.replace(`/${langCode}`);
+      setBlockedAt(allowedDay);
       return;
     }
 
@@ -100,7 +106,7 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
     }
     window.addEventListener("storage", onStorage);
     return () => window.removeEventListener("storage", onStorage);
-  }, [chapter.day, langCode, router]);
+  }, [chapter.day]);
 
   // Compute the next chapter (by day order) so the scorecard can chain.
   const nextChapter = useMemo(() => {
@@ -186,6 +192,47 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
    * the mic row's. Nothing moves focus, so without this the player
    * presses Continue and hears nothing at all.
    */
+  /*
+   * What you are answering, kept on screen while you answer it.
+   *
+   * The reader replaced the NPC's line with the reply buttons, so the
+   * sentence the player is responding to vanished at the exact moment
+   * they needed it, and neither front end has a backscroll. The city has
+   * always kept its dialogue box in place; this gives the reader the same
+   * courtesy, quieter, above the prompt.
+   */
+  const answering = useMemo(() => {
+    if (!beat || beat.kind !== "choice") return null;
+    for (let i = beatIdx - 1; i >= 0; i--) {
+      const b = chapter.beats[i];
+      if (b.kind === "npc") return { line: b, idx: i };
+    }
+    return null;
+  }, [beat, beatIdx, chapter.beats]);
+
+  if (blockedAt !== null) {
+    return (
+      <main className="relative z-10 mx-auto max-w-lg px-6 py-20">
+        <p className="text-xs uppercase tracking-[0.2em] text-cream-dim">
+          Not yet
+        </p>
+        <h1 className="serif mt-3 text-3xl text-cream">
+          Day {chapter.day} is further along than you are.
+        </h1>
+        <p className="mt-4 text-sm leading-relaxed text-cream-muted">
+          The thirty days run in order, because each one leans on the one
+          before it. You are on Day {blockedAt}.
+        </p>
+        <Link
+          href={`/${langCode}`}
+          className="mt-8 inline-block rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-accent-deep"
+        >
+          Go to Day {blockedAt} &rarr;
+        </Link>
+      </main>
+    );
+  }
+
   const announcement = done
     ? `Day ${chapter.day} complete. ${chapter.title}.`
     : beat?.kind === "npc"
@@ -205,7 +252,13 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
         {announcement}
       </p>
       <main className="relative z-10 mx-auto max-w-2xl px-6 py-10">
-        <div className="mb-6 flex items-center justify-between gap-3">
+        {/*
+          * The header had no scrim while the beat column below it did, so
+          * on a bright chapter backdrop (Day 2's deity calendar, Day 11 in
+          * Comic) the day pill and the score line washed out to
+          * near-invisible. Same panel treatment, lighter.
+          */}
+        <div className="mb-6 flex items-center justify-between gap-3 rounded-md bg-ink/75 px-3 py-2 backdrop-blur-[2px]">
           {/*
             * Leaving mid-day throws the day away: `useChapterRun` keeps
             * beatIdx in state with no persistence and only records the
@@ -259,7 +312,7 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
         </div>
 
         {!done && beatIdx === 0 && (
-          <div className="mb-8">
+          <div className="mb-8 rounded-lg bg-ink/75 p-5 backdrop-blur-[2px]">
             <p className="text-xs uppercase tracking-[0.2em] text-cream-dim">
               Day {chapter.day} · Tier {tier}
             </p>
@@ -279,11 +332,17 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
                 <span className="text-accent">{runBeforeChapter.totalVibes} vibes</span>
               </p>
             )}
-            {tier > 1 && (
-              <p className="mt-3 text-xs italic text-cream-dim">
-                English meanings hidden by default in tier {tier}. Tap "Show meaning" if you need it — but it costs Fluency.
-              </p>
-            )}
+            {/*
+              * "TIER 1" was on screen from the first frame of the game and
+              * the only sentence explaining what a tier is rendered on
+              * Tier 2 and above. Say it on every day, including the ones
+              * where the answer is "nothing is hidden from you yet".
+              */}
+            <p className="mt-3 text-xs italic leading-relaxed text-cream-dim">
+              {tier === 1
+                ? "Tier 1: every line comes with its English. The tiers take that away later, a little at a time."
+                : `Tier ${tier}: the English is hidden until you ask for it, and asking costs ${HINT_COST} fluency. The Kannada and its reading always stay.`}
+            </p>
           </div>
         )}
 
@@ -318,6 +377,15 @@ export function ChapterPlayer({ chapter, voiceProfiles, langCode }: Props) {
               beatIdx={beatIdx}
               chapterId={chapter.id}
               onChoose={applyChoice}
+              answering={
+                answering
+                  ? {
+                      line: answering.line,
+                      profile: profilesById[answering.line.speakerId],
+                      showEnglish: tier === 1 || isRevealed(answering.idx),
+                    }
+                  : null
+              }
               onSpeak={(index, accuracy, heard) =>
                 applyChoice(beat.choices[index], index, "spoken", {
                   accuracy,
@@ -390,15 +458,35 @@ function NpcBeatView({
             <PhoneticText text={beat.native} className="font-kn" />
           </p>
           <p className="mt-2 text-sm italic text-cream-dim">{beat.translit}</p>
+          {/*
+            * This was a 16px-tall caption in #8A8678 with no border and no
+            * background: below every minimum target size, and it read as a
+            * label rather than a control. Revealing also gave no feedback
+            * that two points had just left, so the only place the player
+            * learned about the charge was a "-2 hints" sub-label at the end
+            * of the day. Make it a button, and say what it cost where it
+            * cost it.
+            */}
           {showEnglish ? (
-            <p className="mt-4 text-sm text-cream-muted">{withName(beat.en, playerName)}</p>
+            <div className="mt-4">
+              <p className="text-sm text-cream-muted">
+                {withName(beat.en, playerName)}
+              </p>
+              {revealed && (
+                <p className="mt-1 text-[0.65rem] uppercase tracking-[0.14em] text-bad">
+                  &minus;{HINT_COST} fluency
+                </p>
+              )}
+            </div>
           ) : (
             <button
               onClick={onReveal}
-              className="mt-4 text-xs uppercase tracking-[0.18em] text-cream-dim transition hover:text-accent"
-              title={`Reveals the English meaning. Costs ${HINT_COST} Fluency.`}
+              className="mt-4 inline-flex min-h-[2.5rem] items-center gap-2 rounded-md border border-cream/25 bg-ink-soft px-4 py-2 text-xs uppercase tracking-[0.14em] text-cream-muted transition hover:border-accent/50 hover:text-cream"
             >
-              Show meaning · −{HINT_COST} fluency
+              Show meaning
+              <span className="rounded-sm border border-cream/20 px-1.5 py-0.5 text-[0.6rem] normal-case tracking-normal text-cream-dim">
+                costs {HINT_COST} fluency
+              </span>
             </button>
           )}
         </div>
@@ -407,7 +495,13 @@ function NpcBeatView({
 
       <SpeakRow target={{ kind: "practice", line: beat }} />
 
-      <div className="mt-4 flex items-center gap-3">
+      {/*
+        * At 1024x768 the Continue button's rect was y:780 on the first
+        * beat of a chapter: offscreen, with no scroll cue. Sticky keeps it
+        * on the last line of the panel when the panel fits and pins it to
+        * the bottom of the viewport when it does not.
+        */}
+      <div className="sticky bottom-2 mt-4 flex items-center gap-3 rounded-md bg-ink/85 py-2 backdrop-blur-[2px]">
         <button
           onClick={onAdvance}
           className="self-start rounded-md bg-accent px-5 py-2.5 text-sm font-medium text-ink transition hover:bg-accent-deep"
@@ -428,6 +522,7 @@ function ChoiceBeatView({
   chapterId,
   onChoose,
   onSpeak,
+  answering,
   playerName,
 }: {
   beat: PlayerChoiceBeat;
@@ -435,6 +530,12 @@ function ChoiceBeatView({
   chapterId: string;
   onChoose: (c: PlayerChoice, choiceIdx: number) => void;
   onSpeak: (index: number, accuracy: number, heard: string) => void;
+  /** The NPC line this beat is a reply to, so it stays readable. */
+  answering: {
+    line: NpcLine;
+    profile?: VoiceProfile;
+    showEnglish: boolean;
+  } | null;
   playerName: string;
 }) {
   const [spokenIdx, setSpokenIdx] = useState<number | null>(null);
@@ -505,6 +606,29 @@ function ChoiceBeatView({
 
   return (
     <div className="flex flex-col gap-5">
+      {answering && (
+        <div className="border-l-2 border-cream/20 pl-4">
+          <p className="text-[0.65rem] uppercase tracking-[0.18em] text-cream-dim">
+            {answering.profile ? `${answering.profile.name} said` : "Just now"}
+          </p>
+          <p
+            lang="kn"
+            className="font-kn mt-1 text-base leading-snug text-cream-muted"
+          >
+            {answering.line.native}
+          </p>
+          {answering.line.translit && (
+            <p className="mt-0.5 text-xs italic text-cream-dim">
+              {answering.line.translit}
+            </p>
+          )}
+          {answering.showEnglish && (
+            <p className="mt-1 text-xs text-cream-dim">
+              {withName(answering.line.en, playerName)}
+            </p>
+          )}
+        </div>
+      )}
       {beat.prompt && (
         <p className="text-xs uppercase tracking-[0.2em] text-cream-dim">
           {beat.prompt}
