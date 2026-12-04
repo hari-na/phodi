@@ -117,6 +117,20 @@ export interface PlayerChoice {
      */
     affection?: Record<string, number>;
   };
+  /**
+   * Why this line lands, or stings, in one or two sentences.
+   *
+   * The end-of-day debrief used to show the better line and a point
+   * delta and stop there, which tells a learner that they lost and not
+   * what to do differently. Linking a lesson instead is not an option:
+   * the course has one lesson in it, greetings, and all thirty chapters
+   * name that one. So the teaching is authored here, on the option it
+   * belongs to, and read by components/DayTeaching.
+   *
+   * Set on the best-scoring option of every choice beat. Name the word
+   * or the social move that does the work; do not restate the line.
+   */
+  why?: string;
   /** Optional tag the chapter branches on. */
   setFlag?: string;
   /** The next beat after this choice. Defaults to "advance to next beat". */

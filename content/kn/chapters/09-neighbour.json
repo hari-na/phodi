@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "ಮ್ಯಾಡಮ್ is right for a neighbour you have just met. ಇದು ಏನು is the warm response, because it treats the food as the point."
         },
         {
           "en": "Oh, thank you so much. You really didn't have to.",
@@ -77,7 +78,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "She noticed your accent and said so kindly. ಹೊಸಬ, 'I'm new', accepts that instead of defending it."
         },
         {
           "en": "I just moved here for work.",
@@ -119,7 +121,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "invited_padma"
+          "setFlag": "invited_padma",
+          "why": "She offered help. Inviting her for a meal makes it mutual instead of leaving you owing her."
         },
         {
           "en": "Thank you so much again.",

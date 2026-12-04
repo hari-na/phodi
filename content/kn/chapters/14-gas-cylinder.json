@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "ಸಾಧ್ಯವಾ, 'is it possible', asks instead of demanding. At 8:45pm with the depot closing, that is the only version of this call that works."
         },
         {
           "en": "Hi, my gas cylinder is empty and I need a delivery.",
@@ -71,7 +72,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "knew_connection_number"
+          "setFlag": "knew_connection_number",
+          "why": "The connection number is the thing he needs and nobody ever has ready. Giving it unasked is why his next line is warm."
         },
         {
           "native": "Indiranagar 3rd Cross, ಸಾರ್. ಪ್ಲೀಸ್.",
@@ -113,7 +115,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "thanked_gas_uncle"
+          "setFlag": "thanked_gas_uncle",
+          "why": "ನೀವು save ಮಾಡಿದ್ರಿ is bigger than thanks. He stayed past closing; say so."
         },
         {
           "en": "Thanks a lot.",

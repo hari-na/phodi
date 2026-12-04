@@ -47,7 +47,8 @@
               "mom": 2
             }
           },
-          "setFlag": "warmth_with_mom"
+          "setFlag": "warmth_with_mom",
+          "why": "With your own mother the honest, slightly guilty line lands better than the competent one. She did not ring for a status report."
         }
       ]
     },
@@ -74,7 +75,8 @@
               "mom": 2
             }
           },
-          "setFlag": "shared_about_cook"
+          "setFlag": "shared_about_cook",
+          "why": "The cook's daughter is the detail that makes it a real answer. Your mother is asking whether you have people, not whether you have furniture."
         },
         {
           "en": "All fine. Hectic. Promise I'll send pictures.",
@@ -119,7 +121,8 @@
               "anika": 2
             }
           },
-          "setFlag": "told_mom_about_anika"
+          "setFlag": "told_mom_about_anika",
+          "why": "Telling her, and using Anika's name. 'Maybe' and then the name is how you say it without making it an announcement."
         },
         {
           "en": "Working too much for that, Amma.",

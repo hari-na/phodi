@@ -32,7 +32,8 @@
               "anika": 3
             }
           },
-          "setFlag": "told_anika_about_offer"
+          "setFlag": "told_anika_about_offer",
+          "why": "Telling her about the offer before she asks, and saying you have not decided. ಇನ್ನು decide ಮಾಡಿಲ್ಲ is the honest half."
         },
         {
           "en": "I've been meaning to tell you something. Old company in my hometown sent an offer.",
@@ -92,7 +93,8 @@
             "affection": {
               "anika": 2
             }
-          }
+          },
+          "why": "ಎಲ್ಲ familiar, said twice: once as the reason to go, once as the reason not to. She asked about salary and got the real answer."
         },
         {
           "en": "Twice this. But it's home. Small town. Comfortable.",
@@ -131,7 +133,8 @@
               "anika": 3
             }
           },
-          "setFlag": "promised_decision"
+          "setFlag": "promised_decision",
+          "why": "ತುಂಬಾ ದೊಡ್ಡ variable takes her own word and corrects the size of it. Naming tomorrow morning turns it into a commitment."
         },
         {
           "en": "You're more than a variable, Anika. I'll decide tomorrow.",

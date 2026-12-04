@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "ಬನ್ನಿ invites her in. Then days, frequency, and ಯಾವ days ಆಗುತ್ತೆ, which asks what suits her rather than telling her."
         },
         {
           "en": "Yes, hi, come in. I need cooking three times a week.",
@@ -60,7 +61,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "Accepting her rate without a counter is the whole move. Then you ask about the food, which is the part you two actually need to settle."
         },
         {
           "native": "ಐದು ಸಾವಿರ ಆಗುತ್ತಾ ಆಂಟಿ? ಮೂರು ದಿನ ಮಾತ್ರ.",
@@ -103,7 +105,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "hired_cook"
+          "setFlag": "hired_cook",
+          "why": "Agreeing to the leave before she has to argue for it is what you are being tested on. ತಾನೇ turns the trial week into a question instead of an instruction."
         },
         {
           "en": "Sounds good. Let's start next week.",

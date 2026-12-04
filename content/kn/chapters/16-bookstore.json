@@ -31,7 +31,8 @@
             "affection": {
               "anika": 1
             }
-          }
+          },
+          "why": "She corrected you. Thanking her and saying how new you are turns a correction into a conversation, which is what she was fishing for."
         },
         {
           "en": "Oh — thanks. I'm learning. Slowly.",
@@ -90,7 +91,8 @@
               "anika": 1
             }
           },
-          "setFlag": "knew_a_writer"
+          "setFlag": "knew_a_writer",
+          "why": "Naming a Kannada writer is worth more than asking for a textbook. It says you are reading the language, not studying it."
         },
         {
           "en": "Honestly, anything that won't make me sound like a tourist.",
@@ -136,7 +138,8 @@
               "anika": 2
             }
           },
-          "setFlag": "met_anika"
+          "setFlag": "met_anika",
+          "why": "Giving your name back unasked is the move. ನಿಮ್ಮ ಜೊತೆ, 'with you', is what makes it an answer rather than an acceptance."
         },
         {
           "en": "Yeah. I'd like that. I'm [you].",

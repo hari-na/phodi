@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 2,
             "vibes": 2
-          }
+          },
+          "why": "ಸಕ್ಕರೆ ಕಡಿಮೆ is an order a regular gives. Saying how you want it is what separates a customer from a tourist."
         },
         {
           "native": "ಹೌದು.",
@@ -80,7 +81,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "told_anna_engineer"
+          "setFlag": "told_anna_engineer",
+          "why": "ಯಾವ ಊರು is not small talk, it places you. Answering with the work and that you are new invites the next question instead of ending it."
         },
         {
           "native": "ಯಾವುದೋ ಕಡೆಯಿಂದ.",
@@ -142,7 +144,8 @@
             "fluency": 2,
             "vibes": 2
           },
-          "setFlag": "anna_regular"
+          "setFlag": "anna_regular",
+          "why": "ನಾಳೆ ಬರ್ತೀನಿ is how you become a regular. It costs nothing and it is the only line here that buys you anything."
         },
         {
           "en": "(Hand the note over silently)",

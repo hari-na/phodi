@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "ಪರವಾಗಿಲ್ಲ before you know what she wants. She said she was embarrassed, so remove that first and ask second."
         },
         {
           "en": "Aunty, please — what's going on?",
@@ -61,7 +62,8 @@
             "fluency": 3,
             "vibes": 4
           },
-          "setFlag": "advanced_cook_salary"
+          "setFlag": "advanced_cook_salary",
+          "why": "ಆಗುತ್ತೆ, with no questions and no conditions, and then asking whether she needs more. The speed is the kindness."
         },
         {
           "native": "ಸ್ವಲ್ಪ time ಕೊಡಿ ಆಂಟಿ. ATM ಗೆ ಹೋಗಿ ಬರ್ತೀನಿ. ಇಂದು ರಾತ್ರಿ ಆಗುತ್ತಾ?",
@@ -104,7 +106,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 4
-          }
+          },
+          "why": "ಎಲ್ಲರಿಗೂ ಬೇಕು, 'everyone needs it', refuses the debt. Then the dosa lets her stop thanking you."
         },
         {
           "en": "It's fine, aunty. Really. Take care of your kid.",

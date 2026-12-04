@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "Duration and the second symptom, unprompted. A pharmacist here is diagnosing, so ಮೂರು ದಿನ and ಸಣ್ಣ fever are the words that earn you the right tablet."
         },
         {
           "en": "My throat hurts. Bad. Three days.",
@@ -69,7 +70,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "He asked dry or with phlegm. ಒಣಗಿದ ಕೆಮ್ಮು answers it, and ರಾತ್ರಿ ಜಾಸ್ತಿ gives him the detail that changes what he hands you."
         },
         {
           "en": "Dry. Worse when I lie down.",
@@ -101,7 +103,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "Asking what to do if it does not improve shows you will follow the instruction, and gets you the answer you are going to need."
         },
         {
           "en": "Thanks. How much?",

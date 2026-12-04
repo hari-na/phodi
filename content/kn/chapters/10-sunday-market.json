@@ -29,7 +29,8 @@
             "fluency": 3,
             "vibes": 2
           },
-          "setFlag": "bargained"
+          "setFlag": "bargained",
+          "why": "ಸ್ವಲ್ಪ ಜಾಸ್ತಿ ಆಂಟಿ with a number is a real bargain, not a complaint. ಆಂಟಿ is doing as much work here as the number is."
         },
         {
           "native": "ಒಂದು kilo ಕೊಡಿ.",
@@ -72,7 +73,8 @@
             "fluency": 3,
             "vibes": 2
           },
-          "setFlag": "first_market_buy"
+          "setFlag": "first_market_buy",
+          "why": "Taking her final price and then adding chillies is the local move. You stop arguing and buy more, which is what she wanted all along."
         },
         {
           "native": "ಸರಿ ಆಂಟಿ. ಐವತ್ತು.",
@@ -117,7 +119,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "market_regular"
+          "setFlag": "market_regular",
+          "why": "ಪ್ರತಿ ಭಾನುವಾರ ಬರ್ತೀನಿ is the only thing you can offer a vendor that is worth anything. Say it and next week's price is different."
         },
         {
           "en": "Yeah, just moved.",

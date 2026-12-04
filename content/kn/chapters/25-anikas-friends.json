@@ -33,7 +33,8 @@
               "anika": 1
             }
           },
-          "setFlag": "won_divya"
+          "setFlag": "won_divya",
+          "why": "Admitting the accent is bad and claiming ಧೈರ್ಯವಂತ instead. Divya was testing whether you would perform; the list of friends is the answer she cannot argue with."
         },
         {
           "native": "ನಮಸ್ಕಾರ. ಒಂದು chai ಬೇಕು ಪ್ಲೀಸ್.",
@@ -106,7 +107,8 @@
               "divya": 2,
               "anika": 1
             }
-          }
+          },
+          "why": "Taking her joke and extending it is how you join this table. Defending yourself would have been the wrong read of the room."
         },
         {
           "en": "Look, the accent is bad but the timing was good.",

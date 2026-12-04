@@ -42,7 +42,8 @@
               "anika": 5
             }
           },
-          "setFlag": "chose_stay_anika"
+          "setFlag": "chose_stay_anika",
+          "why": "ನೀನು ಮನೆ, 'you are home'. ನೀನು is correct with Anika now, and thirty days have been teaching you when it is not."
         },
         {
           "native": "Anika. ನಾನು ಸ್ವಲ್ಪ ಸಮಯ ಬೇಕು. ಇನ್ನು clear ಇಲ್ಲ — ಆದರೆ ನೀನು ಜೊತೆ ಇರಬೇಕು.",

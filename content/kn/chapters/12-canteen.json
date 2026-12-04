@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "Matching his joke instead of thanking him for it is what a colleague does. The code-switching here is the register, not a mistake."
         },
         {
           "en": "Made it. Barely. Thanks for the dark ale education.",
@@ -71,7 +72,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "asked_about_eeshwari"
+          "setFlag": "asked_about_eeshwari",
+          "why": "He gave you a name. Asking how to act on it, and who to go through, is what turns a tip into something you can use."
         },
         {
           "en": "Got it. I'll keep my head down till probation.",

@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "A watchman wants the flat number and whose place it is. Giving both, after ನಮಸ್ಕಾರ, settles his whole question at once."
         },
         {
           "en": "2A. Just moved in today.",
@@ -80,7 +81,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "ಆಯ್ತು accepts the rules. ತೊಂದರೆ ಆಗಲ್ಲ is the part he is actually asking for."
         },
         {
           "en": "Understood. Thanks.",
@@ -113,7 +115,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "told_lokesh_startup"
+          "setFlag": "told_lokesh_startup",
+          "why": "Answering the company question plainly, and adding that you just joined, gives him something to tell whoever asks next. That is his job."
         },
         {
           "en": "A tech company nearby.",

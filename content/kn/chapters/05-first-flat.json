@@ -49,7 +49,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "noticed_problems"
+          "setFlag": "noticed_problems",
+          "why": "Listing the faults aloud and then asking for the owner moves the conversation past the broker. ಯಾವಾಗ ಬರ್ತಾರೆ is the question he does not want."
         },
         {
           "en": "I'd like to meet the owner first before deciding.",
@@ -93,7 +94,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "walked_first_flat"
+          "setFlag": "walked_first_flat",
+          "why": "ಇದು ಬೇಡ is a complete answer. Asking for another flat in the same breath keeps him working for you instead of sulking."
         },
         {
           "en": "I'll think and let you know tomorrow.",

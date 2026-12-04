@@ -6,12 +6,17 @@ import type { Chapter, PlayerChoice, VoiceProfile } from "@/lib/chapters/types";
 import { useChapterRun } from "@/lib/chapters/useChapterRun";
 import { withName } from "@/lib/chapters/text";
 import { choiceOrder } from "@/lib/chapters/choiceOrder";
-import { netFluency, type RunState } from "@/lib/player";
+import {
+  netFluency,
+  type ChoicePickRecord,
+  type RunState,
+} from "@/lib/player";
 import { HINTS, retireHint } from "@/lib/tutorial";
 import { AudioButton } from "./AudioButton";
 import { PixelPortrait } from "./PixelPortrait";
 import { AdvanceCaret, Key } from "./ui/Key";
 import { SpeakRow, type SpeakTarget } from "./SpeakRow";
+import { TeachingPanels } from "./DayTeaching";
 
 interface Props {
   chapter: Chapter;
@@ -185,6 +190,9 @@ export function CityDialogue({
         hintCost={hintCost}
         speechBonus={speechBonus}
         spokenCount={spoken.length}
+        flags={run.flags}
+        picks={run.pickList}
+        playerName={playerName}
         run={run.finalRun}
         onClose={onClose}
       />
@@ -416,6 +424,9 @@ function DayCard({
   hintCost,
   speechBonus,
   spokenCount,
+  flags,
+  picks,
+  playerName,
   run,
   onClose,
 }: {
@@ -425,6 +436,9 @@ function DayCard({
   hintCost: number;
   speechBonus: number;
   spokenCount: number;
+  flags: string[];
+  picks: ChoicePickRecord[];
+  playerName: string;
   run: RunState | null;
   onClose: () => void;
 }) {
@@ -487,6 +501,22 @@ function DayCard({
           )}
           {run && <Stat label="Run" value={netFluency(run) + run.totalVibes} />}
         </div>
+
+        {/*
+         * Finishing a day on foot used to end here, on three numbers.
+         * Same engine, same chapter, same picks - so the same debrief,
+         * journal and reasons the reader gives. The card already
+         * scrolls, which is what makes this affordable.
+         */}
+        <TeachingPanels
+          chapter={chapter}
+          picks={picks}
+          flags={flags}
+          fluency={fluency}
+          vibes={vibes}
+          hintCost={hintCost}
+          playerName={playerName}
+        />
 
         <button
           onClick={onClose}

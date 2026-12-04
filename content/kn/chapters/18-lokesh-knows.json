@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "ಗೆಳತಿ said plainly, and his name. He was not accusing you, so treating it as gossip between two people is what keeps him on your side."
         },
         {
           "en": "Yeah, Lokesh. A friend.",
@@ -79,7 +80,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "lokesh_on_my_side"
+          "setFlag": "lokesh_on_my_side",
+          "why": "He is doing you a favour and getting nothing for it. ಧನ್ಯವಾದ and careful ಇರ್ತೀನಿ is the only reply that does not waste it."
         },
         {
           "en": "Appreciate the heads-up. Really.",

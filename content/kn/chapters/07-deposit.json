@@ -39,7 +39,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "asked_rent_discount"
+          "setFlag": "asked_rent_discount",
+          "why": "Agree to the thing already settled, then ask for one more. Conceding the advance is exactly what makes the rent question reasonable."
         },
         {
           "native": "ಸಾರ್, ನಾಲ್ಕು ತಿಂಗಳ ಒಪ್ಪಿಗೆ. Sign ಮಾಡ್ತೀನಿ.",
@@ -92,7 +93,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "got_the_flat"
+          "setFlag": "got_the_flat",
+          "why": "Thanking him for the trust rather than the keys is the line that lands. ಒಳ್ಳೆ tenant ಆಗಿರ್ತೀನಿ is a promise an owner remembers."
         },
         {
           "en": "Thank you. I'll sign.",

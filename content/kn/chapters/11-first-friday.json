@@ -38,7 +38,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "Greeting the whole table in Kannada, and crediting Karthik for the introduction, makes you his guest rather than the new joinee."
         },
         {
           "en": "Hey, nice to meet you all.",
@@ -90,7 +91,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "bought_round_friday"
+          "setFlag": "bought_round_friday",
+          "why": "ಮುಂದಿನ round ನನ್ನ answers advice with a gesture. In this room that is the correct reply."
         },
         {
           "en": "Solid advice. Thanks.",

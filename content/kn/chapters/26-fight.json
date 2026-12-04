@@ -32,7 +32,8 @@
               "anika": 3
             }
           },
-          "setFlag": "named_the_truth"
+          "setFlag": "named_the_truth",
+          "why": "ಸ್ವಲ್ಪ performance, ಸ್ವಲ್ಪ real is true, and she can tell. ನನಗೋಸ್ಕರ ಕೂಡ, 'for me too', is the part that answers what she actually asked."
         },
         {
           "en": "Anika that's not fair. I've been trying so hard.",
@@ -85,7 +86,8 @@
               "anika": 3
             }
           },
-          "setFlag": "asked_for_real_talk"
+          "setFlag": "asked_for_real_talk",
+          "why": "ಗೊತ್ತಿಲ್ಲ is allowed here. Asking for a time and a place to talk is what makes it an answer instead of a dodge."
         },
         {
           "en": "I don't know yet. That's the honest answer.",
@@ -136,7 +138,8 @@
               "anika": 2
             }
           },
-          "setFlag": "remembered_pongamia"
+          "setFlag": "remembered_pongamia",
+          "why": "Repeating the tree back to her. She asked ನೆನಪಿದ್ಯಾ to find out whether you were listening in Cubbon Park."
         },
         {
           "en": "Yeah. Sunday.",

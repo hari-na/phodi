@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "Naming who gave you the number is the move. A broker treats a referral differently from a cold call, and Anna's name does that work for you."
         },
         {
           "en": "Hi, calling about the Indiranagar flat.",
@@ -78,7 +79,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "ತುಂಬಾ ಜಾಸ್ತಿ names the problem, then ಆಗುತ್ತಾ asks whether it can be done. You are negotiating, not refusing."
         },
         {
           "native": "Fully furnished ಅಂದ್ರೆ exact ಏನು ಇದೆ ಸಾರ್?",
@@ -142,7 +144,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "setFlag": "asked_for_options"
+          "setFlag": "asked_for_options",
+          "why": "Asking for a second flat is the stronger play, because one option is not a choice. ಒಂದು ಮಾತ್ರ enough ಇಲ್ಲ says so without insulting the first."
         },
         {
           "en": "Let me think about it. I'll call back.",

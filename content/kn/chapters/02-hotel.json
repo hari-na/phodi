@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 2,
             "vibes": 2
-          }
+          },
+          "why": "ಹೌದು answers the question she actually asked. Dropping into English for 'online' is how people here really talk, not a slip."
         },
         {
           "en": "Yes. I have a booking.",
@@ -78,7 +79,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 2
-          }
+          },
+          "why": "ಪರವಾಗಿಲ್ಲ means 'it's alright', and it is what turns a complaint into a request. You still ask her to check, but nobody is being accused."
         },
         {
           "native": "ಪರವಾಗಿಲ್ಲ.",
@@ -130,7 +132,8 @@
           "effects": {
             "fluency": 2,
             "vibes": 2
-          }
+          },
+          "why": "ಧನ್ಯವಾದಗಳು is the full, warm form. ಶುಭ ರಾತ್ರಿ closes the exchange; leaving without one reads as abrupt."
         },
         {
           "en": "Thanks.",

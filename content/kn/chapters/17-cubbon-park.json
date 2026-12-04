@@ -31,7 +31,8 @@
             "affection": {
               "anika": 1
             }
-          }
+          },
+          "why": "Asking what her subject is, rather than complimenting her, is the question that buys a second hour of conversation."
         },
         {
           "en": "Wow, are you a botanist or something?",
@@ -77,7 +78,8 @@
               "anika": 2
             }
           },
-          "setFlag": "anika_remembers_slip"
+          "setFlag": "anika_remembers_slip",
+          "why": "Catching ಸಾರ್ mid-word and correcting yourself to her name is the entire beat. She will remember the correction, not the slip."
         },
         {
           "native": "Software. Small startup, Indiranagar.",
@@ -138,7 +140,8 @@
               "anika": 1
             }
           },
-          "setFlag": "anika_called_out"
+          "setFlag": "anika_called_out",
+          "why": "She told you to go find a friend. Asking her how, instead of promising to, keeps her in the conversation."
         },
         {
           "en": "Looking. Slowly.",

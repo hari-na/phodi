@@ -13,7 +13,6 @@ import type {
 } from "@/lib/chapters/types";
 import { getAllChapters } from "@/lib/chapters/content";
 import { choiceOrder } from "@/lib/chapters/choiceOrder";
-import { glossFlags } from "@/lib/flags";
 import type { LanguageCode } from "@/lib/types";
 import {
   Phonetic,
@@ -44,7 +43,7 @@ import {
 import { HINT_COST, useChapterRun } from "@/lib/chapters/useChapterRun";
 import { withName } from "@/lib/chapters/text";
 import { resolveEnding, renderEndingBody, type Ending } from "@/lib/endings";
-import { generateReflection } from "@/lib/reflection";
+import { TeachingPanels } from "./DayTeaching";
 
 interface Props {
   chapter: Chapter;
@@ -536,9 +535,6 @@ function Scorecard({
   ]
     .filter(Boolean)
     .join(" · ");
-  // Only picks where the player didn't take the best-scored option appear
-  // in the debrief — everything else was already a clean read.
-  const suboptimal = picks.filter((p) => p.pickedIdx !== p.bestIdx);
 
   return (
     <div className="flex flex-col items-center gap-6 py-10 text-center">
@@ -558,33 +554,15 @@ function Scorecard({
         <Stat label="Total run" value={`${netFluency(run)} + ${run.totalVibes}`} />
       </div>
 
-      {glossFlags(flags).length > 0 && (
-        <div className="max-w-md">
-          <p className="text-[0.65rem] uppercase tracking-[0.18em] text-cream-dim">
-            What stuck
-          </p>
-          <ul className="mt-1.5 flex flex-col gap-0.5">
-            {glossFlags(flags).map((label) => (
-              <li key={label} className="text-xs text-cream-muted">
-                {label}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-
-      <ReflectionPanel
+      <TeachingPanels
         chapter={chapter}
         picks={picks}
         flags={flags}
         fluency={fluency}
         vibes={vibes}
         hintCost={hintCost}
+        playerName={playerName}
       />
-
-      {suboptimal.length > 0 && (
-        <Debrief chapter={chapter} picks={suboptimal} playerName={playerName} />
-      )}
 
       <div className="flex flex-col items-center gap-3">
         {nextChapterId && nextChapterTitle && nextChapterDay !== null ? (
@@ -603,149 +581,6 @@ function Scorecard({
           </Link>
         )}
       </div>
-    </div>
-  );
-}
-
-/**
- * End-of-day self-reflection — the player's inner monologue.
- *
- * Synthesised by `generateReflection` from the chapter's choice data,
- * flags set during play, and final scores. Reads like a journal entry:
- * code-switched Kannada-English (the player's inner voice would be, too
- * — they're moving through Bangalore picking up the language), regret-
- * flavoured without being self-flagellating. Sits between the stats and
- * the debrief so it lands as feeling first, mechanics second.
- *
- * Renders nothing if the synthesiser couldn't find anything specific to
- * reflect on (rare — every chapter has at least an opener line).
- */
-function ReflectionPanel({
-  chapter,
-  picks,
-  flags,
-  fluency,
-  vibes,
-  hintCost,
-}: {
-  chapter: Chapter;
-  picks: ChoicePickRecord[];
-  flags: string[];
-  fluency: number;
-  vibes: number;
-  hintCost: number;
-}) {
-  const reflection = useMemo(
-    () => generateReflection({ chapter, picks, flags, fluency, vibes, hintCost }),
-    [chapter, picks, flags, fluency, vibes, hintCost]
-  );
-
-  if (reflection.lines.length === 0) return null;
-
-  return (
-    <div className="my-4 w-full rounded-md border border-accent/15 bg-accent/[0.04] p-5 text-left">
-      <p className="text-xs uppercase tracking-[0.2em] text-accent">
-        Looking back
-      </p>
-      <div className="mt-3 space-y-3">
-        {reflection.lines.map((line, i) => (
-          <p
-            key={i}
-            className="serif text-base italic leading-relaxed text-cream"
-          >
-            {line}
-          </p>
-        ))}
-      </div>
-
-      {reflection.phraseToLearn && (
-        <div className="mt-5 border-t border-cream/10 pt-4">
-          <p className="text-[10px] uppercase tracking-[0.18em] text-cream-dim">
-            For next time
-          </p>
-          <p className="font-kn mt-2 text-lg text-cream">
-            {reflection.phraseToLearn.native}
-          </p>
-          {reflection.phraseToLearn.translit && (
-            <p className="mt-0.5 text-xs italic text-cream-dim">
-              {reflection.phraseToLearn.translit}
-            </p>
-          )}
-          <p className="mt-1 text-sm text-cream-muted">
-            {reflection.phraseToLearn.en}
-          </p>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/**
- * End-of-day debrief — auto-generated from the chapter's own choice scores.
- *
- * For each beat where the player's pick scored below the best available
- * option, we show: what they said, what would have landed better, and the
- * point delta. No hand-written gloss yet — that's a Phase 2 content lift
- * (per-exchange "why this lands / why this stings" notes).
- */
-function Debrief({
-  chapter,
-  picks,
-  playerName,
-}: {
-  chapter: Chapter;
-  picks: ChoicePickRecord[];
-  playerName: string;
-}) {
-  return (
-    <div className="my-4 w-full rounded-md border border-cream/10 bg-ink-soft/60 p-5 text-left">
-      <p className="text-xs uppercase tracking-[0.2em] text-cream-dim">
-        Where it went sideways
-      </p>
-      <p className="mt-2 text-xs italic text-cream-dim">
-        {picks.length === 1
-          ? "One moment that could've gone differently."
-          : `${picks.length} moments that could've gone differently.`}
-      </p>
-      <ul className="mt-4 space-y-4">
-        {picks.map((pick) => {
-          const beat = chapter.beats[pick.beatIdx];
-          if (!beat || beat.kind !== "choice") return null;
-          const yours = beat.choices[pick.pickedIdx];
-          const better = beat.choices[pick.bestIdx];
-          if (!yours || !better) return null;
-          const delta = pick.bestScore - pick.pickedScore;
-          return (
-            <li key={pick.beatIdx} className="space-y-2">
-              <p className="text-[10px] uppercase tracking-[0.15em] text-cream-dim">
-                You said
-              </p>
-              {yours.native && (
-                <p className="font-kn text-sm text-cream">
-                  {withName(yours.native, playerName)}
-                </p>
-              )}
-              <p className="text-sm text-cream-muted">
-                {withName(yours.en, playerName)}
-              </p>
-              <p className="mt-3 text-[10px] uppercase tracking-[0.15em] text-accent">
-                Would've worked
-              </p>
-              {better.native && (
-                <p className="font-kn text-sm text-cream">
-                  {withName(better.native, playerName)}
-                </p>
-              )}
-              <p className="text-sm text-cream-muted">
-                {withName(better.en, playerName)}
-              </p>
-              <p className="text-[10px] italic text-cream-dim">
-                +{delta} {delta === 1 ? "point" : "points"} if you'd said it that way.
-              </p>
-            </li>
-          );
-        })}
-      </ul>
     </div>
   );
 }

@@ -38,7 +38,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "Asking how long they train turns a spectacle back into people. It is also the question a Bangalorean would ask."
         },
         {
           "en": "I had no idea this was a whole thing. Wild.",
@@ -90,7 +91,8 @@
             "fluency": 3,
             "vibes": 4
           },
-          "setFlag": "got_the_karaga"
+          "setFlag": "got_the_karaga",
+          "why": "Thanking him for taking you, and naming the thing you could not have got any other way. He brought you here to hear that."
         },
         {
           "en": "Thanks for bringing me, man. Really.",

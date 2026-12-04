@@ -33,7 +33,8 @@
               "anika": 2
             }
           },
-          "setFlag": "amma_recovered"
+          "setFlag": "amma_recovered",
+          "why": "ನೀನು and ನೀವು are the only two words in this apology that matter. Name the mistake, say the correct form out loud, and do not explain any further."
         },
         {
           "native": "ಆಂಟಿ. Sorry for ಈ misstep. ಇನ್ನು careful ಇರ್ತೀನಿ.",
@@ -93,7 +94,8 @@
               "anika": 1
             }
           },
-          "setFlag": "appa_thawed"
+          "setFlag": "appa_thawed",
+          "why": "He switched from ನೀನು to ನೀವು mid-sentence as a joke at his own expense. Laughing, and telling him he is funny, is the only reply that gets it."
         },
         {
           "en": "Thanks. That helps.",

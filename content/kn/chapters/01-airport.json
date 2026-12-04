@@ -33,7 +33,8 @@
           "effects": {
             "fluency": 2,
             "vibes": 2
-          }
+          },
+          "why": "ನಮಸ್ಕಾರ first, then where you are going. Naming the place in Kannada tells him you know the city, and the fare conversation starts somewhere else entirely."
         },
         {
           "en": "Indira Nagar.",
@@ -77,7 +78,8 @@
             "fluency": 3,
             "vibes": 3
           },
-          "next": "concede"
+          "next": "concede",
+          "why": "ಮೀಟರ್ ಹಾಕಿ is the whole move: not an argument about the price, a request for the meter. ಹಾಕಿ is the polite imperative, so it stays a request."
         },
         {
           "native": "ಸರಿ.",

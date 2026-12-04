@@ -29,7 +29,8 @@
             "fluency": 3,
             "vibes": 4
           },
-          "setFlag": "brought_gift"
+          "setFlag": "brought_gift",
+          "why": "Flowers in hand, and ಆಂಟಿ. You are being assessed from the doorway, and arriving with something is most of that test."
         },
         {
           "native": "ನಮಸ್ಕಾರ ಆಂಟಿ. Anika ಜೊತೆ ಬಂದೆ.",
@@ -80,7 +81,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "ಇಲ್ಲ is the right answer whether or not you have eaten. Saying Anika mentioned the lunch tells Amma her daughter talks about this house."
         },
         {
           "en": "No, I'm starving honestly.",
@@ -122,7 +124,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "Appa wants the shape of the career, not the company name. Two months, probation, confirm after: that is the answer he can repeat to his wife."
         },
         {
           "en": "Software job. Indiranagar startup.",

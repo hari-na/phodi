@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 2
-          }
+          },
+          "why": "ಯಾವ ಊರಿನವರು deserves a straight answer. Two months and the work, nothing further, is right for a queue."
         },
         {
           "en": "Hi aunty. I'm new here.",
@@ -60,7 +61,8 @@
           "effects": {
             "fluency": 2,
             "vibes": 1
-          }
+          },
+          "why": "Deflecting on time keeps the queue moving and keeps you out of the next question. Answering her properly, with your age, is better Kannada and worse judgement: it is what gets the photo out."
         },
         {
           "native": "ಇನ್ನು ಮದುವೆ ಇಲ್ಲ ಆಂಟಿ. ಇಪ್ಪತ್ತೇಳು.",
@@ -103,7 +105,8 @@
             "fluency": 3,
             "vibes": 4
           },
-          "setFlag": "deflected_with_grace"
+          "setFlag": "deflected_with_grace",
+          "why": "ನಿಮ್ಮ ಆಶೀರ್ವಾದ ಬೇಕು is the move. You decline the niece and ask for the blessing, so she keeps her standing and you keep your exit."
         },
         {
           "native": "Sorry ಆಂಟಿ. ನನ್ನ ಆಗಿಲ್ಲ ಇನ್ನು.",

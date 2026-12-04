@@ -28,7 +28,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "He opened with ನೀವೇ engineer ಅಲ್ವಾ, so he already knows. Confirming it and saying what you want is respect plus clarity, which is what an owner listens for."
         },
         {
           "en": "Yes boss, thank you for showing me.",
@@ -81,7 +82,8 @@
             "fluency": 3,
             "vibes": 2
           },
-          "setFlag": "negotiated_with_uncle"
+          "setFlag": "negotiated_with_uncle",
+          "why": "ಸ್ವಲ್ಪ ಜಾಸ್ತಿ, 'a bit much', is softer than ತುಂಬಾ ಜಾಸ್ತಿ. With a man you are hoping to live under, softer is correct."
         },
         {
           "native": "ಸಾಕು ಸಾರ್. ಒಪ್ಪಿಗೆ.",
@@ -123,7 +125,8 @@
           "effects": {
             "fluency": 3,
             "vibes": 3
-          }
+          },
+          "why": "He is asking about noise, not about you. ಗಲಾಟೆ ಇಲ್ಲ answers the real question."
         },
         {
           "en": "Yes, alone — though friends will visit sometimes.",
