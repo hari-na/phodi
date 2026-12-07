@@ -57,18 +57,29 @@ export function SceneAtmosphere({ mood }: Props) {
  */
 function Rain() {
   const drops = useMemo(() => {
-    // Deterministic so SSR + client agree (no hydration mismatch)
+    /*
+     * Deterministic, so the server and the client generate the same rain.
+     *
+     * Being deterministic is not sufficient on its own, though, and this
+     * threw a hydration error for a while in spite of it. React writes
+     * the server HTML with full float precision, the browser rounds every
+     * number to six significant digits when it parses the style
+     * attribute, and React then compares its own 67.03682664092412% with
+     * the DOM's 67.0368% and declares the tree mismatched. Rounding here
+     * means the value we emit is the value that survives the round trip.
+     */
+    const round = (n: number, dp = 4) => Number(n.toFixed(dp));
     return Array.from({ length: 60 }, (_, i) => {
       const rand = (seed: number) => {
         const x = Math.sin(i * 37 + seed * 13) * 10000;
         return x - Math.floor(x);
       };
       return {
-        left: rand(1) * 100,
-        delay: rand(2) * -3,           // negative so they're mid-fall on mount
-        duration: 0.7 + rand(3) * 0.6, // 0.7s–1.3s fall
-        opacity: 0.18 + rand(4) * 0.22,
-        height: 40 + rand(5) * 60,     // 40px–100px streak length
+        left: round(rand(1) * 100),
+        delay: round(rand(2) * -3, 3),           // negative: mid-fall on mount
+        duration: round(0.7 + rand(3) * 0.6, 3), // 0.7s to 1.3s fall
+        opacity: round(0.18 + rand(4) * 0.22, 3),
+        height: round(40 + rand(5) * 60, 2),     // 40px to 100px streak
       };
     });
   }, []);
@@ -84,7 +95,7 @@ function Rain() {
             top: "-20%",
             height: `${d.height}px`,
             opacity: d.opacity,
-            background: "linear-gradient(180deg, transparent 0%, rgba(220,225,240,0.7) 50%, transparent 100%)",
+            // The gradient lives in .scene-atmosphere-rain (globals.css).
             animationDuration: `${d.duration}s`,
             animationDelay: `${d.delay}s`,
           }}
