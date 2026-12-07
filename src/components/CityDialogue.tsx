@@ -13,6 +13,7 @@ import {
 } from "@/lib/player";
 import { HINTS, retireHint } from "@/lib/tutorial";
 import { AudioButton } from "./AudioButton";
+import { SPEECH_INPUT } from "@/lib/features";
 import { PixelPortrait } from "./PixelPortrait";
 import { AdvanceCaret, Key } from "./ui/Key";
 import { SpeakRow, type SpeakTarget } from "./SpeakRow";
@@ -434,7 +435,7 @@ function ChoiceRow({
           {withName(choice.en, playerName)}
         </span>
       </span>
-      {choice.native && (
+      {choice.native && SPEECH_INPUT && (
         <span className="mt-0.5 shrink-0 text-[9px] uppercase tracking-[0.12em] text-cream-dim">
           can be spoken
         </span>

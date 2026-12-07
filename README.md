@@ -66,7 +66,16 @@ npm install
 npm run dev
 ```
 
-That gets you the game with scene art, portraits and ambient audio. For the generation scripts:
+That gets you the game with scene art, portraits and ambient audio.
+
+Two switches, both off by default where they cannot work:
+
+| Variable | Default | Does |
+|---|---|---|
+| `NEXT_PUBLIC_VOICE_CLIPS` | auto | Whether to show the per-line play buttons. Detected at build time from whether `public/audio/kn` exists, so a clone without the clips hides them instead of offering a button that cannot play. Set `0` to force silence, `1` to override. |
+| `SPEECH_INPUT` | `0` | Whether press-to-talk is offered. Needs `SARVAM_API_KEY` as well, and a funded account behind it: a key with no credits produces a microphone that fails on first use, which the key alone cannot tell you. Set `1` once speaking actually works. |
+
+For the generation scripts:
 
 ```bash
 pip install -r scripts/requirements.txt        # cloud: Sarvam TTS, FLUX
@@ -77,7 +86,9 @@ cp scripts/.env.example scripts/.env           # then fill in your keys
 | Script | Does |
 |---|---|
 | `generate_lesson.py` | Drafts lesson content against `scripts/prompts/lesson_system.md` |
-| `generate_chapter_audio.py` | Voices a chapter's beats through Sarvam Bulbul-v2 |
+| `generate_chapter_audio.py` | Voices a chapter's beats through Sarvam Bulbul-v3 |
+| `build_voice_refs.py` | Pulls a 19-speaker voice-cloning reference pack out of the existing clips |
+| `synth_indicf5.py` | Re-voices those lines locally with a zero-shot cloning model, no credits |
 | `generate_scenes_local.py` | Scene art, `--style painterly\|comic`, local GPU |
 | `generate_portraits_local.py` | Character portraits with locked seeds |
 | `generate_videos_ltx.py` | Animates stills into looping clips via LTX-Video |
@@ -87,7 +98,8 @@ cp scripts/.env.example scripts/.env           # then fill in your keys
 
 Being straight about the gaps, because they're all visible the moment you clone it.
 
-- **No audio in the repo.** `public/audio/` is gitignored, so the 217 voiced lines aren't checked in. Run `generate_chapter_audio.py` with a Sarvam key to produce them. The app handles their absence without breaking.
+- **No audio in the repo.** `public/audio/` is gitignored, so the 140 voiced lines aren't checked in, and no deployment of this repo has them. Run `generate_chapter_audio.py` with a Sarvam key to produce them, or `synth_indicf5.py` to clone them locally off a GPU. A build without them hides the play buttons rather than showing one per line that cannot play.
+- **Speaking is switched off.** Press-to-talk is built and works, but the Sarvam account behind it is out of credits, so `SPEECH_INPUT` defaults to `0` and the game is tap-to-answer. Speech was always an alternative way to answer rather than the only one, so nothing is unreachable without it.
 - **Lesson mode is one lesson.** The vocabulary-drill side of the app (`LessonPlayer`, the three exercise types, the Dravidian bridge hints) is built and working, but only Lesson 1 is authored. Chapters got the content budget because chapters are the idea; lessons are the supporting training mode.
 - **No video shipped.** `generate_videos_ltx.py` works and the chapter player would use the clips, but no MP4s are committed. 30 clips at 3 to 5 minutes each on this GPU is an overnight run I haven't done.
 - **Ambient SFX are synthesized.** The 24 loops are filtered noise from `generate_placeholder_sfx.py`, not field recordings. Dropping real CC0 recordings in at the same filenames upgrades them with no code change.

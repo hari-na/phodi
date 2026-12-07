@@ -10,9 +10,22 @@
  * the UI falls back to tapping. Speech is an alternative way to answer,
  * never the only way: no key, no microphone, or a noisy room must all
  * leave the game fully playable.
+ *
+ * NEXT_PUBLIC_SPEECH_INPUT gates it on top of the key, and defaults to
+ * OFF. It is public because the UI needs the same answer to decide
+ * whether to advertise speaking at all, and one switch both sides read
+ * cannot disagree with itself. The key it guards stays server-only. A key
+ * alone is not enough to make this work - the account behind it also
+ * needs credits, and ours has none, so a build that goes by the key
+ * shows a microphone that fails on first use. There is no way to learn
+ * that from the key itself, so it is a deliberate switch: set
+ * NEXT_PUBLIC_SPEECH_INPUT=1 once speaking actually works, and until
+ * then the game is tap-to-answer everywhere rather than half-working in
+ * public.
  */
 
 import { NextResponse } from "next/server";
+import { SPEECH_INPUT } from "@/lib/features";
 
 export const runtime = "nodejs";
 /** Sarvam's synchronous endpoint caps a clip at 30 seconds. */
@@ -21,13 +34,16 @@ export const maxDuration = 30;
 const SARVAM_STT_URL = "https://api.sarvam.ai/speech-to-text";
 
 export async function POST(request: Request) {
-  const key = process.env.SARVAM_API_KEY;
-  if (!key) {
+  // Checked here too, not just in GET: a page loaded while speech was on
+  // keeps its microphone, and a client that posts anyway should be told
+  // no rather than spending a request on a key we have chosen not to use.
+  if (!speechAvailable()) {
     return NextResponse.json(
-      { error: "unconfigured", message: "Speech input needs SARVAM_API_KEY." },
+      { error: "unconfigured", message: "Speech input is switched off." },
       { status: 503 }
     );
   }
+  const key = process.env.SARVAM_API_KEY as string;
 
   let audio: File | null = null;
   let languageCode = "kn-IN";
@@ -97,6 +113,11 @@ export async function POST(request: Request) {
 }
 
 /** Lets the client find out whether speech is available before showing a mic. */
+/** True only when speech is switched on AND there is a key to use. */
+function speechAvailable(): boolean {
+  return SPEECH_INPUT && Boolean(process.env.SARVAM_API_KEY);
+}
+
 export async function GET() {
-  return NextResponse.json({ available: Boolean(process.env.SARVAM_API_KEY) });
+  return NextResponse.json({ available: speechAvailable() });
 }

@@ -343,6 +343,27 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
   if (!sayable || !support) return null;
 
   if (!ready) {
+    /*
+     * Three reasons the microphone is unavailable, and only two of them
+     * are the player's business.
+     *
+     * A browser that will not record, and a quota we have exhausted, both
+     * explain something the player would otherwise blame on their own
+     * pronunciation - worth saying out loud, and the second one says
+     * explicitly that it is not their fault.
+     *
+     * "No key configured on the server" is ours, not theirs. On a build
+     * without one that note would sit under every Kannada line in the
+     * game, naming a vendor the player has never heard of, which reads as
+     * a half-finished feature. Saying nothing leaves exactly the game that
+     * was always intended without a microphone: tap to answer.
+     */
+    const reason = !support.recording
+      ? "This browser will not record audio. Replies are tap-only here."
+      : support.outOfQuota
+      ? "Speaking is unavailable right now, and it is not your pronunciation. Replies are tap-only today."
+      : null;
+    if (!reason) return null;
     return (
       <p
         className={cn(
@@ -350,11 +371,7 @@ export function SpeakRow({ target, onAnswer, onBusyChange, compact }: Props) {
           compact ? "mt-3" : "mt-4"
         )}
       >
-        {!support.recording
-          ? "This browser will not record audio. Replies are tap-only here."
-          : support.outOfQuota
-          ? "Speaking is unavailable right now, and it is not your pronunciation. Replies are tap-only today."
-          : "Speaking needs a Sarvam key on the server. Replies are tap-only here."}
+        {reason}
       </p>
     );
   }

@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { SPEECH_INPUT } from "@/lib/features";
 import type {
   Chapter,
   NpcLine,
@@ -659,7 +660,7 @@ function ChoiceBeatView({
                 <span className="rounded border border-cream/20 px-1.5 text-[0.65rem] font-medium text-cream-dim">
                   {slot + 1}
                 </span>
-                {c.native && (
+                {c.native && SPEECH_INPUT && (
                   <span className="text-[0.65rem] uppercase tracking-[0.14em] text-cream-dim">
                     can be spoken
                   </span>
@@ -687,8 +688,14 @@ function ChoiceBeatView({
           );
         })}
       </div>
+      {/*
+        * Only the number keys are promised here. SpeakRow carries its own
+        * V chip and shows it exactly when speaking is actually available,
+        * so naming V in this line as well both duplicated it and, on a
+        * build with no speech, advertised a key that does nothing.
+        */}
       <p className="text-[0.65rem] uppercase tracking-[0.14em] text-cream-dim">
-        Press 1-{order.length} to answer, or hold V to say it
+        Press 1-{order.length} to answer
       </p>
 
       <SpeakRow target={target} onAnswer={applySpoken} />

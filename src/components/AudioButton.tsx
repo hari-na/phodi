@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { useMuted } from "@/lib/audioPrefs";
+import { VOICE_CLIPS } from "@/lib/features";
 
 interface Props {
   src: string | undefined;
@@ -22,6 +23,11 @@ interface Props {
  * dim it) so one transient hiccup doesn't nuke audio for the rest of
  * the chapter. Resets the failure state whenever the src changes so
  * each new line gets a clean attempt.
+ *
+ * On a build with no clips shipped at all, it renders nothing instead.
+ * Dimming communicates "this one failed, try again"; on a silent deploy
+ * that would be every line, and a dead control on every line of the game
+ * says the game is broken rather than quiet.
  */
 export function AudioButton({
   src,
@@ -61,8 +67,10 @@ export function AudioButton({
   }, [src, autoPlay, failed, mutedVoices]);
 
   // No src = nothing to render. We render even when failed so the
-  // user sees the button (dimmed) instead of audio quietly vanishing.
-  if (!src) return null;
+  // user sees the button (dimmed) instead of audio quietly vanishing -
+  // but not when this build shipped without any clips, where the retry
+  // the dimmed button offers could never succeed.
+  if (!src || !VOICE_CLIPS) return null;
 
   const dim = size === "sm" ? "h-8 w-8" : "h-10 w-10";
 
