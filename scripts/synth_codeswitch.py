@@ -117,6 +117,14 @@ def main() -> None:
 
     manifest = json.loads((refs_dir / "manifest.json").read_text(encoding="utf-8"))
     refs = {s["speakerId"]: s for s in manifest["speakers"]}
+    # The model takes no emotion parameter: whatever intonation the
+    # reference clip has is the intonation the line comes out with. So
+    # prefer a reference recorded in this line's own emotion, and fall
+    # back to the speaker's strongest clip only when there is none.
+    by_emotion = {
+        (e["speakerId"], e["emotion"]): e
+        for e in manifest.get("by_emotion", [])
+    }
 
     missing = sorted({j["speaker"] for j in jobs} - set(refs))
     if missing:
@@ -124,6 +132,10 @@ def main() -> None:
 
     mixed = sum(1 for j in jobs if j["code_switched"])
     print(f"{len(jobs)} lines to voice, {mixed} of them code-mixed")
+    borrowed = [j for j in jobs
+                if (j["speaker"], j["emotion"]) not in by_emotion]
+    print(f"{len(jobs) - len(borrowed)} with a reference in their own "
+          f"emotion, {len(borrowed)} borrowing another")
     counts: dict[str, int] = {}
     for j in jobs:
         counts[j["speaker"]] = counts.get(j["speaker"], 0) + 1
@@ -132,7 +144,11 @@ def main() -> None:
 
     if a.dry_run:
         for j in jobs[:3]:
+            r = (by_emotion.get((j["speaker"], j["emotion"]))
+                 or refs[j["speaker"]])
             print(f"  would write {out_dir / j['audio'].lstrip('/')}")
+            print(f"    {j['speaker']}/{j['emotion']} "
+                  f"<- ref {r['ref_audio']}")
         return
 
     import numpy as np
@@ -146,7 +162,7 @@ def main() -> None:
           f"{'cuda' if torch.cuda.is_available() else 'cpu'}")
 
     for i, j in enumerate(jobs, 1):
-        r = refs[j["speaker"]]
+        r = by_emotion.get((j["speaker"], j["emotion"])) or refs[j["speaker"]]
         dest = out_dir / j["audio"].lstrip("/")
         dest.parent.mkdir(parents=True, exist_ok=True)
         audio, sr = model.generate(
