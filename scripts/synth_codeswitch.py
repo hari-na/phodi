@@ -39,6 +39,17 @@ REPO_DEFAULT = "Tharshan/indicf5_hindi-english_code_switch"
 KANNADA = re.compile(r"[ಀ-೿]")
 LATIN = re.compile(r"[A-Za-z]")
 
+# This prints Kannada, and a Windows console defaults to cp1252, where
+# the first speaker name crashes the run with UnicodeEncodeError. Doing
+# it here rather than asking for PYTHONIOENCODING=utf-8 on the command
+# line keeps the command a plain "python scripts/...", which is what a
+# permission rule can match on.
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
 
 def hash_slug(speaker_id: str, emotion: str, text: str) -> str:
     """Must stay byte-identical to generate_chapter_audio.py's hash_slug."""

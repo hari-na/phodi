@@ -65,6 +65,14 @@ FALLBACK_S = (2.5, 12.0)
 KANNADA = re.compile(r"[\u0C80-\u0CFF]")
 LATIN = re.compile(r"[A-Za-z]")
 
+# Same reason as synth_codeswitch.py: this prints Kannada, and a Windows
+# console defaults to cp1252.
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
 
 def duration(path: str) -> float | None:
     try:
