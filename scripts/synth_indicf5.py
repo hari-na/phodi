@@ -38,7 +38,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ROOT = os.path.dirname(HERE)
 # The model card's own default; IndicF5 and its fine-tunes emit 24k.
 SAMPLE_RATE = 24000
-DEFAULT_REPO = "dheeyantra/dhee-indic-f5"
+# A local snapshot directory, not a hub id: see load_indicf5 below.
+DEFAULT_REPO = os.path.expanduser("~/models/IndicF5")
 
 
 def hash_slug(speaker_id: str, emotion: str, text: str) -> str:
@@ -82,12 +83,90 @@ def load_jobs(root: str, refs: dict, chapter: str | None, speaker: str | None):
     return jobs, skipped
 
 
+def load_indicf5(model_dir: str):
+    """
+    Load IndicF5 from a local snapshot.
+
+    Not AutoModel.from_pretrained, for three reasons found the hard way.
+
+    1. IndicF5 targets transformers 4.49. Under 5.x, from_pretrained builds
+       the model inside a meta-device context, and INF5Model.__init__
+       constructs a real vocoder while it runs (vocos -> torchaudio
+       MelSpectrogram). The filterbank then mixes a cpu tensor with a meta
+       one and the load dies with "Tensor on device cpu is not on the
+       expected device meta". low_cpu_mem_usage=False does not opt out.
+       Constructing the class directly skips the mechanism entirely.
+
+    2. This fork of f5_tts has load_checkpoint() commented out inside
+       load_model(), so a freshly constructed model holds RANDOM weights.
+       from_pretrained was the only thing loading model.safetensors, so
+       doing without it means loading the weights here - and checking the
+       result, because a silent mismatch yields a model that runs happily
+       and emits noise.
+
+    3. __init__ calls hf_hub_download for its vocab, which needs a token
+       for this gated repo. The file is already in the snapshot, so
+       resolve it from disk and keep the token off whatever machine this
+       runs on.
+    """
+    import importlib.util
+    import sys
+    import torch
+    from safetensors.torch import load_file
+
+    # torchaudio 2.11 routes .load() through TorchCodec, which needs
+    # FFmpeg shared libraries. Everything we hand it is PCM16 wav, which
+    # soundfile reads natively.
+    import soundfile as _sf
+    import torchaudio
+    def _load_via_soundfile(uri, *a, **kw):
+        data, sr = _sf.read(str(uri), dtype="float32", always_2d=True)
+        return torch.from_numpy(data.T).contiguous(), sr
+    torchaudio.load = _load_via_soundfile
+
+    import huggingface_hub
+    _real_dl = huggingface_hub.hf_hub_download
+    def _local_first(repo_id, filename=None, **kw):
+        local = os.path.join(model_dir, filename or "")
+        if filename and os.path.exists(local):
+            return local
+        return _real_dl(repo_id, filename=filename, **kw)
+    huggingface_hub.hf_hub_download = _local_first
+
+    sys.path.insert(0, model_dir)
+    spec = importlib.util.spec_from_file_location(
+        "inf5_model", os.path.join(model_dir, "model.py")
+    )
+    mod = importlib.util.module_from_spec(spec)
+    sys.modules["inf5_model"] = mod
+    spec.loader.exec_module(mod)
+    mod.hf_hub_download = _local_first
+
+    cfg = mod.INF5Config()
+    cfg.name_or_path = model_dir
+    print(f"constructing INF5Model from {model_dir} ...")
+    model = mod.INF5Model(cfg)
+
+    sd = load_file(os.path.join(model_dir, "model.safetensors"))
+    missing, unexpected = model.load_state_dict(sd, strict=False)
+    own = set(model.state_dict().keys())
+    matched = len(own) - len(missing)
+    print(f"weights: {matched}/{len(own)} matched, "
+          f"{len(missing)} missing, {len(unexpected)} unexpected")
+    if matched < 0.9 * len(own):
+        raise SystemExit(
+            "weights did not match the model; output would be noise"
+        )
+    return model
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--root", default=DEFAULT_ROOT, help="repo root (holds content/)")
     ap.add_argument("--refs", default=os.path.expanduser("~/voice-refs"))
     ap.add_argument("--out", default=os.path.expanduser("~/voiced"))
-    ap.add_argument("--repo", default=DEFAULT_REPO)
+    ap.add_argument("--repo", default=DEFAULT_REPO,
+                    help="local IndicF5 snapshot directory")
     ap.add_argument("--chapter")
     ap.add_argument("--speaker")
     ap.add_argument("--limit", type=int)
@@ -123,17 +202,12 @@ def main() -> None:
 
     import numpy as np
     import soundfile as sf
-    from transformers import AutoModel
+    import torch
 
-    print(f"loading {a.repo} ...")
-    model = AutoModel.from_pretrained(a.repo, trust_remote_code=True)
-    try:
-        import torch
-        if torch.cuda.is_available():
-            model = model.to("cuda")
-            print("on cuda")
-    except Exception as e:
-        print(f"staying on cpu: {e}")
+    model = load_indicf5(a.repo)
+    dev = "cuda" if torch.cuda.is_available() else "cpu"
+    model = model.to(dev).eval()
+    print(f"on {dev}")
 
     failed = []
     for n, j in enumerate(jobs, 1):
