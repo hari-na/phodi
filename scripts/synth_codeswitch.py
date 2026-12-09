@@ -51,6 +51,46 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 
+def load_local_f5(model_dir: str):
+    """
+    Load a local IndicF5 fine-tune as a package, not through AutoModel.
+
+    transformers' trust_remote_code path copies the model's code into
+    ~/.cache/huggingface/modules/transformers_modules and resolves
+    relative imports against that copy. It only copies the first level:
+    model.py pulls in cfm.py, dit.py and utils.py, so those arrive, and
+    then cfm.py's own "from .modules import MelSpec" is looked up in the
+    cache, where modules.py was never written. The load dies with
+    FileNotFoundError on modules.py. The hyphen in a directory name is a
+    red herring; transformers rewrites it to _hyphen_ and the same
+    failure follows the renamed directory.
+
+    Importing the directory as a real package resolves every level from
+    the directory itself, and these models carry their own
+    from_pretrained, which checks that the weights actually matched
+    instead of leaving a randomly initialised model that emits noise.
+    """
+    import importlib
+
+    path = Path(model_dir).resolve()
+    if not path.name.isidentifier():
+        sys.exit(f"model dir name must be importable, got {path.name!r}")
+    (path / "__init__.py").touch()
+    if str(path.parent) not in sys.path:
+        sys.path.insert(0, str(path.parent))
+    mod = importlib.import_module(f"{path.name}.model")
+    cfg = json.loads((path / "config.json").read_text(encoding="utf-8"))
+    cls = cfg["auto_map"]["AutoModel"].rsplit(".", 1)[-1]
+    return getattr(mod, cls).from_pretrained(str(path))
+
+
+def _load_hub(repo: str):
+    """A hub id still goes through AutoModel; its code arrives flattened."""
+    from transformers import AutoModel
+
+    return AutoModel.from_pretrained(repo, trust_remote_code=True)
+
+
 def hash_slug(speaker_id: str, emotion: str, text: str) -> str:
     """Must stay byte-identical to generate_chapter_audio.py's hash_slug."""
     return hashlib.sha1(
@@ -165,10 +205,9 @@ def main() -> None:
     import numpy as np
     import soundfile as sf
     import torch
-    from transformers import AutoModel
 
     print(f"loading {a.repo} ...")
-    model = AutoModel.from_pretrained(a.repo, trust_remote_code=True)
+    model = load_local_f5(a.repo) if Path(a.repo).is_dir() else _load_hub(a.repo)
     print(f"loaded {type(model).__name__} on "
           f"{'cuda' if torch.cuda.is_available() else 'cpu'}")
 

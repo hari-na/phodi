@@ -27,6 +27,15 @@ import re
 import sys
 from pathlib import Path
 
+# It prints Indic-script transcripts, and a Windows console defaults to
+# cp1252, where the first one ends the run with UnicodeEncodeError after
+# the recognition work is already spent.
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8")
+    except (AttributeError, ValueError):
+        pass
+
 # The English words in the Rangaswamy line, which is our standard probe
 # because it is the line Hari flagged and it mixes six of them in.
 DEFAULT_WORDS = ["owner", "busy", "small", "problems", "fix", "yes"]
