@@ -151,6 +151,9 @@ def main() -> None:
     ap.add_argument("--chapter", help="only this chapter id")
     ap.add_argument("--speaker", help="only this speaker id")
     ap.add_argument("--limit", type=int, help="stop after N lines")
+    ap.add_argument("--seed", type=int, default=0,
+                    help="base seed; line N draws with seed+N so a run is "
+                         "reproducible and a bad line can be re-drawn alone")
     ap.add_argument("--dry-run", action="store_true")
     a = ap.parse_args()
 
@@ -215,6 +218,15 @@ def main() -> None:
         r = by_emotion.get((j["speaker"], j["emotion"])) or refs[j["speaker"]]
         dest = out_dir / j["audio"].lstrip("/")
         dest.parent.mkdir(parents=True, exist_ok=True)
+        # generate() never passes a seed and cfm.sample() falls back to
+        # unseeded torch.randn, so every render of a line is a different
+        # draw. Measured on one line: four draws scored 84.0, 83.2, 81.4
+        # and 67.4 percent against its Sarvam original, and roughly one
+        # draw in eight comes out badly degraded. Seeding globally here
+        # makes a run repeatable without touching the model, so a line
+        # that lands badly can be re-drawn on its own with --seed rather
+        # than by re-rolling the whole batch and hoping.
+        torch.manual_seed(a.seed + i)
         audio, sr = model.generate(
             j["text"],
             ref_audio=str(refs_dir / r["ref_audio"]),
